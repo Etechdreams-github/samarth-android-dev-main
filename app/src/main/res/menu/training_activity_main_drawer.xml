@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:showIn="navigation_view">
+
+    <group android:checkableBehavior="single">
+
+        <item
+            android:id="@+id/training_center_detail"
+            android:icon="@android:drawable/ic_media_play"
+            android:iconTint="@color/colorPrimary"
+            android:visible="false"
+            android:title="Training Center Details" />
+
+        <item
+            android:id="@+id/training_infrastructure"
+            android:icon="@android:drawable/ic_media_play"
+            android:iconTint="@color/colorPrimary"
+            android:visible="false"
+            android:title="Training Infrastructure" />
+
+
+        <item
+            android:id="@+id/Course_Detail"
+            android:icon="@android:drawable/ic_media_play"
+            android:iconTint="@color/colorPrimary"
+            android:visible="true"
+            android:title="Training Center Details" />
+
+        <item
+            android:id="@+id/human_resources"
+            android:icon="@android:drawable/ic_media_play"
+            android:iconTint="@color/colorPrimary"
+            android:title="Recommendation"
+
+            android:visible="false" />
+        <item
+            android:id="@+id/logout"
+            android:icon="@android:drawable/ic_media_play"
+            android:title="Logout" />
+
+    </group>
+
+</menu>

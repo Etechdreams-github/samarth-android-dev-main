@@ -1,0 +1,99 @@
+package samarth.mot.com.Adapter;
+
+import android.content.Context;
+import android.content.Intent;
+import androidx.recyclerview.widget.RecyclerView;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
+
+import samarth.mot.com.Common.GetDataAdapter;
+import samarth.mot.com.R;
+import samarth.mot.com.TrainingCenterActivity;
+
+import java.util.List;
+
+/**
+ * Created by JUNED on 6/16/2016.
+ */
+public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapter.ViewHolder> {
+
+    Context context;
+
+    List<GetDataAdapter> getDataAdapter;
+
+    public RecyclerViewAdapter(List<GetDataAdapter> getDataAdapter, Context context) {
+
+        super();
+
+        this.getDataAdapter = getDataAdapter;
+        this.context = context;
+    }
+
+    @Override
+    public ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
+
+        View v = LayoutInflater.from(parent.getContext()).inflate(R.layout.recyclerview_items, parent, false);
+
+        ViewHolder viewHolder = new ViewHolder(v);
+
+        return viewHolder;
+    }
+
+    @Override
+    public void onBindViewHolder(ViewHolder holder, int position) {
+
+        GetDataAdapter getDataAdapter1 = getDataAdapter.get(position);
+
+//        holder.NameTextView.setText(getDataAdapter1.getName());
+//
+//        holder.IdTextView.setText(String.valueOf(getDataAdapter1.getId()));
+//
+//        holder.PhoneNumberTextView.setText(getDataAdapter1.getPhone_number());
+//
+//        holder.SubjectTextView.setText(getDataAdapter1.getSubject());
+
+
+        holder.imageViewEdit.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(context, TrainingCenterActivity.class);
+                context.startActivity(intent);
+            }
+        });
+
+
+    }
+
+    @Override
+    public int getItemCount() {
+
+        return getDataAdapter.size();
+    }
+
+    class ViewHolder extends RecyclerView.ViewHolder {
+
+        public TextView IdTextView;
+        public TextView NameTextView;
+        public TextView PhoneNumberTextView;
+        public TextView SubjectTextView;
+        private ImageView imageViewEdit;
+
+
+        public ViewHolder(View itemView) {
+
+            super(itemView);
+
+            IdTextView = (TextView) itemView.findViewById(R.id.textView2);
+            NameTextView = (TextView) itemView.findViewById(R.id.textView4);
+            PhoneNumberTextView = (TextView) itemView.findViewById(R.id.textView6);
+            SubjectTextView = (TextView) itemView.findViewById(R.id.textView8);
+            imageViewEdit = (ImageView) itemView.findViewById(R.id.edit_training_infrastructure);
+
+
+        }
+    }
+
+}

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/relativeLayout1"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent">
+
+    <TextView
+        android:id="@+id/sNo"
+        android:layout_width="@dimen/dp60"
+        android:layout_height="match_parent"
+        android:background="@drawable/cell_shape"
+        android:ellipsize="end"
+        android:padding="5dp"
+        android:singleLine="true"
+        android:text="No"
+        android:textColor="#000000" />
+
+    <TextView
+        android:id="@+id/product"
+        android:layout_width="@dimen/dp80"
+        android:layout_height="match_parent"
+        android:background="@drawable/cell_shape"
+        android:ellipsize="end"
+        android:padding="5dp"
+        android:singleLine="true"
+        android:text="Year"
+        android:textColor="#000000" />
+
+    <TextView
+        android:id="@+id/category"
+        android:layout_width="@dimen/dp95"
+        android:layout_height="match_parent"
+        android:background="@drawable/cell_shape"
+        android:ellipsize="end"
+        android:padding="5dp"
+        android:singleLine="true"
+        android:text="Client/Work Order"
+        android:textColor="#000000" />
+
+    <TextView
+        android:id="@+id/price"
+        android:layout_width="@dimen/dp95"
+        android:layout_height="match_parent"
+        android:background="@drawable/cell_shape"
+        android:ellipsize="end"
+        android:padding="5dp"
+        android:singleLine="true"
+        android:text="Sector/Course"
+        android:textColor="#000000" />
+
+    <TextView
+        android:id="@+id/scheme_name"
+        android:layout_width="@dimen/dp95"
+        android:layout_height="match_parent"
+        android:background="@drawable/cell_shape"
+        android:ellipsize="end"
+        android:padding="5dp"
+        android:singleLine="true"
+        android:text="Scheme Name"
+        android:textColor="#000000" />
+
+    <TextView
+        android:id="@+id/duration"
+        android:layout_width="@dimen/dp120"
+        android:layout_height="match_parent"
+        android:background="@drawable/cell_shape"
+        android:padding="5dp"
+        android:text="Duration of Training(in hours)"
+        android:textColor="#000000" />
+
+    <TextView
+        android:id="@+id/trained_candidate"
+        android:layout_width="@dimen/dp120"
+        android:layout_height="match_parent"
+        android:background="@drawable/cell_shape"
+        android:padding="5dp"
+        android:text="No. of Trained Candidates"
+        android:textColor="#000000" />
+
+    <TextView
+        android:id="@+id/number_placment"
+        android:layout_width="@dimen/dp120"
+        android:layout_height="match_parent"
+        android:background="@drawable/cell_shape"
+        android:padding="5dp"
+        android:text="No. of Placement"
+        android:textColor="#000000" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/cell_shape"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center">
+
+            <ImageView
+                android:id="@+id/past_training_edit"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:padding="5dp"
+                android:src="@drawable/edit" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:background="#000000" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center">
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:padding="@dimen/dp5"
+                android:src="@drawable/delete" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+
+</LinearLayout>

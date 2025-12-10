@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="?attr/colorPrimary"
+        app:popupTheme="@style/AppTheme.PopupOverlay">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/ajit"/>
+        </LinearLayout>
+
+    </androidx.appcompat.widget.Toolbar>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/number_of_training"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp120"
+            android:layout_marginLeft="@dimen/dp25"
+            android:layout_marginRight="@dimen/dp25"
+            android:layout_marginBottom="@dimen/dp10"
+            android:background="@drawable/summary_bg"
+            android:text="Number of training center"
+            android:textColor="#ffffff"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:textSize="@dimen/dp20"
+            android:orientation="vertical">
+
+
+            <ImageView
+                android:layout_width="@dimen/dp50"
+                android:layout_height="@dimen/dp50"
+                android:src="@drawable/number_center"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/dp25"
+                android:layout_marginRight="@dimen/dp25"
+                android:layout_marginBottom="@dimen/dp10"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:text="Number of training center"
+                android:textColor="#ffffff"
+                android:textSize="@dimen/dp15"/>
+
+            <TextView
+                android:id="@+id/training_counr"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/dp25"
+                android:layout_marginRight="@dimen/dp25"
+                android:layout_marginBottom="@dimen/dp10"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:text=""
+                android:textColor="#ffffff"
+                android:textSize="@dimen/dp15"/>
+
+
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/number_of_training2"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp120"
+            android:layout_marginLeft="@dimen/dp25"
+            android:layout_marginRight="@dimen/dp25"
+            android:layout_marginBottom="@dimen/dp10"
+            android:background="@drawable/second_summary_bg"
+            android:text="Number of training center"
+            android:textColor="#ffffff"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:textSize="@dimen/dp20"
+            android:orientation="vertical">
+
+
+            <ImageView
+                android:layout_width="@dimen/dp50"
+                android:layout_height="@dimen/dp50"
+                android:src="@drawable/approve_image"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/dp25"
+                android:layout_marginRight="@dimen/dp25"
+                android:layout_marginBottom="@dimen/dp10"
+                android:layout_gravity="center"
+                android:layout_marginTop="@dimen/dp10"
+                android:gravity="center"
+                android:text="Approved"
+                android:textColor="#ffffff"
+                android:textSize="@dimen/dp15"/>
+
+
+            <TextView
+                android:id="@+id/aproved_counr"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/dp25"
+                android:layout_marginRight="@dimen/dp25"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:text=""
+                android:textColor="#ffffff"
+                android:textSize="@dimen/dp15"/>
+
+        </LinearLayout>
+
+
+        <LinearLayout
+            android:id="@+id/number_of_training3"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp120"
+            android:layout_marginLeft="@dimen/dp25"
+            android:layout_marginRight="@dimen/dp25"
+            android:layout_marginBottom="@dimen/dp10"
+            android:background="@drawable/third_summary_bg"
+            android:text="Number of training center"
+            android:textColor="#ffffff"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:textSize="@dimen/dp20"
+            android:orientation="vertical">
+
+
+            <ImageView
+                android:layout_width="@dimen/dp50"
+                android:layout_height="@dimen/dp50"
+                android:src="@drawable/pending_image"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/dp25"
+                android:layout_marginRight="@dimen/dp25"
+                android:layout_marginBottom="@dimen/dp10"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:layout_marginTop="@dimen/dp10"
+                android:text="pending"
+                android:textColor="#ffffff"
+                android:textSize="@dimen/dp15"/>
+
+            <TextView
+                android:id="@+id/pending_count"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/dp25"
+                android:layout_marginRight="@dimen/dp25"
+                android:layout_marginBottom="@dimen/dp10"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:text=""
+                android:textColor="#ffffff"
+                android:textSize="@dimen/dp15"/>
+
+        </LinearLayout>
+
+
+    </LinearLayout>
+</LinearLayout>
+

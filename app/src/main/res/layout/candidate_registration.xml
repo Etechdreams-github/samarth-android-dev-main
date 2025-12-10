@@ -1,0 +1,932 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:style="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <androidx.appcompat.widget.Toolbar xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:id="@+id/toolbar_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/colorPrimary"
+        app:theme="@style/ToolBarStyle">
+
+        <TextView
+            android:id="@+id/toolbar_tittle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="30dp"
+            android:ems="28"
+            android:gravity="center"
+            android:maxLines="1"
+            android:paddingBottom="10dp"
+            android:paddingTop="10dp"
+            android:singleLine="true"
+            android:text="@string/user_password"
+            android:textColor="#ffffff"
+            android:textSize="@dimen/sp17"
+            android:textStyle="bold" />
+
+    </androidx.appcompat.widget.Toolbar>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:paddingLeft="@dimen/dp5"
+            android:paddingRight="@dimen/dp5">
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:padding="10dp">
+
+                    <de.hdodenhof.circleimageview.CircleImageView
+                        android:id="@+id/doc_image"
+                        android:layout_width="100dp"
+                        android:layout_height="70dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/user" />
+
+                    <ImageView
+                        android:id="@+id/user_image"
+                        android:layout_width="50dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginLeft="30dp"
+                        android:layout_gravity="center|bottom"
+                        android:tint="@color/colorPrimary"
+                        android:src="@drawable/camera" />
+                </FrameLayout>
+            </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/dp5"
+                android:text="Basic Details"
+                android:background="@color/colorPrimary"
+                android:textColor="@color/White"
+                android:textSize="@dimen/sp17" />
+        </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/dp5"
+                    android:text="@string/first_name"
+                    android:textColor="#000000"
+                    android:textSize="@dimen/sp15" />
+
+                <EditText
+                    android:id="@+id/fname"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dp35"
+                    android:background="@drawable/search_button"
+                    android:capitalize="words"
+                    android:digits="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ "
+                    android:hint="Enter First Name"
+                    android:inputType="textCapWords"
+                    android:padding="@dimen/dp5"
+                    android:singleLine="true"
+                    android:textSize="@dimen/sp14" />
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/dp5"
+                    android:text="@string/last_name"
+                    android:textColor="#000000"
+                    android:textSize="@dimen/sp15" />
+
+                <EditText
+                    android:id="@+id/lname"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dp35"
+                    android:background="@drawable/search_button"
+                    android:digits="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ "
+                    android:hint="Enter Last Name"
+                    android:inputType="textCapWords"
+                    android:padding="@dimen/dp5"
+                    android:singleLine="true"
+                    android:textSize="@dimen/sp15" />
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/dp5"
+                    android:text="Guardian First Name"
+                    android:textColor="#000000"
+                    android:textSize="@dimen/sp15" />
+
+                <EditText
+                    android:id="@+id/gname"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dp35"
+                    android:background="@drawable/search_button"
+                    android:digits="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ "
+                    android:hint="Enter Guardian First Name"
+                    android:inputType="textCapWords"
+                    android:padding="@dimen/dp5"
+                    android:singleLine="true"
+                    android:textSize="@dimen/sp15" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/dp5"
+                    android:text="Guardian Last Name"
+                    android:textColor="#000000"
+                    android:textSize="@dimen/sp15" />
+
+                <EditText
+                    android:id="@+id/glastname"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dp35"
+                    android:background="@drawable/search_button"
+                    android:digits="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ "
+                    android:hint="Enter Guardian Last Name"
+                    android:inputType="textCapWords"
+                    android:padding="@dimen/dp5"
+                    android:singleLine="true"
+                    android:textSize="@dimen/sp15" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/dp5"
+                    android:text="@string/mobile_number"
+                    android:textColor="#000000"
+                    android:textSize="@dimen/sp15" />
+
+                <EditText
+                    android:id="@+id/contact_number"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dp35"
+                    android:background="@drawable/search_button"
+                    android:hint="Enter Mobile Number"
+                    android:inputType="number"
+                    android:maxLength="10"
+                    android:padding="@dimen/dp5"
+                    android:singleLine="true"
+                    android:textSize="@dimen/sp15" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/dp5"
+                    android:text="Email Id"
+                    android:textColor="#000000"
+                    android:textSize="@dimen/sp15" />
+
+                <EditText
+                    android:id="@+id/email"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dp35"
+                    android:background="@drawable/search_button"
+                    android:hint="Enter Email Id"
+                    android:inputType="textCapWords"
+                    android:padding="@dimen/dp5"
+                    android:singleLine="true"
+                    android:textSize="@dimen/sp15" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/dp5"
+                    android:text="Aadhar Number"
+                    android:textColor="#000000"
+                    android:textSize="@dimen/sp15" />
+
+                <EditText
+                    android:id="@+id/addther"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dp35"
+                    android:background="@drawable/search_button"
+                    android:hint="Enter Aadhar Number"
+                    android:inputType="number"
+                    android:maxLength="12"
+                    android:padding="@dimen/dp5"
+                    android:singleLine="true"
+                    android:textSize="@dimen/sp15" />
+            </LinearLayout>
+
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/dp5"
+                    android:text="@string/State"
+                    android:textColor="#000000"
+                    android:textSize="@dimen/sp15" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dp35"
+                    android:background="@drawable/search_button">
+
+                    <Spinner
+                        android:id="@+id/candidate_state"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:spinnerMode="dialog" />
+                </LinearLayout>
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/dp5"
+                    android:text="@string/District"
+                    android:textColor="#000000"
+                    android:textSize="@dimen/sp15" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dp35"
+                    android:background="@drawable/search_button">
+
+                    <Spinner
+                        android:id="@+id/district"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:spinnerMode="dialog" />
+
+                </LinearLayout>
+
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/dp5"
+                    android:text="@string/dob"
+                    android:textColor="#000000"
+                    android:textSize="@dimen/sp15" />
+
+                <TextView
+                    android:id="@+id/dob"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dp35"
+                    android:background="@drawable/search_button"
+                    android:editable="false"
+                    android:hint="Enter Date of Birth"
+                    android:padding="@dimen/dp5"
+                    android:singleLine="true"
+                    android:textColor="#000000"
+                    android:textSize="@dimen/sp15" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dp10"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/dp5"
+                        android:text="@string/Gender"
+                        android:textColor="#000000"
+                        android:textSize="@dimen/sp17" />
+                </LinearLayout>
+
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <RadioGroup
+                        android:id="@+id/gender"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <RadioButton
+                            android:id="@+id/male"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Male" />
+
+                        <RadioButton
+                            android:id="@+id/female"
+                            android:layout_width="fill_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginLeft="@dimen/dp5"
+                            android:text="Female" />
+
+                    </RadioGroup>
+
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/dp5"
+                    android:layout_marginTop="10dp"
+                    android:text="I want to receive training from"
+                    android:background="@color/colorPrimary"
+                    android:textColor="@color/White"
+                    android:textSize="@dimen/sp17" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/dp5"
+                    android:text="Religion"
+                    android:textColor="#000000"
+                    android:textSize="@dimen/sp15" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/dp35"
+                        android:background="@drawable/search_button">
+
+                        <Spinner
+                            android:id="@+id/religion"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:spinnerMode="dialog" />
+                    </LinearLayout>
+
+                </LinearLayout>
+
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/dp5"
+                    android:text="Category"
+                    android:textColor="#000000"
+                    android:textSize="@dimen/sp15" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dp35"
+                    android:background="@drawable/search_button">
+
+                    <Spinner
+                        android:id="@+id/catogery"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:spinnerMode="dialog" />
+                </LinearLayout>
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/dp5"
+                    android:text="Minority"
+                    android:textColor="#000000"
+                    android:textSize="@dimen/sp15" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dp35"
+                    android:background="@drawable/search_button">
+
+                    <Spinner
+                        android:id="@+id/minority"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:entries="@array/minority"
+                        android:spinnerMode="dialog" />
+                </LinearLayout>
+
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/dp5"
+                    android:text="PWD"
+                    android:textColor="#000000"
+                    android:textSize="@dimen/sp15" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dp35"
+                    android:background="@drawable/search_button">
+
+                    <Spinner
+                        android:id="@+id/pwd"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:entries="@array/pwd"
+                        android:spinnerMode="dialog" />
+                </LinearLayout>
+
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/dp5"
+                    android:text="Highest Qualification"
+                    android:textColor="#000000"
+                    android:textSize="@dimen/sp15" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dp35"
+                    android:background="@drawable/search_button">
+
+                    <Spinner
+                        android:id="@+id/qualification"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:spinnerMode="dialog" />
+                </LinearLayout>
+
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/dp5"
+                    android:text="@string/preferred_state"
+                    android:textColor="#000000"
+                    android:textSize="@dimen/sp15" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dp35"
+                    android:background="@drawable/search_button">
+
+                    <Spinner
+                        android:id="@+id/prefered_state"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:spinnerMode="dialog" />
+                </LinearLayout>
+
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/dp5"
+                    android:text="@string/preferred_district"
+                    android:textColor="#000000"
+                    android:textSize="@dimen/sp15" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dp35"
+                    android:background="@drawable/search_button">
+
+                    <Spinner
+                        android:id="@+id/prefered_district"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:spinnerMode="dialog" />
+                </LinearLayout>
+
+
+            </LinearLayout>
+        <LinearLayout
+            android:id="@+id/tc_address_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/dp5"
+                android:text="@string/preferred_tc"
+                android:textColor="#000000"
+                android:textSize="@dimen/sp15" />
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:padding="5dp"
+                android:layout_height="wrap_content">
+                <RelativeLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent">
+
+                    <RelativeLayout
+                        android:id="@+id/header_layout"
+                        android:layout_width="match_parent"
+                        android:background="@color/colorPrimary"
+                        android:layout_height="match_parent">
+
+                        <LinearLayout
+                            android:id="@+id/serial_layout"
+                            android:layout_width="50dp"
+                            android:layout_height="match_parent"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/Sr_no"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+
+                                android:padding="@dimen/dp5"
+                                android:text="S.No."
+                                android:textColor="@color/White"
+                                android:textSize="@dimen/sp12" />
+                        </LinearLayout>
+                        <View
+                            android:id="@+id/view_sr"
+                            android:layout_width="2dp"
+                            android:layout_toRightOf="@id/serial_layout"
+                            android:layout_height="match_parent"
+                            android:background="@color/White"/>
+                        <LinearLayout
+                            android:id="@+id/training_name_layout"
+                            android:layout_width="200dp"
+                            android:layout_height="match_parent"
+                            android:layout_toRightOf="@id/view_sr"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/TrainingCenterName"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+
+                                android:padding="@dimen/dp5"
+                                android:text="Training Center Name"
+                                android:textColor="@color/White"
+                                android:textSize="@dimen/sp12" />
+                        </LinearLayout>
+                        <View
+                            android:id="@+id/view_tcname"
+                            android:layout_width="2dp"
+                            android:layout_toRightOf="@id/training_name_layout"
+                            android:layout_height="match_parent"
+                            android:background="@color/White"/>
+                        <LinearLayout
+                            android:id="@+id/training_center_address_layout"
+                            android:layout_width="250dp"
+                            android:layout_height="match_parent"
+                            android:layout_toRightOf="@id/view_tcname"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/TrainingCenterAddress"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+
+                                android:padding="@dimen/dp5"
+                                android:text="Training Center Address"
+                                android:textColor="@color/White"
+                                android:textSize="@dimen/sp12" />
+                        </LinearLayout>
+                        <View
+                            android:id="@+id/view_tcaddress"
+                            android:layout_width="2dp"
+                            android:layout_toRightOf="@id/training_center_address_layout"
+                            android:layout_height="match_parent"
+                            android:background="@color/White"/>
+                        <LinearLayout
+                            android:layout_width="70dp"
+                            android:layout_height="match_parent"
+
+                            android:gravity="center"
+                            android:layout_toRightOf="@id/view_tcaddress"
+                            android:orientation="vertical">
+
+
+                            <TextView
+                                android:id="@+id/select"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+
+                                android:padding="@dimen/dp5"
+                                android:text="Select"
+                                android:textColor="@color/White"
+                                android:textSize="@dimen/sp12" />
+                        </LinearLayout>
+                    </RelativeLayout>
+                    <FrameLayout
+
+                        android:layout_width="match_parent"
+                        android:layout_below="@id/header_layout"
+                        android:layout_height="match_parent">
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/training_recycler"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:clipToPadding="false" />
+
+                        <ProgressBar
+                            android:id="@+id/main_progress"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center" />
+
+                    </FrameLayout>
+                </RelativeLayout>
+            </HorizontalScrollView>
+        </LinearLayout>
+           <!-- <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/dp5"
+                    android:text="Preferred Training Center"
+                    android:textColor="#000000"
+                    android:textSize="@dimen/sp15" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dp35"
+                    android:background="@drawable/search_button"
+                    android:orientation="vertical">
+                    <Spinner
+                        android:id="@+id/preferred_training_center"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:hint=""
+                        android:textSize="@dimen/sp15" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/tc_address_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/dp5"
+                    android:text="Training Center Address"
+                    android:textColor="#000000"
+                    android:textSize="@dimen/sp17" />
+
+                <EditText
+                    android:id="@+id/tc_address"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dp35"
+                    android:background="@drawable/search_button"
+                    android:capitalize="words"
+                    android:digits="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ "
+                    android:hint="Enter TC Address"
+                    android:inputType="textCapWords"
+                    android:padding="@dimen/dp5"
+                    android:singleLine="true"
+                    android:textSize="@dimen/sp14" />
+            </LinearLayout>-->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/dp5"
+                    android:text="Sector"
+                    android:textColor="#000000"
+                    android:textSize="@dimen/sp15" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dp35"
+                    android:background="@drawable/search_button">
+
+                    <Spinner
+                        android:id="@+id/trade"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:spinnerMode="dialog" />
+                </LinearLayout>
+
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/dp5"
+                    android:text="Interested Course"
+                    android:textColor="#000000"
+                    android:textSize="@dimen/sp15" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dp35"
+                    android:background="@drawable/search_button">
+
+                    <Spinner
+                        android:id="@+id/interest_course"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:spinnerMode="dialog" />
+                </LinearLayout>
+
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/dp5"
+                    android:text="Remarks"
+                    android:textColor="#000000"
+                    android:textSize="@dimen/sp15" />
+
+                <EditText
+                    android:id="@+id/remarks"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dp120"
+                    android:layout_marginLeft="@dimen/dp5"
+                    android:background="@drawable/selector_background"
+                    android:gravity="top"
+                    android:hint="Enter Remarks"
+                    android:inputType="textCapWords"
+                    android:padding="@dimen/dp5"
+                    android:singleLine="true"
+                    android:textSize="@dimen/sp15" />
+            </LinearLayout>
+
+
+            <Button
+                android:id="@+id/registration_Save"
+                android:layout_width="120dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center"
+                android:layout_marginBottom="@dimen/dp10"
+                android:layout_marginTop="@dimen/dp15"
+                android:background="@drawable/round_corner_view"
+                android:text="SAVE"
+                android:textAllCaps="false"
+                android:textColor="@color/White"
+                android:textSize="@dimen/sp15"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+    </ScrollView>
+</LinearLayout>

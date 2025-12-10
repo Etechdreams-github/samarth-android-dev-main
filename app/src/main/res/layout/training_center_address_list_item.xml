@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="40dp"
+    >
+
+    <View
+        android:id="@+id/view"
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:background="@color/colorPrimary"/>
+    <RelativeLayout
+        android:id="@+id/header_layout"
+        android:layout_width="match_parent"
+        android:layout_below="@id/view"
+        android:background="@color/colorPrimaryLight"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:id="@+id/serial_layout"
+            android:layout_width="50dp"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/Sr_no"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+
+                android:padding="@dimen/dp5"
+                android:text="S.No."
+                android:textColor="@color/colorPrimary"
+                android:textSize="@dimen/sp12" />
+        </LinearLayout>
+        <View
+            android:id="@+id/view_sr"
+            android:layout_width="2dp"
+            android:layout_toRightOf="@id/serial_layout"
+            android:layout_height="match_parent"
+            android:background="@color/colorPrimary"/>
+        <LinearLayout
+            android:id="@+id/training_name_layout"
+            android:layout_width="200dp"
+            android:layout_height="match_parent"
+            android:layout_toRightOf="@id/view_sr"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/TrainingCenterName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+
+                android:padding="@dimen/dp5"
+                android:text="Training Center Name"
+                android:textColor="@color/colorPrimary"
+                android:textSize="@dimen/sp12" />
+        </LinearLayout>
+        <View
+            android:id="@+id/view_tcname"
+            android:layout_width="2dp"
+            android:layout_toRightOf="@id/training_name_layout"
+            android:layout_height="match_parent"
+            android:background="@color/colorPrimary"/>
+        <LinearLayout
+            android:id="@+id/training_center_address_layout"
+            android:layout_width="250dp"
+            android:layout_height="match_parent"
+            android:layout_toRightOf="@id/view_tcname"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/TrainingCenterAddress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+
+                android:padding="@dimen/dp5"
+                android:text="Training Center Address"
+                android:textColor="@color/colorPrimary"
+                android:textSize="@dimen/sp12" />
+        </LinearLayout>
+        <View
+            android:id="@+id/view_tcaddress"
+            android:layout_width="2dp"
+            android:layout_toRightOf="@id/training_center_address_layout"
+            android:layout_height="match_parent"
+            android:background="@color/colorPrimary"/>
+        <LinearLayout
+            android:layout_width="70dp"
+            android:layout_height="match_parent"
+
+            android:gravity="center"
+            android:layout_toRightOf="@id/view_tcaddress"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/Select_TrainingCenter"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:buttonTint="@color/colorPrimary"
+                />
+        </LinearLayout>
+    </RelativeLayout>
+</RelativeLayout>

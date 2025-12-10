@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <color name="colorPrimary">#34495E</color>
+    <color name="colorPrimarydark">#85919e</color>
+    <color name="colorPrimaryLight" tools:ignore="MissingDefaultResource">#c2c8ce</color>
+    <color name="colorPrimaryDark">#303F9F</color>
+    <color name="colorAccent">#000000</color>
+    <color name="ColorBlue">#03345d</color>
+    <color name="grey">#D7D7D7</color>
+    <color name="field_selected">#E6E5F4</color>
+    <color name="field_unselected">#adb6be</color>
+    <color name="White">#adb6be</color>
+    <color name="cancel">#E51400</color>
+    <color name="orange">#f7941d</color>
+    <color name="Second_circular_progress_default_background">#dbdadc</color>
+</resources>

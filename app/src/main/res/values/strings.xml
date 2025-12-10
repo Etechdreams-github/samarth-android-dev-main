@@ -1,0 +1,171 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">SCB- Textile Sector</string>
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+    <string name="action_settings">Logout</string>
+    <string name="projector_string" tools:ignore="ExtraTranslation">Availability of overhead projectors in Classrooms</string>
+    <string name="differently_able_text">Differently-abled friendly Training Centre (The Training Centre is accessible to differently-abled people</string>
+    <string name="available_cctv">No. of CCTVs available in all classrooms, labs, counseling area,reception area etc. covering entire training programme</string>
+    <string name="adharString">Availability of Adhar-Enabled Biometric Attendance System(AEBAS)</string>
+    <string name="cctv_string">Availability Of CCTV Cameras</string>
+    <string name="cleanwater">Availability of Safe/Clean Drinkibng Water</string>
+    <string name="two">Total Lab area/ Capacity of the Labs Total Lab area (Total carpet area of all the labs) Capacity of the lab in terms of number of trainee</string>
+    <string name="washroom">Availability of Seperate Washroom facility for male and female terainees</string>
+    <string name="one">Total Classroom area/ Capacity of Classrooms Total Classrooms Total classroom area (Toatal carpet area of all the classrooms) Capacity of the classroom in terms of number of trainees</string>
+    <string name="training_hour">Total Training Hours per day<font color='red'> </font></string>
+    <string name="working_hour">No. of Working Hours in a Day<font color='red'> </font></string>
+    <string name="batch_number">No. of Batches<font color='red'> </font></string>
+    <string name="spinner_prompt">Select Type Of Building</string>
+    <string name="custom_list_header">Custom list Spinner</string>
+    <string name="add_room_update">300sq./ft for 30 candidates(10sq./ft. per candidate)</string>
+    <string name="training_center_ame">Training Center Name<font color='red'> </font></string>
+    <string name="type_of_building">Building Architectural Layout <font color='red'> </font></string>
+    <string name="type_of_owner"> Lease / Rent / Owner Document</string>
+    <string name="house_number">House no./Bldng No./Apt No.<font color='red'> </font></string>
+    <string name="address_Line_one">Address<font color='red'> </font></string>
+    <string name="organization_name">Name of Organization<font color='red'> </font></string>
+    <string name="organization_type">Organization Type<font color='red'> </font></string>
+    <string name="other_details">Other Details<font color='red'> </font></string>
+    <string name="user_id">pmu@admin.com</string>
+    <string name="user_password">admin</string>
+    <string-array name="agency_name">
+        <item>Agency Name</item>
+
+    </string-array>
+    <string name="organization_sub_type">Organization Sub Type<font color='red'> </font></string>
+    <string name="start_up">Is Start-up<font color='red'> </font></string>
+    <string name="address_communication">Email Address For Communication<font color='red'> </font></string>
+    <string name="mobile">Mobile Number<font color='red'> </font></string>
+    <string name="name_client">Name of client<font color='red'> </font></string>
+    <string name="scheme_name">Scheme name<font color='red'> </font></string>
+    <string name="Project_status">Project status<font color='red'> </font></string>
+    <string name="Training_target">Training target <font color='red'> </font></string>
+    <string name="No_of_placement">No. of placement<font color='red'> </font></string>
+    <string name="Was_the_project_executed_as_Consortium">Was the project executed as Consortium<font color='red'> </font></string>
+    <string name="Upload_sanction_order">Upload sanction order<font color='red'> </font></string>
+    <string name="Upload_project_closure_certificate">Upload project closure certificate<font color='red'> </font></string>
+    <string name="trade">Trade<font color='red'> </font></string>
+    <string name="Date_anction">Date of sanction <font color='red'> </font></string>
+    <string name="Sanction_no">Sanction no.<font color='red'> </font></string>
+    <string name="Duration_in_months">Duration(in months) <font color='red'> </font></string>
+    <string name="No_of_trained_persons">No. of trained persons<font color='red'> </font></string>
+    <string name="phone">Phone Number<font color='red'> </font></string>
+    <string name="incorporation_number">Incorporation Number <font color='red'> </font></string>
+    <string name="barred_by">Barred By Center/ State<font color='red'> </font></string>
+    <string name="org_state">State<font color='red'> </font></string>
+    <string name="org_district">District<font color='red'> </font></string>
+    <string name="document">Incorporation Certificate Document <font color='red'> </font></string>
+    <string name="upload_document">Upload Certificate Document </string>
+    <string name="org_address">Organization Registered Address<font color='red'> </font></string>
+    <string name="addess_one">Address Line 1<font color='red'> </font></string>
+    <string name="town_village">Town/Village<font color='red'> </font></string>
+    <string name="address_Line_two">Address Line 2 </string>
+    <string name="address_Line_three">Address Line 3 </string>
+    <string name="landmark">Landmark</string>
+    <string name="state">State/UT<font color='red'> </font></string>
+    <string name="district">District<font color='red'> </font></string>
+    <string name="pin_code">Pin Code<font color='red'> </font></string>
+    <string name="area">Area/locality/sector<font color='red'> </font></string>
+    <string name="tehsil">Tehsil<font color='red'> </font></string>
+    <string name="town">Town<font color='red'> </font></string>
+    <string name="ward">Ward<font color='red'> </font></string>
+    <string name="Name_of_Trainer">Name of Trainer<font color='red'> </font></string>
+    <string name="Designation">Designation<font color='red'> </font></string>
+    <string name="Qualification">Qualification<font color='red'> </font></string>
+    <string name="Years_of_Experience_in_Textile">Years of Experience in Textile <font color='red'> </font></string>
+    <string name="user_name">User name</string>
+    <string name="circular_knitting_machine">Circular knitting machine<font color='red'> </font></string>
+    <string name="total_area_of_infrastructure_in_sq_ft">Total Area of Infrastructure In sq ft</string>
+    <string name="total_training_hours_per_day">Total Training Hours Per Day</string>
+    <string name="total_cctv">Total No. of CCTV <font color='red'> </font></string>
+    <string name="internet_connectivity">Internet Connectivity at Training Center <font color='red'> </font></string>
+    <string name="maximum_batch">Maximum No. of Batch Proposed(per day) <font color='red'> </font></string>
+    <string name="total_batch">Total No. of Batch Proposed(per annum) <font color='red'> </font></string>
+    <string name="batch_Size">Batch Size <font color='@android:color/red'><sup></sup></font></string>
+    <string name="aid_kit">Yes</string>
+    <string name="fire">Yes</string>
+    <string name="internetConnectivity">Airtel</string>
+    <string name="powe_backup">Yes</string>
+    <string name="qualification">MCA</string>
+    <string name="lift">No</string>
+    <string name="submit_next"><![CDATA[Save & Next]]></string>
+    <string name="info_pv">Information by PV</string>
+    <string name="confirmation_string">I hearby confirmed all the inputs provided are as per the actual infrastructure available at  center.</string>
+    <string name="LCD_Projector">LCD projector</string>
+    <string name="Computer_systems">Computer Systems</string>
+    <string name="candidate_registration">Candidate Registration</string>
+    <string name="note_text"><![CDATA[It is mandatory to upload 2 photograph of every machine type one from front and one from back.]]></string>
+    <string name="tc_not_found">TC not found</string>
+    <string name="first_name">First Name <font color='red'>*</font></string>
+    <string name="last_name">Last Name <font color='red'>*</font></string>
+    <string name="mobile_number">Mobile Number <font color='red'>*</font></string>
+    <string name="grievance">Grievance Category <font color='red'>*</font></string>
+    <string name="State">State <font color='red'>*</font></string>
+    <string name="District">District <font color='red'>*</font></string>
+    <string name="dob">Date of Birth <font color='red'>*</font></string>
+    <string name="Gender">Gender <font color='red'>*</font></string>
+    <string name="name">Name <font color='red'>*</font></string>
+    <string name="scheme">Scheme <font color='red'>*</font></string>
+    <string name="email_id">Email Id <font color='red'>*</font></string>
+    <string name="Subject">Subject <font color='red'>*</font></string>
+    <string name="preferred_state">Preferred State <font color='red'>*</font></string>
+    <string name="preferred_district">Preferred District <font color='red'>*</font></string>
+    <string name="preferred_tc">Preferred Training Center <font color='red'>*</font></string>
+    <string-array name="spinner_yes_no">
+        <item>-Select-</item>
+        <item>Yes</item>
+        <item>No</item>
+
+    </string-array>
+
+    <string-array name="desicion_making">
+        <item>-Select-</item>
+        <item>Accepted</item>
+        <item>Not Accepted</item>
+    </string-array>
+
+
+    <string-array name="pwd">
+        <item>Select</item>
+        <item>Yes</item>
+        <item>No</item>
+    </string-array>
+    <string-array name="minority">
+        <item>Select</item>
+        <item>Yes</item>
+        <item>No</item>
+    </string-array>
+    <!-- <string name="password_name">qwerty$pmu@2018</string>
+   <string name="user_text">ambrish.misra31@gmail.com</string>-->
+
+    <!--<string name="password_name">Csbrsrsjammu2</string>
+    <string name="user_text">sharmaaju01@gmail.com</string> -->
+
+    <!--<string name="password_name">Csbcbtbangalore</string>
+    <string name="user_text"> saahmed31@gmail.com</string>-->
+    <!--    <string name="password_name">qwerty$pmu@2018</string>
+        <string name="user_text">me.repaswal@gmail.com</string> -->
+
+    <!-- <string name="password_name">qwerty$pmu@2018</string>
+    <string name="user_text">rkg1.1@rediffmail.com</string>-->
+    <!--<string name="user_text">wscagt@gmail.com</string>
+    <string name="password_name">qwerty$pmu@2018</string>-->
+    <string name="user_text">anilbhisikar62@gmail.com</string>
+    <string name="password_name">qwerty$pmu@2018</string>
+    <string name="address">Address</string>
+
+    <!-- <string name="ip_user_text">society.mci@gmail.com</string>-->
+    <!-- <string name="ip_user_text">rgangwar@aaditsystems.com</string>-->
+    <string name="ip_user_text">pradeep.tc@gt.com</string>
+    <string name="ip_password_name">admin</string>
+    <string name="note_selfi">Note:- Please upload a photograph of yourself in front of the training centre premises at the given address. The PVE and training centre should both be clearly visible in the photograph.</string>
+    <string name="whether_training_center_is_working_in_apparel_garmenting_home_furnishing_and_made_ups_segments"><![CDATA[Whether training center is working in Apparel & garmenting, Home furnishing and Made-Ups segments?]]></string>
+    <string name="check_internet">Check Internet Connection</string>
+    <string name="server_error">Server Error</string>
+    <string name="toast_upload_images">You cannot upload more than 4 images.</string>
+
+    <!-- <string name="password_name">123456</string>
+     <string name="user_text">subhrajeet.sagar@gmail.com</string>-->
+
+
+</resources>
