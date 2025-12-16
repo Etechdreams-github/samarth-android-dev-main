@@ -17,6 +17,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
 import samarth.mot.com.Common.Common;
 import samarth.mot.com.Common.GPSTracker;
@@ -210,43 +211,36 @@ public class Login_Separation extends AppCompatActivity implements View.OnClickL
 
     @SuppressLint("NewApi")
     public void checkPermission() {
-        List<String> permissionsNeeded = new ArrayList<String>();
-        final List<String> permissionsList = new ArrayList<String>();
-        if (!addPermission(permissionsList, Manifest.permission.ACCESS_FINE_LOCATION))
-            permissionsNeeded.add("GPS");
-        if (!addPermission(permissionsList, Manifest.permission.ACCESS_COARSE_LOCATION))
-            permissionsNeeded.add("Network location");
-        if (!addPermission(permissionsList, Manifest.permission.CAMERA))
-            permissionsNeeded.add("Camera");
-        if (!addPermission(permissionsList, Manifest.permission.WRITE_EXTERNAL_STORAGE))
-            permissionsNeeded.add("Storage");
-        if (!permissionsList.isEmpty()) {
-            if (!permissionsNeeded.isEmpty()) {
-                String message = "You need to grant access to " + permissionsNeeded.get(0);
-                for (int i = 1; i < permissionsNeeded.size(); i++)
-                    message = message + ", " + permissionsNeeded.get(i);
 
+        List<String> permissionsList = new ArrayList<>();
 
-                requestPermissions(permissionsList.toArray(new String[permissionsList.size()]),
-                        REQUEST_CODE_ASK_MULTIPLE_PERMISSIONS);
+        // Location
+        addPermissionIfNeeded(permissionsList, Manifest.permission.ACCESS_FINE_LOCATION);
+        addPermissionIfNeeded(permissionsList, Manifest.permission.ACCESS_COARSE_LOCATION);
 
+        // Camera
+        addPermissionIfNeeded(permissionsList, Manifest.permission.CAMERA);
 
-//                showMessageOKCancel(message,
-//                        new DialogInterface.OnClickListener() {
-//                            @SuppressLint("NewApi")
-//                            @Override
-//                            public void onClick(DialogInterface dialog, int which) {
-//                                requestPermissions(permissionsList.toArray(new String[permissionsList.size()]),
-//                                        REQUEST_CODE_ASK_MULTIPLE_PERMISSIONS);
-//                            }
-//                        }
-                return;
-            }
-            requestPermissions(permissionsList.toArray(new String[permissionsList.size()]),
-                    REQUEST_CODE_ASK_MULTIPLE_PERMISSIONS);
-            return;
+        // Storage (Android-version aware)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            addPermissionIfNeeded(permissionsList, Manifest.permission.READ_MEDIA_IMAGES);
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            addPermissionIfNeeded(permissionsList, Manifest.permission.READ_EXTERNAL_STORAGE);
         }
 
+        if (!permissionsList.isEmpty()) {
+            requestPermissions(
+                    permissionsList.toArray(new String[0]),
+                    REQUEST_CODE_ASK_MULTIPLE_PERMISSIONS
+            );
+        }
+    }
+
+    private void addPermissionIfNeeded(List<String> list, String permission) {
+        if (ContextCompat.checkSelfPermission(this, permission)
+                != PackageManager.PERMISSION_GRANTED) {
+            list.add(permission);
+        }
     }
 
     private boolean addPermission(List<String> permissionsList, String permission) {

@@ -1170,7 +1170,7 @@ public class TrainingCenterDetailsTab extends Fragment implements View.OnClickLi
                             spinnerDistrict.setEnabled(false);
 
                         } else if (getActivity().getIntent().getStringExtra("VIEW").equalsIgnoreCase("accept")) {*/
-                        editTrainingCenterName.setEnabled(false);
+              /*          editTrainingCenterName.setEnabled(false);
                         editAddressLineOne.setEnabled(false);
                         editPinCode.setEnabled(false);
                         contact_name.setEnabled(false);
@@ -1183,7 +1183,7 @@ public class TrainingCenterDetailsTab extends Fragment implements View.OnClickLi
                         spinnerState.setEnabled(false);
                         spinnerDistrict.setEnabled(false);
                         Private_Organization.setEnabled(false);
-                        Organization_Under_Ministry.setEnabled(false);
+                        Organization_Under_Ministry.setEnabled(false);*/
 
                         state_spinner_layout.setBackgroundColor(Color.parseColor("#D3D3D3"));
                         district_spinner_layout.setBackgroundColor(Color.parseColor("#D3D3D3"));
