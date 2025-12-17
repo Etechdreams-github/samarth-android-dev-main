@@ -33,6 +33,7 @@ import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
+import android.widget.RatingBar;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -186,6 +187,12 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
     private double latitude;
     private double longitude;
 
+    private EditText remarksET;
+    private RatingBar ratingBar;
+
+    String ratingGivenByUser;
+
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -242,6 +249,9 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
         coordinatorNameET = findViewById(R.id.coordinator_name);
         coordinatorMobileET = findViewById(R.id.coordinator_phone);
         coordinatorEmailET = findViewById(R.id.coordinator_email);
+        remarksET = findViewById(R.id.remarks);
+        ratingBar = findViewById(R.id.rating_bar);
+
 
         ipNameET.setText(ipName);
         tcNameET.setText(tcName);
@@ -300,6 +310,16 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
         getMachineList();
 
         getLocationSettings();
+
+        // Listen for rating changes
+        ratingBar.setOnRatingBarChangeListener(new RatingBar.OnRatingBarChangeListener() {
+            @Override
+            public void onRatingChanged(RatingBar ratingBar, float rating, boolean fromUser) {
+                if (fromUser) {
+                    ratingGivenByUser = String.valueOf(rating);
+                }
+            }
+        });
     }
 
     private void sendUserToLocationSettingsScreen() {
@@ -496,6 +516,12 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
         else if(isLocationUnavailable()) {
             gpsTracker.showEnabledAlert();
         }
+        else if (remarksET.getText().toString().trim().isEmpty()) {
+            Toast.makeText(this, "Please enter remarks", Toast.LENGTH_LONG).show();
+        }
+        else if (ratingBar.getRating() == 0) {
+            Toast.makeText(this, "Please give ratings", Toast.LENGTH_LONG).show();
+        }
         else {
            saveVerificationForm();
         }
@@ -576,6 +602,8 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
                     .addFormDataPart("sign_tc_coordinator", tcFilename + ".png", tcFileBody)
                     .addFormDataPart("sign_pve", voFilename + ".png", voFileBody)
                     .addFormDataPart("device_id", session.getDeviceId(this))
+                    .addFormDataPart("remarks", remarksET.getText().toString())
+                    .addFormDataPart("ratings", ratingGivenByUser)
                     .build();
             okhttp3.Request request = new okhttp3.Request.Builder()
                     .url(CommonUrl.LIVE_PHYSICAL_VERIFICATION_SUBMIT)

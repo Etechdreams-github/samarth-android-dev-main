@@ -2284,6 +2284,69 @@
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="15dp"
+                            android:layout_marginTop="5dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/dp5"
+                                android:text="Remarks"
+                                android:textColor="@color/colorPrimary"
+                                android:textSize="@dimen/sp14"
+                                android:textStyle="bold" />
+
+
+                            <EditText
+                                android:id="@+id/remarks"
+                                android:layout_width="match_parent"
+                                android:layout_height="@dimen/dp80"
+                                android:layout_marginTop="10dp"
+                                android:background="@drawable/selector_background"
+                                android:gravity="top"
+                                android:textColor="@color/colorPrimary"
+                                android:padding="@dimen/dp5"
+                                android:spinnerMode="dialog" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp"
+                            android:layout_marginHorizontal="15dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="15dp"
+                                android:text="Rating"
+                                android:textColor="@color/colorPrimary"
+                                android:textSize="@dimen/sp14"
+                                android:textStyle="bold" />
+
+                            <RatingBar
+                                android:id="@+id/rating_bar"
+                                style="@style/Widget.AppCompat.RatingBar"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:numStars="5"
+                                android:stepSize="1"
+                                android:rating="0"
+                                android:isIndicator="false"
+                                android:layout_marginTop="5dp"
+                                android:progressTint="@color/colorPrimary"
+                                android:progressBackgroundTint="@android:color/white"
+                            android:secondaryProgressTint="@android:color/white"
+                                android:scaleX="1.0"
+                                android:scaleY="1.0" />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
                             android:layout_marginTop="10dp"
                             android:gravity="center"
                             android:orientation="vertical">
