@@ -19,6 +19,8 @@ import android.os.StrictMode;
 import android.provider.MediaStore;
 import android.provider.Settings;
 import android.text.Editable;
+import android.text.InputType;
+import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.util.Base64;
 import android.util.Log;
@@ -119,14 +121,20 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
     private Button submitButton;
     private EditText traineePresentET;
 
+    private EditText trainerPresentET;
+    private EditText biometricAvailabilityET;
+    private EditText cctvAvailabilityET;
+//    private EditText amenitiesAvailabilityET;
+
     private String[] options = new String[]{"Select", "Yes", "No"};
-    //private Spinner spinner1;
+    private Spinner amenitiesSpinner;
+   /* //private Spinner spinner1;
     private Spinner spinner2;
     private Spinner spinner3;
     private Spinner spinner4;
     //private Spinner spinner5;
     private Spinner spinner6;
-    //private Spinner spinner7;
+    //private Spinner spinner7;*/
 
     private String ipId;
     private String ipName;
@@ -179,7 +187,8 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
     private List<String> machineList;
 
     List<TextView> machineTextViewList;
-    List<Spinner> verificationSpinnerList;
+//    List<Spinner> verificationSpinnerList;
+    private List<EditText> verificationEditTextList;
 
     JSONObject machineVerificationJson;
 
@@ -253,6 +262,12 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
         ratingBar = findViewById(R.id.rating_bar);
 
 
+        trainerPresentET = findViewById(R.id.trainer_present_et);
+        biometricAvailabilityET = findViewById(R.id.biometric_availability_et);
+        cctvAvailabilityET = findViewById(R.id.cctv_availability_et);
+//        amenitiesAvailabilityET = findViewById(R.id.basic_amenities_availability_et);
+
+
         ipNameET.setText(ipName);
         tcNameET.setText(tcName);
         dateTimeET.setText(unixToDate(tcVisitDatetime));
@@ -274,13 +289,14 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
         tcBtn.setOnClickListener(this);
         voBtn.setOnClickListener(this);
 
-        //spinner1 = findViewById(R.id.spinner1);
+        amenitiesSpinner = findViewById(R.id.spinner6);
+    /*    //spinner1 = findViewById(R.id.spinner1);
         spinner2 = findViewById(R.id.spinner2);
         spinner3 = findViewById(R.id.spinner3);
         spinner4 = findViewById(R.id.spinner4);
         //spinner5 = findViewById(R.id.spinner5);
         spinner6 = findViewById(R.id.spinner6);
-        //spinner7 = findViewById(R.id.spinner7);
+        //spinner7 = findViewById(R.id.spinner7);*/
 
         submitButton = findViewById(R.id.submit_btn);
         traineePresentET = findViewById(R.id.trainee_present_et);
@@ -298,13 +314,14 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
         //changes for test
         classroomImageView = findViewById(R.id.batch_classroom_image);
 
-        //initSpinner(spinner1);
+        initSpinner(amenitiesSpinner);
+      /*  //initSpinner(spinner1);
         initSpinner(spinner2);
         initSpinner(spinner3);
         initSpinner(spinner4);
         //initSpinner(spinner5);
         initSpinner(spinner6);
-        //initSpinner(spinner7);
+        //initSpinner(spinner7);*/
         initMachines();
 
         getMachineList();
@@ -393,6 +410,34 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
 
 
     private void initMachines() {
+        if (machineList == null || machineList.isEmpty()) return;
+
+        machineTextViewList = new ArrayList<>();
+        verificationEditTextList = new ArrayList<>();
+
+        for (int i = 0; i < machineList.size(); i++) {
+
+            View view = getLayoutInflater()
+                    .inflate(R.layout.item_machine_verify, batchLinearLayout, false);
+
+            TextView textView = view.findViewById(R.id.machine_name);
+            EditText editText = view.findViewById(R.id.basic_amenities_availability_et);
+
+            textView.setText(machineList.get(i));
+
+            // Optional: set hint or default value
+//            editText.setHint("Enter quantity");
+            editText.setInputType(InputType.TYPE_CLASS_NUMBER);
+
+            machineTextViewList.add(textView);
+            verificationEditTextList.add(editText);
+
+            batchLinearLayout.addView(view);
+        }
+    }
+
+/*
+    private void initMachines() {
         if(machineList == null) return;
 
         machineTextViewList = new ArrayList<>();
@@ -415,6 +460,7 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
             batchLinearLayout.addView(view);
         }
     }
+*/
 
     private void getMachineList() {
         RequestQueue queue = Volley.newRequestQueue(this);
@@ -485,19 +531,27 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
         }
 
 
-        if(spinner2.getSelectedItemPosition() == 0) {
+        if(trainerPresentET.getText().toString().trim().length() == 0) {
+            trainerPresentET.setError("Required");
+            trainerPresentET.requestFocus();
             Toast.makeText(this, "Please provide response for Trainer present", Toast.LENGTH_LONG).show();
         }
-        else if(spinner3.getSelectedItemPosition() == 0) {
+        else if(biometricAvailabilityET.getText().toString().trim().length() == 0) {
+            biometricAvailabilityET.setError("Required");
+            biometricAvailabilityET.requestFocus();
             Toast.makeText(this, "Please provide response for Availability of Biometric device", Toast.LENGTH_LONG).show();
         }
-        else if(spinner4.getSelectedItemPosition() == 0) {
+        else if(cctvAvailabilityET.getText().toString().trim().length() == 0) {
+            cctvAvailabilityET.setError("Required");
+            cctvAvailabilityET.requestFocus();
             Toast.makeText(this, "Please provide response for Availability of CCTV Cameras", Toast.LENGTH_LONG).show();
         }
         else if(traineePresentET.getText().toString().trim().length() == 0) {
+            traineePresentET.setError("Required");
+            traineePresentET.requestFocus();
             Toast.makeText(this, "Please enter no. of trainees physically present", Toast.LENGTH_LONG).show();
         }
-        else if(spinner6.getSelectedItemPosition() == 0) {
+        else if(amenitiesSpinner.getSelectedItemPosition() == 0) {
             Toast.makeText(this, "Please provide response for Availability of basic amenities at Training center like water/washrooms/ Fire safety equipment", Toast.LENGTH_LONG).show();
         }
 
@@ -543,6 +597,51 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
     }
 
     private boolean verifyMachineInput() {
+
+        machineVerificationJson = new JSONObject();
+
+        if (machineList == null ||
+                verificationEditTextList == null ||
+                verificationEditTextList.isEmpty()) {
+
+            Toast.makeText(this,
+                    "Unable to verify batch machines",
+                    Toast.LENGTH_LONG).show();
+            return false;
+        }
+
+        for (int i = 0; i < verificationEditTextList.size(); i++) {
+
+            EditText editText = verificationEditTextList.get(i);
+            String machineName = machineTextViewList.get(i)
+                    .getText().toString().trim();
+
+            String value = editText.getText().toString().trim();
+
+            // Validation
+            if (TextUtils.isEmpty(value)) {
+                editText.setError("Required");
+                Toast.makeText(this,
+                        "Please enter value for " + machineName,
+                        Toast.LENGTH_LONG).show();
+                editText.requestFocus();
+                return false;
+            }
+
+            try {
+                // Example: {"Machine A":"5","Machine B":"2"}
+                machineVerificationJson.put(machineName, value);
+            } catch (JSONException e) {
+                e.printStackTrace();
+                return false;
+            }
+        }
+
+        Log.e(TAG, machineVerificationJson.toString());
+        return true;
+    }
+
+   /* private boolean verifyMachineInput() {
         machineVerificationJson = new JSONObject();
         if(machineList == null || verificationSpinnerList == null){
             Toast.makeText(this, "Unable to verify batch machines", Toast.LENGTH_LONG).show();
@@ -563,7 +662,7 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
         }
         Log.e(TAG, machineVerificationJson.toString());
         return true;
-    }
+    }*/
 
 
     private void saveVerificationForm() {
@@ -593,17 +692,17 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
                     .addFormDataPart("tc_visit_datetime", String.valueOf(tcVisitDatetime))
                     .addFormDataPart("present_trainee_count", traineePresentET.getText().toString())
                     .addFormDataPart("machine_verification", machineVerificationJson.toString())
-                    .addFormDataPart("is_trainer_available", options[spinner2.getSelectedItemPosition()])
-                    .addFormDataPart("is_biometric_available", options[spinner3.getSelectedItemPosition()])
-                    .addFormDataPart("is_cctv_available", options[spinner4.getSelectedItemPosition()])
+                    .addFormDataPart("is_trainer_available", trainerPresentET.getText().toString())
+                    .addFormDataPart("is_biometric_available", biometricAvailabilityET.getText().toString())
+                    .addFormDataPart("is_cctv_available", cctvAvailabilityET.getText().toString())
                     .addFormDataPart("batch_image", batchFilename + ".png", batchFileBody)
                     .addFormDataPart("classroom_image", classroomFilename +".png", classroomFileBody)
-                    .addFormDataPart("is_basic_amenities", options[spinner6.getSelectedItemPosition()])
+                    .addFormDataPart("is_basic_amenities", options[amenitiesSpinner.getSelectedItemPosition()])
                     .addFormDataPart("sign_tc_coordinator", tcFilename + ".png", tcFileBody)
                     .addFormDataPart("sign_pve", voFilename + ".png", voFileBody)
                     .addFormDataPart("device_id", session.getDeviceId(this))
                     .addFormDataPart("remarks", remarksET.getText().toString())
-                    .addFormDataPart("ratings", ratingGivenByUser)
+                    .addFormDataPart("rating", ratingGivenByUser)
                     .build();
             okhttp3.Request request = new okhttp3.Request.Builder()
                     .url(CommonUrl.LIVE_PHYSICAL_VERIFICATION_SUBMIT)
@@ -1256,15 +1355,36 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
                 Toast.makeText(this, "Camera permission is required.", Toast.LENGTH_LONG).show();
             }
             requestPermissions(new String[]{Manifest.permission.CAMERA}, REQUEST_CAMERA_PERMISSION);
-        } else if (ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE)
-                != PackageManager.PERMISSION_GRANTED) {
-            if (shouldShowRequestPermissionRationale(Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
+        } else if (
+                (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                        ContextCompat.checkSelfPermission(this, Manifest.permission.READ_MEDIA_IMAGES)
+                                != PackageManager.PERMISSION_GRANTED)
 
-                Toast.makeText(this, "Permission to use Storage", Toast.LENGTH_SHORT).show();
+                        ||
+
+                        (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU &&
+                                ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE)
+                                        != PackageManager.PERMISSION_GRANTED)
+        ) {
+
+            String permission;
+            String message;
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                permission = Manifest.permission.READ_MEDIA_IMAGES;
+                message = "Permission required to access images";
             } else {
-                Toast.makeText(this, "Storage permission is required.", Toast.LENGTH_LONG).show();
+                permission = Manifest.permission.READ_EXTERNAL_STORAGE;
+                message = "Permission required to access storage";
             }
-            requestPermissions(new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, REQUEST_STORAGE_PERMISSION);
+
+            if (shouldShowRequestPermissionRationale(permission)) {
+                Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+            } else {
+                Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+            }
+
+            requestPermissions(new String[]{permission}, REQUEST_STORAGE_PERMISSION);
         } else {
             if(view == uploadBatchImageButton) {
                 initCameraIntent(view);

@@ -1807,25 +1807,47 @@
                                             <LinearLayout
                                                 android:layout_width="match_parent"
                                                 android:layout_height="wrap_content"
-                                                android:layout_marginLeft="@dimen/dp10"
-                                                android:layout_marginRight="@dimen/dp10"
-                                                android:layout_marginTop="@dimen/dp5"
-                                                android:layout_weight="1"
-                                                android:background="@drawable/selector_background">
+                                                android:layout_weight="1">
 
-                                                <Spinner
-                                                    android:id="@+id/spinner2"
+                                                <EditText
+                                                    android:id="@+id/trainer_present_et"
                                                     android:layout_width="match_parent"
                                                     android:layout_height="@dimen/dp30"
+                                                    android:layout_marginLeft="@dimen/dp10"
+                                                    android:layout_marginRight="@dimen/dp10"
+                                                    android:layout_marginTop="@dimen/dp5"
+                                                    android:background="@drawable/selector_background"
                                                     android:focusable="true"
                                                     android:focusableInTouchMode="true"
-                                                    android:gravity="center"
-                                                    android:inputType="text|textCapWords|textCapSentences"
                                                     android:padding="@dimen/dp5"
                                                     android:singleLine="true"
                                                     android:textColor="@color/colorPrimary"
-                                                    android:textSize="@dimen/sp12" />
+                                                    android:textSize="@dimen/sp12"
+                                                    android:inputType="number"/>
                                             </LinearLayout>
+
+                                            <!--  <LinearLayout
+                                                  android:layout_width="match_parent"
+                                                  android:layout_height="wrap_content"
+                                                  android:layout_marginLeft="@dimen/dp10"
+                                                  android:layout_marginRight="@dimen/dp10"
+                                                  android:layout_marginTop="@dimen/dp5"
+                                                  android:layout_weight="1"
+                                                  android:background="@drawable/selector_background">
+
+                                                  <Spinner
+                                                      android:id="@+id/spinner2"
+                                                      android:layout_width="match_parent"
+                                                      android:layout_height="@dimen/dp30"
+                                                      android:focusable="true"
+                                                      android:focusableInTouchMode="true"
+                                                      android:gravity="center"
+                                                      android:inputType="text|textCapWords|textCapSentences"
+                                                      android:padding="@dimen/dp5"
+                                                      android:singleLine="true"
+                                                      android:textColor="@color/colorPrimary"
+                                                      android:textSize="@dimen/sp12" />
+                                              </LinearLayout>-->
 
                                         </LinearLayout>
 
@@ -1846,7 +1868,7 @@
                                                     android:layout_marginTop="@dimen/dp5"
                                                     android:padding="5dp"
                                                     android:paddingTop="@dimen/dp5"
-                                                    android:text="Availability of Biometric device"
+                                                    android:text="Number of Biometric device"
                                                     android:textColor="@color/colorPrimary"
                                                     android:textSize="@dimen/sp15"
                                                     android:textStyle="bold" />
@@ -1865,6 +1887,27 @@
                                                 android:background="@color/colorPrimary" />
 
                                             <LinearLayout
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content"
+                                                android:layout_weight="1">
+
+                                                <EditText
+                                                    android:id="@+id/biometric_availability_et"
+                                                    android:layout_width="match_parent"
+                                                    android:layout_height="@dimen/dp30"
+                                                    android:layout_marginLeft="@dimen/dp10"
+                                                    android:layout_marginRight="@dimen/dp10"
+                                                    android:layout_marginTop="@dimen/dp5"
+                                                    android:background="@drawable/selector_background"
+                                                    android:focusable="true"
+                                                    android:focusableInTouchMode="true"
+                                                    android:padding="@dimen/dp5"
+                                                    android:singleLine="true"
+                                                    android:textColor="@color/colorPrimary"
+                                                    android:textSize="@dimen/sp12"
+                                                    android:inputType="number"/>
+                                            </LinearLayout>
+                                  <!--          <LinearLayout
                                                 android:layout_width="match_parent"
                                                 android:layout_height="wrap_content"
                                                 android:layout_marginLeft="@dimen/dp10"
@@ -1885,7 +1928,7 @@
                                                     android:singleLine="true"
                                                     android:textColor="@color/colorPrimary"
                                                     android:textSize="@dimen/sp12" />
-                                            </LinearLayout>
+                                            </LinearLayout>-->
 
                                         </LinearLayout>
 
@@ -1906,7 +1949,7 @@
                                                     android:layout_marginTop="@dimen/dp5"
                                                     android:padding="5dp"
                                                     android:paddingTop="@dimen/dp5"
-                                                    android:text="Availability of CCTV Cameras"
+                                                    android:text="Number of CCTV Cameras"
                                                     android:textColor="@color/colorPrimary"
                                                     android:textSize="@dimen/sp15"
                                                     android:textStyle="bold" />
@@ -1927,6 +1970,27 @@
                                             <LinearLayout
                                                 android:layout_width="match_parent"
                                                 android:layout_height="wrap_content"
+                                                android:layout_weight="1">
+
+                                                <EditText
+                                                    android:id="@+id/cctv_availability_et"
+                                                    android:layout_width="match_parent"
+                                                    android:layout_height="@dimen/dp30"
+                                                    android:layout_marginLeft="@dimen/dp10"
+                                                    android:layout_marginRight="@dimen/dp10"
+                                                    android:layout_marginTop="@dimen/dp5"
+                                                    android:background="@drawable/selector_background"
+                                                    android:focusable="true"
+                                                    android:focusableInTouchMode="true"
+                                                    android:padding="@dimen/dp5"
+                                                    android:singleLine="true"
+                                                    android:textColor="@color/colorPrimary"
+                                                    android:textSize="@dimen/sp12"
+                                                    android:inputType="number"/>
+                                            </LinearLayout>
+                                           <!-- <LinearLayout
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content"
                                                 android:layout_marginLeft="@dimen/dp10"
                                                 android:layout_marginRight="@dimen/dp10"
                                                 android:layout_marginTop="@dimen/dp5"
@@ -1945,7 +2009,7 @@
                                                     android:singleLine="true"
                                                     android:textColor="@color/colorPrimary"
                                                     android:textSize="@dimen/sp12" />
-                                            </LinearLayout>
+                                            </LinearLayout>-->
 
                                         </LinearLayout>
 
@@ -2043,6 +2107,27 @@
                                                 android:layout_height="match_parent"
                                                 android:background="@color/colorPrimary" />
 
+                                         <!--   <LinearLayout
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content"
+                                                android:layout_weight="1">
+
+                                                <EditText
+                                                    android:id="@+id/basic_amenities_availability_et"
+                                                    android:layout_width="match_parent"
+                                                    android:layout_height="@dimen/dp30"
+                                                    android:layout_marginLeft="@dimen/dp10"
+                                                    android:layout_marginRight="@dimen/dp10"
+                                                    android:layout_marginTop="@dimen/dp5"
+                                                    android:background="@drawable/selector_background"
+                                                    android:focusable="true"
+                                                    android:focusableInTouchMode="true"
+                                                    android:padding="@dimen/dp5"
+                                                    android:singleLine="true"
+                                                    android:textColor="@color/colorPrimary"
+                                                    android:textSize="@dimen/sp12"
+                                                    android:inputType="number"/>
+                                            </LinearLayout>-->
                                             <LinearLayout
                                                 android:layout_width="match_parent"
                                                 android:layout_height="wrap_content"

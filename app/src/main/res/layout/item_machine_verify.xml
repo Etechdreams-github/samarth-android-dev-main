@@ -40,6 +40,27 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_weight="1">
+
+        <EditText
+            android:id="@+id/basic_amenities_availability_et"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp30"
+            android:layout_marginLeft="@dimen/dp10"
+            android:layout_marginRight="@dimen/dp10"
+            android:layout_marginTop="@dimen/dp5"
+            android:background="@drawable/selector_background"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
+            android:padding="@dimen/dp5"
+            android:singleLine="true"
+            android:textColor="@color/colorPrimary"
+            android:textSize="@dimen/sp12"
+            android:inputType="number"/>
+    </LinearLayout>
+  <!--  <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:layout_marginLeft="@dimen/dp10"
         android:layout_marginTop="@dimen/dp5"
         android:layout_marginRight="@dimen/dp10"
@@ -59,7 +80,7 @@
             android:textColor="@color/colorPrimary"
             android:textSize="@dimen/sp12" />
 
-    </LinearLayout>
+    </LinearLayout>-->
 
 </LinearLayout>
 
