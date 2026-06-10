@@ -13,6 +13,52 @@ import androidx.core.content.ContextCompat;
 
 public class Utility {
 
+    public static final int CAMERA_PERMISSION_CODE = 201;
+
+    public static boolean checkCameraPermission(final Context context) {
+
+        if (ContextCompat.checkSelfPermission(
+                context,
+                Manifest.permission.CAMERA
+        ) != PackageManager.PERMISSION_GRANTED) {
+
+            requestCameraPermission(context);
+            return false;
+        }
+
+        return true;
+    }
+
+    private static void requestCameraPermission(final Context context) {
+
+        if (ActivityCompat.shouldShowRequestPermissionRationale(
+                (Activity) context,
+                Manifest.permission.CAMERA)) {
+
+            new AlertDialog.Builder(context)
+                    .setTitle("Camera Permission Required")
+                    .setMessage("Camera permission is required to capture photos.")
+                    .setCancelable(true)
+                    .setPositiveButton(android.R.string.ok,
+                            (dialog, which) ->
+                                    ActivityCompat.requestPermissions(
+                                            (Activity) context,
+                                            new String[]{Manifest.permission.CAMERA},
+                                            CAMERA_PERMISSION_CODE))
+                    .show();
+
+        } else {
+            ActivityCompat.requestPermissions(
+                    (Activity) context,
+                    new String[]{Manifest.permission.CAMERA},
+                    CAMERA_PERMISSION_CODE);
+        }
+    }
+}
+
+/*
+public class Utility {
+
     public static final int STORAGE_PERMISSION_CODE = 123;
 
     public static boolean checkPermission(final Context context) {
@@ -77,63 +123,4 @@ public class Utility {
                     STORAGE_PERMISSION_CODE);
         }
     }
-}
-
-/*
-package samarth.mot.com.Common;
-
-import android.Manifest;
-import android.annotation.TargetApi;
-import android.app.Activity;
-import android.content.Context;
-import android.content.DialogInterface;
-import android.content.pm.PackageManager;
-import android.os.Build;
-
-import androidx.appcompat.app.AlertDialog;
-import androidx.core.app.ActivityCompat;
-import androidx.core.content.ContextCompat;
-
-
-*/
-/**
- * Created by Shreya Kotak on 12/05/16.
- *//*
-
-public class Utility {
-    public static final int MY_PERMISSIONS_REQUEST_READ_EXTERNAL_STORAGE = 123;
-
-    @TargetApi(Build.VERSION_CODES.JELLY_BEAN)
-    public static boolean checkPermission(final Context context)
-    {
-        int currentAPIVersion = Build.VERSION.SDK_INT;
-        if(currentAPIVersion>= Build.VERSION_CODES.M)
-        {
-            if (ContextCompat.checkSelfPermission(context, Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
-                if (ActivityCompat.shouldShowRequestPermissionRationale((Activity) context, Manifest.permission.READ_EXTERNAL_STORAGE)) {
-                    AlertDialog.Builder alertBuilder = new AlertDialog.Builder(context);
-                    alertBuilder.setCancelable(true);
-                    alertBuilder.setTitle("Permission necessary");
-                    alertBuilder.setMessage("External storage permission is necessary");
-                    alertBuilder.setPositiveButton(android.R.string.yes, new DialogInterface.OnClickListener() {
-                        @TargetApi(Build.VERSION_CODES.JELLY_BEAN)
-                        public void onClick(DialogInterface dialog, int which) {
-                            ActivityCompat.requestPermissions((Activity) context, new String[]{Manifest.permission.READ_EXTERNAL_STORAGE}, MY_PERMISSIONS_REQUEST_READ_EXTERNAL_STORAGE);
-                        }
-                    });
-                    AlertDialog alert = alertBuilder.create();
-                    alert.show();
-
-                } else {
-                    ActivityCompat.requestPermissions((Activity) context, new String[]{Manifest.permission.READ_EXTERNAL_STORAGE}, MY_PERMISSIONS_REQUEST_READ_EXTERNAL_STORAGE);
-                }
-                return false;
-            } else {
-                return true;
-            }
-        } else {
-            return true;
-        }
-    }
-}
-*/
+}*/

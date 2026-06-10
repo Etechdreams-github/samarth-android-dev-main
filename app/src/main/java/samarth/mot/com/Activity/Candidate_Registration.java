@@ -550,7 +550,7 @@ public class Candidate_Registration extends AppCompatActivity implements View.On
             mDatePicker.show();
             Log.e("DATE OF BIRTH", "" + getAge(textViewDOB.getText().toString()));
         } else if (id == R.id.user_image) {
-            boolean result = Utility.checkPermission(getApplicationContext());
+            boolean result = Utility.checkCameraPermission(getApplicationContext());
             if (result) {
 
                 selectImage();

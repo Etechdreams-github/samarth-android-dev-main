@@ -46,6 +46,7 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 
@@ -117,6 +118,154 @@ public class LiveBatchVerificationActivity extends AppCompatActivity implements 
         recyclerView.setAdapter(adapter);
     }
 
+    private void getTrainingCenterList() {
+        progressBar.setVisibility(View.VISIBLE);
+        RequestQueue queue = Volley.newRequestQueue(this);
+        noDataFoundLl.setVisibility(View.VISIBLE);
+        noDataFoundTv.setText("Please Wait...");
+
+        // Build into a temporary list and only replace batchList on success
+        final List<Batch> tempList = new ArrayList<>();
+
+        StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.LIVE_IP__LIST, new Response.Listener<String>() {
+            @SuppressLint("NotifyDataSetChanged")
+            @Override
+            public void onResponse(String response) {
+                progressBar.setVisibility(View.GONE);
+                try {
+                    Utilities.showLog("LIVE_IP__LIST response: " + response);
+                    JSONObject ja = new JSONObject(response);
+                    if (ja.getString("status").equalsIgnoreCase("1")) {
+
+                        JSONArray jsonArray = ja.getJSONArray("ip_details");
+                        Utilities.showLog("Live IPs = " + jsonArray.length());
+
+                        boolean foundMatch = false;
+                        // Use a set to dedupe batch ids
+                        HashSet<String> seen = new HashSet<>();
+
+                        for (int i = 0; i < jsonArray.length(); i++) {
+                            JSONObject jsonObject = jsonArray.getJSONObject(i);
+                            if (jsonObject.optString("ip_id", "").trim().equals(ipId != null ? ipId.trim() : "")) {
+                                JSONArray tcJsonArray = jsonObject.getJSONArray("ip_tc_details");
+                                Utilities.showLog("Live TCs = " + tcJsonArray.length());
+                                for (int j = 0; j < tcJsonArray.length(); j++) {
+                                    JSONObject tcJsonObject = tcJsonArray.getJSONObject(j);
+                                    if (tcJsonObject.optString("tc_id", "").trim().equals(tcId != null ? tcId.trim() : "")) {
+                                        JSONArray batchJsonArray = tcJsonObject.getJSONArray("tc_batch_details");
+                                        Utilities.showLog("Live Batches = " + batchJsonArray.length());
+                                        for (int k = 0; k < batchJsonArray.length(); k++) {
+                                            JSONObject batchJsonObject = batchJsonArray.getJSONObject(k);
+                                            String batchId = batchJsonObject.optString("batch_id", "").trim();
+                                            if (batchId.isEmpty()) continue;
+                                            if (seen.contains(batchId)) continue;
+                                            seen.add(batchId);
+
+                                            Batch batch = new Batch();
+                                            batch.setIPID(ipId);
+                                            batch.setName(ipName);
+                                            batch.setTCID(tcId);
+                                            batch.setTrainingCenterName(tcName);
+                                            batch.setId(batchId);
+                                            batch.setBatchStartTime(batchJsonObject.optString("batch_start_date", ""));
+                                            batch.setBatchEndTime(batchJsonObject.optString("batch_end_date", ""));
+                                            batch.setCourseName(batchJsonObject.optString("batch_course_name", ""));
+                                            String traineeCount = batchJsonObject.optString("batch_trainee_count", "0");
+                                            try {
+                                                batch.setTotalStudents(Integer.parseInt(traineeCount));
+                                            } catch (NumberFormatException e) {
+                                                batch.setTotalStudents(0);
+                                            }
+                                            Log.e("batch", batchJsonObject.toString());
+                                            tempList.add(batch);
+                                        }
+                                        foundMatch = true;
+                                        break; // break tc loop
+                                    }
+                                }
+                                if (foundMatch) break; // break ip loop
+                            }
+                        }
+
+                        // Replace only on success
+                        if (!tempList.isEmpty()) {
+                            batchList.clear();
+                            batchList.addAll(tempList);
+                            adapter.notifyDataSetChanged();
+                            noDataFoundLl.setVisibility(View.GONE);
+                            noDataFoundTv.setText("");
+                        } else {
+                            // No batches in response for this tc
+                            if (batchList.isEmpty()) {
+                                // no previous data either -> show empty state
+                                noDataFoundLl.setVisibility(View.VISIBLE);
+                                noDataFoundTv.setText("No Data Found");
+                            } else {
+                                // keep old data visible, but inform user
+                                noDataFoundLl.setVisibility(View.GONE);
+                                Toast.makeText(LiveBatchVerificationActivity.this, "No batches found.", Toast.LENGTH_SHORT).show();
+                            }
+                        }
+                    } else {
+                        // API returned status != 1
+                        String msg = ja.optString("message", "Failed to load data");
+                        Utilities.showLog("API status != 1: " + msg);
+                        if (batchList.isEmpty()) {
+                            noDataFoundLl.setVisibility(View.VISIBLE);
+                            noDataFoundTv.setText(msg);
+                        } else {
+                            noDataFoundLl.setVisibility(View.GONE);
+                            Toast.makeText(LiveBatchVerificationActivity.this, msg, Toast.LENGTH_SHORT).show();
+                        }
+                    }
+
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                    Utilities.showLog("JSON parse error: " + e.getMessage());
+                    if (batchList.isEmpty()) {
+                        noDataFoundLl.setVisibility(View.VISIBLE);
+                        noDataFoundTv.setText("Something went wrong. Tap to retry.");
+                    } else {
+                        noDataFoundLl.setVisibility(View.GONE);
+                        Toast.makeText(LiveBatchVerificationActivity.this, "Response error. Showing cached data.", Toast.LENGTH_SHORT).show();
+                    }
+                }
+            }
+        }, new Response.ErrorListener() {
+            @Override
+            public void onErrorResponse(VolleyError error) {
+                progressBar.setVisibility(View.GONE);
+                Utilities.handleVolleyError(LiveBatchVerificationActivity.this, error);
+                Utilities.showLog("Volley error: " + error.toString());
+                // Keep old data if present; otherwise show error message and let user retry
+                if (batchList.isEmpty()) {
+                    noDataFoundLl.setVisibility(View.VISIBLE);
+                    noDataFoundTv.setText("Failed to load data. Tap to retry.");
+                } else {
+                    noDataFoundLl.setVisibility(View.GONE);
+                    Toast.makeText(LiveBatchVerificationActivity.this, "Failed to refresh. Showing last loaded data.", Toast.LENGTH_SHORT).show();
+                }
+            }
+        }
+        ) {
+            @Override
+            protected Map<String, String> getParams() throws AuthFailureError {
+                HashMap<String, String> params = new HashMap();
+                params.put("apiLogin", "fV9]T6$E");
+                params.put("apiPass", "!tdFQ9MW");
+                params.put("pve_id", "" + session.getUserID());
+                params.put("device_id", session.getDeviceId(LiveBatchVerificationActivity.this));
+                Log.e("IA PARAM", "" + params);
+                return params;
+            }
+        };
+
+        // ensure we don't get stale cached responses
+        request.setShouldCache(false);
+        request.setRetryPolicy(new DefaultRetryPolicy(20000, DefaultRetryPolicy.DEFAULT_MAX_RETRIES, DefaultRetryPolicy.DEFAULT_BACKOFF_MULT));
+        queue.add(request);
+    }
+/*
     private void getTrainingCenterList() {
         progressBar.setVisibility(View.VISIBLE);
         RequestQueue queue = Volley.newRequestQueue(this);
@@ -208,6 +357,7 @@ public class LiveBatchVerificationActivity extends AppCompatActivity implements 
         request.setRetryPolicy(new DefaultRetryPolicy(20000, DefaultRetryPolicy.DEFAULT_MAX_RETRIES, DefaultRetryPolicy.DEFAULT_BACKOFF_MULT));
         queue.add(request);
     }
+*/
 
     @Override
     public void onBackPressed() {

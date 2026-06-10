@@ -105,6 +105,7 @@ import okhttp3.OkHttpClient;
 import okhttp3.RequestBody;
 
 public class Public_Grievance extends AppCompatActivity implements View.OnClickListener {
+    private static final String SEARCH_STATUS_UNAVAILABLE_MESSAGE = "Grievance status lookup is unavailable right now. Please contact Samarth helpline at 1800-258-7150.";
 
     Toolbar toolbar;
     TextView toolbar_tittle, textViewName, textViewEmail, textViewSubject, textViewPhone, textVieImageFileName, textViewGrivance;
@@ -119,7 +120,9 @@ public class Public_Grievance extends AppCompatActivity implements View.OnClickL
     private static final int REQUEST_DOCUMENT_PERMISSION = 2;
     private static final int REQUEST_GALLERY = 1002;
     Uri selectedImageUri;
-    private final CharSequence[] items = {"Take Photo", "Select Photo"};
+//    private final CharSequence[] items = {"Take Photo", "Select Photo"};
+    private final CharSequence[] items = {"Take Photo"};
+
     String lastVal="",encodedFile="",file_size="",realPath1 = "", realPath = "", filename = "";
 
     ArrayList<String> arrGrivanceString = new ArrayList<String>();
@@ -522,7 +525,7 @@ public class Public_Grievance extends AppCompatActivity implements View.OnClickL
                 submitGrievance();
             }
         } else if (id == R.id.user_image) {
-            if (Utility.checkPermission(getApplicationContext())) {
+            if (Utility.checkCameraPermission(getApplicationContext())) {
                 openFileChooserDialog();
             }
         } else if (id == R.id.register) {
@@ -535,8 +538,9 @@ public class Public_Grievance extends AppCompatActivity implements View.OnClickL
             if (grievance_no.getText().toString().equals("")) {
                 Toast.makeText(Public_Grievance.this, "Please enter acknowledgement number", Toast.LENGTH_SHORT).show();
             } else {
-                searchGrievanceList();
                 heroList.clear();
+                adapter.notifyDataSetChanged();
+                searchGrievanceList();
             }
         } else if (id == R.id.search) {
             linearLayoutFillForm.setVisibility(View.GONE);
@@ -1109,10 +1113,10 @@ catch (NullPointerException e)
                     case 0:
                         initCameraPermission();
                         break;
-                    case 1:
+                    /*case 1:
                         initDoucumentPermission();
 
-                        break;
+                        break;*/
                     default:
                 }
             }
@@ -1290,8 +1294,13 @@ catch (NullPointerException e)
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.GET_GRIVANCE_LIST, new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
-
                 progressBar.setVisibility(View.GONE);
+                if (!isJsonResponse(response)) {
+                    showSearchStatusUnavailable();
+                    Log.e(TAG, "Unexpected grievance search response: " + response);
+                    return;
+                }
+
                 try {
                     Utilities.showLog(response);
                     JSONObject ja = new JSONObject(response);
@@ -1359,12 +1368,13 @@ catch (NullPointerException e)
                     } else if (ja.getString("status").equalsIgnoreCase("fail")) {
                         progressBar.setVisibility(View.GONE);
                         no_data_found.setVisibility(View.VISIBLE);
-                        no_data_found_text.setText("No Data Found");
+                        no_data_found_text.setText(ja.optString("message", "No Data Found"));
                     }
 
 
                 } catch (JSONException e) {
                     e.printStackTrace();
+                    showSearchStatusUnavailable();
                 }
 
 
@@ -1373,6 +1383,7 @@ catch (NullPointerException e)
             @Override
             public void onErrorResponse(VolleyError error) {
                 progressBar.setVisibility(View.GONE);
+                showSearchStatusUnavailable();
                 Utilities.handleVolleyError(getApplicationContext(), error);
                 Utilities.showLog(error.toString());
             }
@@ -1390,6 +1401,23 @@ catch (NullPointerException e)
         request.setRetryPolicy(new DefaultRetryPolicy(20000, DefaultRetryPolicy.DEFAULT_MAX_RETRIES, DefaultRetryPolicy.DEFAULT_BACKOFF_MULT));
         queue.add(request);
 
+    }
+
+    private boolean isJsonResponse(String response) {
+        if (response == null) {
+            return false;
+        }
+
+        String trimmedResponse = response.trim();
+        return trimmedResponse.startsWith("{") || trimmedResponse.startsWith("[");
+    }
+
+    private void showSearchStatusUnavailable() {
+        no_data_found.setVisibility(View.VISIBLE);
+        no_data_found_text.setText(SEARCH_STATUS_UNAVAILABLE_MESSAGE);
+        heroList.clear();
+        adapter.notifyDataSetChanged();
+        Toast.makeText(Public_Grievance.this, SEARCH_STATUS_UNAVAILABLE_MESSAGE, Toast.LENGTH_LONG).show();
     }
 
 
@@ -1548,7 +1576,7 @@ catch (NullPointerException e)
                             JSONObject state = (JSONObject) jsonArray.get(i);
                             courses.add(new DropdownData(state.getInt("id"), state.getString("course_name")));
                         }
-                        tcAdapter.notifyDataSetChanged();
+                        courseAdapter.notifyDataSetChanged();
                     } else if (ja.getString("status").equalsIgnoreCase("fail")) {
                         Toast.makeText(getApplicationContext(), ja.getString("message"), Toast.LENGTH_SHORT).show();
                     }

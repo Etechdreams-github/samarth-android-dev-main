@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths>
-    <external-files-path name="my_images" path="Pictures/Samarth/" />
+    <cache-path name="camera" path="camera/" />
+    <external-cache-path name="camera_ext" path="camera/" />
 </paths>
+
+    <!--
+    <?xml version="1.0" encoding="utf-8"?>
+    <paths>
+        <external-files-path name="my_images" path="Pictures/Samarth/" />
+    </paths>
+    -->

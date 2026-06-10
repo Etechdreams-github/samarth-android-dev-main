@@ -651,7 +651,7 @@ public class BatchDateImageActivity extends AppCompatActivity implements View.On
     }
 
 
-    @Override
+  /*  @Override
     @SuppressLint("NewApi")
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
 
@@ -715,7 +715,81 @@ public class BatchDateImageActivity extends AppCompatActivity implements View.On
 
 
         }
+    }*/
+
+    @Override
+    @SuppressLint("NewApi")
+    public void onActivityResult(int requestCode, int resultCode, Intent data) {
+
+        if (resultCode == Activity.RESULT_OK) {
+
+            if (requestCode == REQUEST_CAMERA) {
+                try {
+
+                    if (selectedImageUri == null) return; // 🔴 FIX
+
+                    String realPath1 = selectedImageUri.getPath();
+                    if (realPath1 == null) return; // 🔴 FIX
+
+                    String realPath2 = CompressImage.compressImage(realPath1);
+                    Bitmap bitmap = BitmapFactory.decodeFile(realPath2);
+
+                    if (bitmap == null) return; // 🔴 FIX
+
+                    Bitmap mutableBitmap = bitmap.copy(Bitmap.Config.ARGB_8888, true);
+
+                    String timeStamp =
+                            new SimpleDateFormat("dd-MM-yyyy HH:mm:ss").format(new Date());
+
+                    bitmap = writeTextOnBitmap(
+                            mutableBitmap,
+                            gpsTracker.getLatitude() + " , " + gpsTracker.getLongitude(),
+                            timeStamp
+                    );
+
+                    FileOutputStream out = null;
+                    try {
+                        out = new FileOutputStream(realPath2);
+                        bitmap.compress(Bitmap.CompressFormat.PNG, 100, out);
+                    } catch (FileNotFoundException e) {
+                        e.printStackTrace();
+                    }
+
+                    realPath = CompressImage.compressImage(realPath2);
+
+                } catch (Exception e) {
+                    if (selectedImageUri != null) {
+                        realPath = selectedImageUri.getPath();
+                    }
+                    e.printStackTrace();
+                }
+
+            } else if (requestCode == REQUEST_GALLERY) {
+
+                if (data == null || data.getData() == null) return; // 🔴 FIX
+
+                selectedImageUri = data.getData();
+
+                if (Build.VERSION.SDK_INT < 11) {
+                    realPath = RealPathUtil.getRealPathFromURI_BelowAPI11(this, selectedImageUri);
+                } else if (Build.VERSION.SDK_INT < 19) {
+                    realPath = RealPathUtil.getRealPathFromURI_API11to18(this, selectedImageUri);
+                } else {
+                    realPath = RealPathUtil.getRealPathFromURI_API19(this, selectedImageUri);
+                }
+            }
+
+            if (realPath == null) return; // 🔴 FIX
+
+            path = realPath;
+            Bitmap bitmap = BitmapFactory.decodeFile(realPath);
+            clicked_image.setImageBitmap(bitmap);
+            camera.setVisibility(View.GONE);
+            image_layout.setVisibility(View.VISIBLE);
+            submit.setVisibility(View.VISIBLE);
+        }
     }
+
 
     public void openSocketTimeoutDialog(final Context context, final String realPath) {
 

@@ -45,6 +45,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+import androidx.core.content.FileProvider;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 
@@ -67,6 +68,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -110,10 +112,28 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
     private File voSignatureFile;
     private File batchFile;
     private File classroomFile;
+    private File lab1File;
+    private File lab2File;
+    private File visitingOfficerFile;
+    private File othersFile;
+
     private RequestBody tcFileBody;
     private RequestBody voFileBody;
     private RequestBody batchFileBody;
     private RequestBody classroomFileBody;
+
+    private RequestBody lab1FileBody;
+    private String lab1Filename;
+
+    private RequestBody lab2FileBody;
+    private String lab2Filename;
+
+    private RequestBody visitingOfficerFileBody;
+    private String visitingOfficerFilename;
+
+    private RequestBody othersFileBody;
+    private String othersFilename;
+
     private String tcFilename;
     private String voFilename;
     private String batchFilename;
@@ -171,6 +191,10 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
 
 
     private static final int REQUEST_CLASSROOM_CAMERA = 1021;
+    private static final int REQUEST_LAB1_CAMERA = 1025;
+    private static final int REQUEST_LAB2_CAMERA = 1026;
+    private static final int REQUEST_VISITING_OFFICER_CAMERA = 1028;
+    private static final int REQUEST_OTHERS_CAMERA = 1029;
 
     private LinearLayout batchLinearLayout;
 
@@ -178,6 +202,18 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
     private static final String TAG = "LiveVerificationFormAct";
 
     Button uploadBatchImageButton;
+
+
+    Button uploadLab1ImageButton;
+    Button uploadLab2ImageButton;
+    Button uploadVisitingOfficerImageButton;
+    Button uploadOthersImageButton;
+
+    ImageView lab1ImageView;
+    ImageView lab2ImageView;
+    ImageView visitingOfficerImageView;
+    ImageView othersImageView;
+
 
     Button uploadClassroomImageButton;
     ImageView batchImageView;
@@ -305,14 +341,31 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
 
         batchLinearLayout = findViewById(R.id.machine_ll);
         uploadBatchImageButton = findViewById(R.id.upload_batch_btn);
+        uploadLab1ImageButton = findViewById(R.id.upload_lab_1);
+        uploadLab2ImageButton = findViewById(R.id.upload_lab_2);
+        uploadVisitingOfficerImageButton = findViewById(R.id.upload_visiting_officer);
+        uploadOthersImageButton = findViewById(R.id.upload_others);
+
+
         //changes for new image
         uploadClassroomImageButton = findViewById(R.id.upload_classrom_btn);
         uploadClassroomImageButton.setOnClickListener(this);
 
         uploadBatchImageButton.setOnClickListener(this);
+
+        uploadLab1ImageButton.setOnClickListener(this);
+        uploadLab2ImageButton.setOnClickListener(this);
+        uploadVisitingOfficerImageButton.setOnClickListener(this);
+        uploadOthersImageButton.setOnClickListener(this);
+
         batchImageView = findViewById(R.id.batch_image);
         //changes for test
         classroomImageView = findViewById(R.id.batch_classroom_image);
+
+        lab1ImageView = findViewById(R.id.upload_lab_1_image);
+        lab2ImageView = findViewById(R.id.upload_lab_2_image);
+        visitingOfficerImageView = findViewById(R.id.upload_visiting_officer_image);
+        othersImageView = findViewById(R.id.upload_others_image);
 
         initSpinner(amenitiesSpinner);
       /*  //initSpinner(spinner1);
@@ -560,8 +613,19 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
         }
         else if (classroomFile == null || !classroomFile.exists()) {
             Toast.makeText(this, "Please provide classroom photograph", Toast.LENGTH_LONG).show();
+        } else if (lab1File == null || !lab1File.exists()) {
+            Toast.makeText(this, "Please provide Lab image 1", Toast.LENGTH_LONG).show();
+        } else if (lab2File == null || !lab2File.exists()) {
+            Toast.makeText(this, "Please provide Lab image 2", Toast.LENGTH_LONG).show();
+        } else if (visitingOfficerFile == null || !visitingOfficerFile.exists()) {
+            Toast.makeText(this, "Please provide Visiting Officer image", Toast.LENGTH_LONG).show();
         }
-        else if (tcSignatureFile == null || !tcSignatureFile.exists()) {
+        else if (remarksET.getText().toString().trim().isEmpty()) {
+            Toast.makeText(this, "Please enter remarks", Toast.LENGTH_LONG).show();
+        }
+        else if (ratingBar.getRating() == 0) {
+            Toast.makeText(this, "Please give ratings", Toast.LENGTH_LONG).show();
+        }else if (tcSignatureFile == null || !tcSignatureFile.exists()) {
             Toast.makeText(this, "Please provide signature for training center coordinator", Toast.LENGTH_LONG).show();
         }
         else if (voSignatureFile == null || !voSignatureFile.exists()) {
@@ -569,12 +633,6 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
         }
         else if(isLocationUnavailable()) {
             gpsTracker.showEnabledAlert();
-        }
-        else if (remarksET.getText().toString().trim().isEmpty()) {
-            Toast.makeText(this, "Please enter remarks", Toast.LENGTH_LONG).show();
-        }
-        else if (ratingBar.getRating() == 0) {
-            Toast.makeText(this, "Please give ratings", Toast.LENGTH_LONG).show();
         }
         else {
            saveVerificationForm();
@@ -665,6 +723,7 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
     }*/
 
 
+/*
     private void saveVerificationForm() {
         try {
             Log.e("pve_id",session.getUserID());
@@ -697,6 +756,11 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
                     .addFormDataPart("is_cctv_available", cctvAvailabilityET.getText().toString())
                     .addFormDataPart("batch_image", batchFilename + ".png", batchFileBody)
                     .addFormDataPart("classroom_image", classroomFilename +".png", classroomFileBody)
+                    .addFormDataPart("lab_one_image", lab1Filename +".png", lab1FileBody)
+                    .addFormDataPart("lab_two_image", lab2Filename +".png", lab2FileBody)
+                    .addFormDataPart("class_image", classFilename +".png", classFileBody)
+                    .addFormDataPart("visiting_officer_image", visitingOfficerFilename +".png", visitingOfficerFileBody)
+//                    .addFormDataPart("others_image", othersFilename +".png", othersFileBody)
                     .addFormDataPart("is_basic_amenities", options[amenitiesSpinner.getSelectedItemPosition()])
                     .addFormDataPart("sign_tc_coordinator", tcFilename + ".png", tcFileBody)
                     .addFormDataPart("sign_pve", voFilename + ".png", voFileBody)
@@ -763,6 +827,120 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
         } catch (Exception e) {
             e.printStackTrace();
             System.out.println("SOP Error:"+e);
+            MyProgressDialog.hideDialog();
+            openSocketTimeoutDialog();
+        }
+    }
+*/
+
+    private void saveVerificationForm() {
+        try {
+            Log.e("pve_id", session.getUserID());
+
+            long timeStamp = System.currentTimeMillis();
+            String currentTimeStamp = String.valueOf(timeStamp);
+
+            MyProgressDialog.showDialog(this);
+
+            // Create builder first
+            MultipartBody.Builder builder = new MultipartBody.Builder()
+                    .setType(MultipartBody.FORM)
+                    .addFormDataPart("apiLogin", "fV9]T6$E")
+                    .addFormDataPart("apiPass", "!tdFQ9MW")
+                    .addFormDataPart("ip_id", ipId)
+                    .addFormDataPart("tc_id", tcId)
+                    // changes for latitude longitude and timestamp
+                    .addFormDataPart("latitude", Double.toString(latitude))
+                    .addFormDataPart("longitude", Double.toString(longitude))
+                    .addFormDataPart("current_time_stamp", currentTimeStamp)
+                    .addFormDataPart("batch_id", batchId)
+                    .addFormDataPart("pve_id", session.getUserID())
+                    .addFormDataPart("tc_visit_datetime", String.valueOf(tcVisitDatetime))
+                    .addFormDataPart("present_trainee_count", traineePresentET.getText().toString())
+                    .addFormDataPart("machine_verification", machineVerificationJson.toString())
+                    .addFormDataPart("is_trainer_available", trainerPresentET.getText().toString())
+                    .addFormDataPart("is_biometric_available", biometricAvailabilityET.getText().toString())
+                    .addFormDataPart("is_cctv_available", cctvAvailabilityET.getText().toString())
+                    .addFormDataPart("batch_image", batchFilename + ".png", batchFileBody)
+                    .addFormDataPart("classroom_image", classroomFilename + ".png", classroomFileBody)
+                    .addFormDataPart("lab_one_image", lab1Filename + ".png", lab1FileBody)
+                    .addFormDataPart("lab_two_image", lab2Filename + ".png", lab2FileBody)
+                    .addFormDataPart("visiting_officer_image", visitingOfficerFilename + ".png", visitingOfficerFileBody);
+
+            // Conditionally add others_image (optional)
+            if (othersFile != null && othersFile.exists() && othersFileBody != null) {
+                builder.addFormDataPart("others_image", othersFilename + ".png", othersFileBody);
+            }
+
+            // Continue adding remaining fields
+            builder
+                    .addFormDataPart("is_basic_amenities", options[amenitiesSpinner.getSelectedItemPosition()])
+                    .addFormDataPart("sign_tc_coordinator", tcFilename + ".png", tcFileBody)
+                    .addFormDataPart("sign_pve", voFilename + ".png", voFileBody)
+                    .addFormDataPart("device_id", session.getDeviceId(this))
+                    .addFormDataPart("remarks", remarksET.getText().toString())
+                    .addFormDataPart("rating", ratingGivenByUser);
+
+            // Build final RequestBody
+            RequestBody requestBody = builder.build();
+
+            okhttp3.Request request = new okhttp3.Request.Builder()
+                    .url(CommonUrl.LIVE_PHYSICAL_VERIFICATION_SUBMIT)
+                    .post(requestBody)
+                    .build();
+
+            Utilities.showErrorLog(TAG, bodyToString(requestBody));
+            OkHttpClient okHttpClient = new OkHttpClient();
+
+            okHttpClient.newCall(request).enqueue(new Callback() {
+                @Override
+                public void onFailure(Call call, final IOException e) {
+                    runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            e.printStackTrace();
+                            MyProgressDialog.hideDialog();
+                            openSocketTimeoutDialog();
+                        }
+                    });
+                }
+
+                @Override
+                public void onResponse(Call call, final okhttp3.Response response) {
+                    runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            try {
+                                try {
+                                    StrictMode.ThreadPolicy policy = new StrictMode.ThreadPolicy.Builder().permitAll().build();
+                                    StrictMode.setThreadPolicy(policy);
+                                    String resp = response.body().string();
+                                    Log.d("Response1", resp);
+                                    Log.d("Response2", response.toString());
+                                    JSONObject jsonObject = new JSONObject(resp);
+                                    if (jsonObject.getString("status").equalsIgnoreCase("1")) {
+                                        exitAfterSubmitDialog();
+                                    } else {
+                                        Toast.makeText(LiveVerificationFormActivity.this, jsonObject.getString("message"), Toast.LENGTH_LONG).show();
+                                    }
+                                    MyProgressDialog.hideDialog();
+                                } catch (Exception e) {
+                                    e.printStackTrace();
+                                    MyProgressDialog.hideDialog();
+                                    openSocketTimeoutDialog();
+                                }
+                            } catch (Exception e) {
+                                e.printStackTrace();
+                                MyProgressDialog.hideDialog();
+                                openSocketTimeoutDialog();
+                            }
+                        }
+                    });
+                }
+            });
+        } catch (Exception e) {
+            e.printStackTrace();
+            System.out.println("SOP Error:" + e);
             MyProgressDialog.hideDialog();
             openSocketTimeoutDialog();
         }
@@ -1127,6 +1305,14 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
         }
         else if( id == R.id.upload_classrom_btn){
             initCameraPermission(v);
+        } else if (id == R.id.upload_lab_1) {
+            initCameraPermission(v);
+        } else if (id == R.id.upload_lab_2) {
+            initCameraPermission(v);
+        } else if (id == R.id.upload_visiting_officer) {
+            initCameraPermission(v);
+        } else if (id == R.id.upload_others) {
+            initCameraPermission(v);
         }
 
     }
@@ -1162,16 +1348,28 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
 
         else if (resultCode == Activity.RESULT_OK) {
             String realPath = null;
+            if (requestCode == REQUEST_CAMERA
+                    || requestCode == REQUEST_CLASSROOM_CAMERA
+                    || requestCode == REQUEST_LAB1_CAMERA
+                    || requestCode == REQUEST_LAB2_CAMERA
+                    || requestCode == REQUEST_VISITING_OFFICER_CAMERA
+                    || requestCode == REQUEST_OTHERS_CAMERA) {
 
-            if (requestCode == REQUEST_CAMERA || requestCode == REQUEST_CLASSROOM_CAMERA) {
                 try {
-                    String realPath1 = selectedImageUri.getPath();
+                    File imageFile = createFileFromUri(selectedImageUri);
+
+                    // NOW you have a real path
+                    String realPath1 = imageFile.getAbsolutePath();
+
+                    // Optional compression
                     realPath = CompressImage.compressImage(realPath1);
+
                 } catch (Exception e) {
                     realPath = selectedImageUri.getPath();
                     e.printStackTrace();
                 }
             }
+
             else if (requestCode == REQUEST_GALLERY) {
                 selectedImageUri = data.getData();
                 if (Build.VERSION.SDK_INT < 11) {
@@ -1187,11 +1385,31 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
             boolean success = false;
             if(realPath != null) {
                 File file = new File(realPath);
-                if(requestCode == REQUEST_CAMERA) {
+                if (requestCode == REQUEST_CAMERA) {
+
                     batchFile = file;
-                } else if(requestCode == REQUEST_CLASSROOM_CAMERA) {
+
+                } else if (requestCode == REQUEST_CLASSROOM_CAMERA) {
+
                     classroomFile = file;
+
+                } else if (requestCode == REQUEST_LAB1_CAMERA) {
+
+                    lab1File = file;
+
+                } else if (requestCode == REQUEST_LAB2_CAMERA) {
+
+                    lab2File = file;
+
+                } else if (requestCode == REQUEST_VISITING_OFFICER_CAMERA) {
+
+                    visitingOfficerFile = file;
+
+                } else if (requestCode == REQUEST_OTHERS_CAMERA) {
+
+                    othersFile = file;
                 }
+
                 if(requestCode == REQUEST_CAMERA && file.exists() && createRequestBody("batch")) {
                     success = true;
                     Bitmap myBitmap = BitmapFactory.decodeFile(file.getAbsolutePath());
@@ -1205,6 +1423,30 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
 
                     setCapturedImage(classroomImageView, uploadClassroomImageButton,myBitmap);
 
+                } else if (requestCode == REQUEST_LAB1_CAMERA && file.exists() && createRequestBody("lab_one")) {
+                    success = true;
+                    Bitmap myBitmap = BitmapFactory.decodeFile(file.getAbsolutePath());
+
+                    setCapturedImage(lab1ImageView, uploadLab1ImageButton, myBitmap);
+
+                } else if (requestCode == REQUEST_LAB2_CAMERA && file.exists() && createRequestBody("lab_two")) {
+                    success = true;
+                    Bitmap myBitmap = BitmapFactory.decodeFile(file.getAbsolutePath());
+
+                    setCapturedImage(lab2ImageView, uploadLab2ImageButton, myBitmap);
+
+                } else if (requestCode == REQUEST_VISITING_OFFICER_CAMERA && file.exists() && createRequestBody("visiting_officer")) {
+                    success = true;
+                    Bitmap myBitmap = BitmapFactory.decodeFile(file.getAbsolutePath());
+
+                    setCapturedImage(visitingOfficerImageView, uploadVisitingOfficerImageButton, myBitmap);
+
+                } else if (requestCode == REQUEST_OTHERS_CAMERA && file.exists() && createRequestBody("others")) {
+                    success = true;
+                    Bitmap myBitmap = BitmapFactory.decodeFile(file.getAbsolutePath());
+
+                    setCapturedImage(othersImageView, uploadOthersImageButton, myBitmap);
+
                 }
 
 
@@ -1217,6 +1459,30 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
             Log.e(TAG, "File upload status: " + (success ? "Success" : "Failed"));
             Toast.makeText(LiveVerificationFormActivity.this, "Image capture status: " + (success ? "Success" : "Failed"), Toast.LENGTH_LONG).show();
         }
+    }
+
+    private File createFileFromUri(Uri uri) throws IOException {
+
+        InputStream inputStream = getContentResolver().openInputStream(uri);
+
+        File dir = new File(getFilesDir(), "camera_images");
+        if (!dir.exists()) dir.mkdirs();
+
+        File file = new File(dir, "IMG_" + System.currentTimeMillis() + ".jpg");
+
+        OutputStream outputStream = new FileOutputStream(file);
+
+        byte[] buffer = new byte[4096];
+        int read;
+        while ((read = inputStream.read(buffer)) != -1) {
+            outputStream.write(buffer, 0, read);
+        }
+
+        outputStream.flush();
+        outputStream.close();
+        inputStream.close();
+
+        return file;
     }
 
     private void setCapturedImage(ImageView imageView, Button uploadImageButton, Bitmap bitmap) {
@@ -1303,7 +1569,36 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
                 String contentType = file.toURL().openConnection().getContentType();
                 classroomFileBody = RequestBody.create(MediaType.parse(contentType), file);
                 classroomFilename = "file_" + System.currentTimeMillis() / 1000L;
+            } else if (signee.equalsIgnoreCase("lab_one")) {
+
+                File file = lab1File;
+                String contentType = file.toURL().openConnection().getContentType();
+                lab1FileBody = RequestBody.create(MediaType.parse(contentType), file);
+                lab1Filename = "file_" + System.currentTimeMillis() / 1000L;
+
+            } else if (signee.equalsIgnoreCase("lab_two")) {
+
+                File file = lab2File;
+                String contentType = file.toURL().openConnection().getContentType();
+                lab2FileBody = RequestBody.create(MediaType.parse(contentType), file);
+                lab2Filename = "file_" + System.currentTimeMillis() / 1000L;
+
+            } else if (signee.equalsIgnoreCase("visiting_officer")) {
+
+                File file = visitingOfficerFile;
+                String contentType = file.toURL().openConnection().getContentType();
+                visitingOfficerFileBody =
+                        RequestBody.create(MediaType.parse(contentType), file);
+                visitingOfficerFilename = "file_" + System.currentTimeMillis() / 1000L;
+
+            } else if (signee.equalsIgnoreCase("others")) {
+
+                File file = othersFile;
+                String contentType = file.toURL().openConnection().getContentType();
+                othersFileBody = RequestBody.create(MediaType.parse(contentType), file);
+                othersFilename = "file_" + System.currentTimeMillis() / 1000L;
             }
+
             return true;
         } catch (IOException e) {
             e.printStackTrace();
@@ -1355,7 +1650,7 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
                 Toast.makeText(this, "Camera permission is required.", Toast.LENGTH_LONG).show();
             }
             requestPermissions(new String[]{Manifest.permission.CAMERA}, REQUEST_CAMERA_PERMISSION);
-        } else if (
+        } /*else if (
                 (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
                         ContextCompat.checkSelfPermission(this, Manifest.permission.READ_MEDIA_IMAGES)
                                 != PackageManager.PERMISSION_GRANTED)
@@ -1385,11 +1680,19 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
             }
 
             requestPermissions(new String[]{permission}, REQUEST_STORAGE_PERMISSION);
-        } else {
+        }*/ else {
             if(view == uploadBatchImageButton) {
                 initCameraIntent(view);
             }
             else if(view == uploadClassroomImageButton){
+                initCameraIntent(view);
+            } else if (view == uploadLab1ImageButton) {
+                initCameraIntent(view);
+            } else if (view == uploadLab2ImageButton) {
+                initCameraIntent(view);
+            } else if (view == uploadVisitingOfficerImageButton) {
+                initCameraIntent(view);
+            } else if (view == uploadOthersImageButton) {
                 initCameraIntent(view);
             }
         }
@@ -1397,59 +1700,42 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
 
     private void initCameraIntent(View view) {
 
+        Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
 
-//        intent.setAction(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
-//        intent.addCategory(Intent.CATEGORY_DEFAULT);
-//        intent.setData(Uri.parse("package:" + getBaseContext().getPackageName()));
+        File dir = new File(getCacheDir(), "camera");
+        if (!dir.exists()) dir.mkdirs();
 
-        /*Log.e(TAG, "" + alert_permission);
-        if(alert_permission==1) {
-            //change for android 12 condition
+        File imageFile = new File(
+                dir,
+                "IMG_" + System.currentTimeMillis() + ".jpg"
+        );
 
-            AlertDialog.Builder setbuilder = new AlertDialog.Builder(LiveVerificationFormActivity.this);
-        setbuilder.setTitle("In permissions, Go to files and media and allow access to media only.");
+        selectedImageUri = FileProvider.getUriForFile(
+                this,
+                getPackageName() + ".fileprovider", // MUST MATCH MANIFEST
+                imageFile
+        );
 
-            //Yes Button
-        setbuilder.setPositiveButton("Yes", new DialogInterface.OnClickListener() {
-                @Override
-                public void onClick(DialogInterface dialog, int which) {
-                    Toast.makeText(getApplicationContext(),"Yes button Clicked",Toast.LENGTH_LONG).show();
+        intent.putExtra(MediaStore.EXTRA_OUTPUT, selectedImageUri);
+        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        intent.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
 
-                    Intent intentper = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
-                    Uri uri = Uri.fromParts("package", getPackageName(), null);
-                    intentper.setData(uri);
-                    startActivity(intentper);
-
-                    alert_permission++;
-                }
-            });
-
-            //No Button
-        setbuilder.setNegativeButton("No", new DialogInterface.OnClickListener() {
-                @Override
-                public void onClick(DialogInterface dialog, int which) {
-                    Toast.makeText(getApplicationContext(),"No button Clicked",Toast.LENGTH_LONG).show();
-                    Log.i("Code2care ","No button Clicked!");
-                    dialog.dismiss();
-
-                }
-            });
-            //Cancel Button
-        setbuilder.setNeutralButton("Cancel", new DialogInterface.OnClickListener() {
-                @Override
-                public void onClick(DialogInterface dialog, int which) {
-                    Toast.makeText(getApplicationContext(),"Cancel button Clicked",Toast.LENGTH_LONG).show();
-                    Log.i("Code2care ","Cancel button Clicked!");
-                    dialog.dismiss();
-                }
-            });
-            AlertDialog alertDialog = setbuilder.create();
-            alertDialog.show();
-
+        if (view == uploadBatchImageButton) {
+            startActivityForResult(intent, REQUEST_CAMERA);
+        } else if (view == uploadClassroomImageButton) {
+            startActivityForResult(intent, REQUEST_CLASSROOM_CAMERA);
+        } else if (view == uploadLab1ImageButton) {
+            startActivityForResult(intent, REQUEST_LAB1_CAMERA);
+        } else if (view == uploadLab2ImageButton) {
+            startActivityForResult(intent, REQUEST_LAB2_CAMERA);
+        } else if (view == uploadVisitingOfficerImageButton) {
+            startActivityForResult(intent, REQUEST_VISITING_OFFICER_CAMERA);
+        } else if (view == uploadOthersImageButton) {
+            startActivityForResult(intent, REQUEST_OTHERS_CAMERA);
         }
+    }
 
-        if(alert_permission>1) {*/
-
+   /* private void initCameraIntent(View view) {
             intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
 
@@ -1463,9 +1749,17 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
                 startActivityForResult(intent, REQUEST_CAMERA);
             } else if (view == uploadClassroomImageButton) {
                 startActivityForResult(intent, REQUEST_CLASSROOM_CAMERA);
+            } else if (view == uploadLab1ImageButton) {
+                startActivityForResult(intent, REQUEST_LAB1_CAMERA);
+            } else if (view == uploadLab2ImageButton) {
+                startActivityForResult(intent, REQUEST_LAB2_CAMERA);
+            }else if (view == uploadVisitingOfficerImageButton) {
+                startActivityForResult(intent, REQUEST_VISITING_OFFICER_CAMERA);
+            } else if (view == uploadOthersImageButton) {
+                startActivityForResult(intent, REQUEST_OTHERS_CAMERA);
             }
         //}
-    }
+    }*/
 
     private File getOutputMediaFile() {
         File mediaStorageDir = new File(Environment.getExternalStoragePublicDirectory(
