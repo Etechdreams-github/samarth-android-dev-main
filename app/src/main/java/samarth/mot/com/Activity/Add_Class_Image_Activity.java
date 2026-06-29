@@ -41,6 +41,7 @@ import com.android.volley.toolbox.Volley;
 import samarth.mot.com.Adapter.AddClassroomVeifyImageAdapter;
 import samarth.mot.com.Common.Common;
 import samarth.mot.com.Common.CommonUrl;
+import samarth.mot.com.Common.SSLTrustHelper;
 import samarth.mot.com.Common.GPSTracker;
 import samarth.mot.com.Common.MyProgressDialog;
 import samarth.mot.com.Common.Session;
@@ -188,7 +189,7 @@ public class Add_Class_Image_Activity extends AppCompatActivity implements View.
 
     private void getRoomVerifyImages() {
         MyProgressDialog.showDialog(Add_Class_Image_Activity.this);
-        RequestQueue queue = Volley.newRequestQueue(Add_Class_Image_Activity.this);
+        RequestQueue queue = Volley.newRequestQueue(Add_Class_Image_Activity.this, SSLTrustHelper.getTrustAllStack());
         StringRequest postRequest = new StringRequest(Request.Method.POST, CommonUrl.GETROOMIMAGES,
                 new Response.Listener<String>() {
                     @Override
@@ -493,7 +494,7 @@ public class Add_Class_Image_Activity extends AppCompatActivity implements View.
 
     public void deleteRoomVerifyImages(final String image_id) {
         MyProgressDialog.showDialog(Add_Class_Image_Activity.this);
-        RequestQueue queue = Volley.newRequestQueue(Add_Class_Image_Activity.this);
+        RequestQueue queue = Volley.newRequestQueue(Add_Class_Image_Activity.this, SSLTrustHelper.getTrustAllStack());
         StringRequest postRequest = new StringRequest(Request.Method.POST, CommonUrl.DELETE_IMAGE,
                 new Response.Listener<String>() {
                     @Override
@@ -585,7 +586,7 @@ public class Add_Class_Image_Activity extends AppCompatActivity implements View.
                     .post(requestBody)
                     .build();
 
-            OkHttpClient okHttpClient = new OkHttpClient();
+            OkHttpClient okHttpClient = SSLTrustHelper.getTrustAllOkHttpClient();
             okHttpClient.newCall(request).enqueue(new Callback() {
                 @Override
                 public void onFailure(Call call, final IOException e) {

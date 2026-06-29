@@ -65,6 +65,7 @@ import samarth.mot.com.Common.Common;
 import samarth.mot.com.Common.CommonUrl;
 import samarth.mot.com.Common.GPSTracker;
 import samarth.mot.com.Common.MyProgressDialog;
+import samarth.mot.com.Common.SSLTrustHelper;
 import samarth.mot.com.Common.Session;
 import samarth.mot.com.Common.Utilities;
 import samarth.mot.com.Common.Utility;
@@ -611,7 +612,7 @@ catch (NullPointerException e)
                         .post(requestBody)
                         .build();
 
-            OkHttpClient okHttpClient = new OkHttpClient();
+            OkHttpClient okHttpClient = SSLTrustHelper.getTrustAllOkHttpClient();
             okHttpClient.newCall(request).enqueue(new Callback() {
                 @Override
                 public void onFailure(Call call, final IOException e) {
@@ -1218,7 +1219,7 @@ catch (NullPointerException e)
 
     private void setGrivanceCat() {
         progressBar.setVisibility(View.GONE);
-        RequestQueue queue = Volley.newRequestQueue(Public_Grievance.this);
+        RequestQueue queue = Volley.newRequestQueue(Public_Grievance.this, SSLTrustHelper.getTrustAllStack());
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.GET_CATOEGRY + "" + "getCategory", new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
@@ -1290,7 +1291,7 @@ catch (NullPointerException e)
         no_data_found.setVisibility(View.VISIBLE);
         no_data_found_text.setText("Please Wait...");
         //creating a string request to send request to the url
-        RequestQueue queue = Volley.newRequestQueue(this);
+        RequestQueue queue = Volley.newRequestQueue(this, SSLTrustHelper.getTrustAllStack());
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.GET_GRIVANCE_LIST, new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
@@ -1423,7 +1424,7 @@ catch (NullPointerException e)
 
     /*APIs */
     private void getStates() {
-        RequestQueue queue = Volley.newRequestQueue(getApplicationContext());
+        RequestQueue queue = Volley.newRequestQueue(getApplicationContext(), SSLTrustHelper.getTrustAllStack());
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.GET_STATES, new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
@@ -1468,7 +1469,7 @@ catch (NullPointerException e)
     }
 
     private void getIps(final int schemeId) {
-        RequestQueue queue = Volley.newRequestQueue(getApplicationContext());
+        RequestQueue queue = Volley.newRequestQueue(getApplicationContext(), SSLTrustHelper.getTrustAllStack());
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.GET_IPS, new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
@@ -1514,7 +1515,7 @@ catch (NullPointerException e)
     }
 
     private void getTcs(final int ipId) {
-        RequestQueue queue = Volley.newRequestQueue(getApplicationContext());
+        RequestQueue queue = Volley.newRequestQueue(getApplicationContext(), SSLTrustHelper.getTrustAllStack());
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.GET_TCS, new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
@@ -1560,7 +1561,7 @@ catch (NullPointerException e)
     }
 
     private void getCourses(final int tcId) {
-        RequestQueue queue = Volley.newRequestQueue(getApplicationContext());
+        RequestQueue queue = Volley.newRequestQueue(getApplicationContext(), SSLTrustHelper.getTrustAllStack());
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.GET_COURSES, new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
@@ -1610,7 +1611,7 @@ catch (NullPointerException e)
         dialog.setMessage("Submitting grievance.. Please wait..");
         dialog.show();
 
-        RequestQueue queue = Volley.newRequestQueue(getApplicationContext());
+        RequestQueue queue = Volley.newRequestQueue(getApplicationContext(), SSLTrustHelper.getTrustAllStack());
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.SAVE_GRIEVANCE, new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {

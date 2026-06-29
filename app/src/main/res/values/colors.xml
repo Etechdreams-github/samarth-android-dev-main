@@ -5,6 +5,7 @@
     <color name="colorPrimaryLight" tools:ignore="MissingDefaultResource">#c2c8ce</color>
     <color name="colorPrimaryDark">#303F9F</color>
     <color name="colorAccent">#000000</color>
+    <color name="black">#000000</color>
     <color name="ColorBlue">#03345d</color>
     <color name="grey">#D7D7D7</color>
     <color name="field_selected">#E6E5F4</color>

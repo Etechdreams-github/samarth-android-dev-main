@@ -37,6 +37,7 @@ import samarth.mot.com.Adapter.Lab_Machine_Adapter;
 import samarth.mot.com.Adapter.StateSpinnerAdapter;
 import samarth.mot.com.Common.Common;
 import samarth.mot.com.Common.CommonUrl;
+import samarth.mot.com.Common.SSLTrustHelper;
 import samarth.mot.com.Common.ExpendableRecyclerView;
 import samarth.mot.com.Common.GPSTracker;
 import samarth.mot.com.Common.MyProgressDialog;
@@ -245,7 +246,7 @@ public class Add_Lab_Room_Activity extends AppCompatActivity implements View.OnC
 //        });
     }
     private void setSectorSpinner() {
-        RequestQueue queue = Volley.newRequestQueue(Add_Lab_Room_Activity.this);
+        RequestQueue queue = Volley.newRequestQueue(Add_Lab_Room_Activity.this, SSLTrustHelper.getTrustAllStack());
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.GETSECTOR, new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
@@ -324,7 +325,7 @@ public class Add_Lab_Room_Activity extends AppCompatActivity implements View.OnC
 
 
     private void setCourseSpinner() {
-        RequestQueue queue = Volley.newRequestQueue(Add_Lab_Room_Activity.this);
+        RequestQueue queue = Volley.newRequestQueue(Add_Lab_Room_Activity.this, SSLTrustHelper.getTrustAllStack());
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.GETCOURSE, new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
@@ -415,7 +416,7 @@ public class Add_Lab_Room_Activity extends AppCompatActivity implements View.OnC
     private void getTrainingCenterList(final String courseCode) {
 
         progressBar.setVisibility(View.VISIBLE);
-        RequestQueue queue = Volley.newRequestQueue(Add_Lab_Room_Activity.this);
+        RequestQueue queue = Volley.newRequestQueue(Add_Lab_Room_Activity.this, SSLTrustHelper.getTrustAllStack());
         no_data_found.setVisibility(View.VISIBLE);
         no_data_found_text.setText("Please Wait...");
 
@@ -509,7 +510,7 @@ public class Add_Lab_Room_Activity extends AppCompatActivity implements View.OnC
 
     private void addRequest() {
         MyProgressDialog.showDialog(Add_Lab_Room_Activity.this);
-        RequestQueue queue = Volley.newRequestQueue(Add_Lab_Room_Activity.this);
+        RequestQueue queue = Volley.newRequestQueue(Add_Lab_Room_Activity.this, SSLTrustHelper.getTrustAllStack());
         StringRequest postRequest = new StringRequest(Request.Method.POST, CommonUrl.LAB_ROOM_LIST,
                 new Response.Listener<String>() {
                     @Override
@@ -704,7 +705,7 @@ public class Add_Lab_Room_Activity extends AppCompatActivity implements View.OnC
     }
     private void submitLabRommData() {
         MyProgressDialog.showDialog(Add_Lab_Room_Activity.this);
-        RequestQueue queue = Volley.newRequestQueue(Add_Lab_Room_Activity.this);
+        RequestQueue queue = Volley.newRequestQueue(Add_Lab_Room_Activity.this, SSLTrustHelper.getTrustAllStack());
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.ADD_LAB_ROOM, new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
@@ -842,7 +843,7 @@ public class Add_Lab_Room_Activity extends AppCompatActivity implements View.OnC
         Log.e("course_verify", "" + jArray.toString());
 
 
-        OkHttpClient okHttpClient = new OkHttpClient();
+        OkHttpClient okHttpClient = SSLTrustHelper.getTrustAllOkHttpClient();
         okHttpClient.newCall(request).enqueue(new Callback() {
             @Override
             public void onFailure(Call call, final IOException e) {
@@ -901,7 +902,7 @@ public class Add_Lab_Room_Activity extends AppCompatActivity implements View.OnC
                 .post(requestBody)
                 .build();
 
-        OkHttpClient okHttpClient = new OkHttpClient();
+        OkHttpClient okHttpClient = SSLTrustHelper.getTrustAllOkHttpClient();
         okHttpClient.newCall(request).enqueue(new Callback() {
             @Override
             public void onFailure(Call call, final IOException e) {

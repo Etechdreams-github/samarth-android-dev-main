@@ -259,9 +259,8 @@ public class HumanResourcesListFragment extends Fragment {
                         && keyCode == KeyEvent.KEYCODE_BACK) {
 
 
-                    CourseFragment coursesDetailTab = new CourseFragment(0);
                     FragmentTransaction transactions = getActivity().getSupportFragmentManager().beginTransaction();
-                    transactions.replace(R.id.flContent, (Fragment) coursesDetailTab).addToBackStack("tag").commit();
+                    transactions.replace(R.id.flContent, CourseFragment.newInstance(0)).addToBackStack("tag").commit();
 
 
                     return true;

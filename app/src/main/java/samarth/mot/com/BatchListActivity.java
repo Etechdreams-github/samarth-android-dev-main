@@ -52,6 +52,7 @@ import samarth.mot.com.Common.CommonUrl;
 import samarth.mot.com.Common.MyProgressDialog;
 import samarth.mot.com.Common.NetworkRequest;
 import samarth.mot.com.Common.OnLoadMoreListener;
+import samarth.mot.com.Common.SSLTrustHelper;
 import samarth.mot.com.Common.Session;
 import samarth.mot.com.Common.Utilities;
 import samarth.mot.com.Model.Batch;
@@ -342,7 +343,7 @@ dialog.dismiss();
     private void changePasswordAPI(final Dialog dialog) {
 
 
-        RequestQueue queue = Volley.newRequestQueue(getApplicationContext());
+        RequestQueue queue = Volley.newRequestQueue(getApplicationContext(), SSLTrustHelper.getTrustAllStack());
 
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.CHANGE_IP_PASSWORD, new Response.Listener<String>() {
             @Override
@@ -468,13 +469,29 @@ dialog.dismiss();
             params.put("device_id", session.getDeviceId(this));
             params.put("user_id", session.getUserID());
             params.put("tc_id", session.getTCID());
+            params.put("ip_id", session.getIPID());
             params.put("page", page + "");
+            params.put("action", "getBatchDetail");
             request.setParams(params);
+
+            try {
+                JSONObject jsonBody = new JSONObject();
+                jsonBody.put("device_id", session.getDeviceId(this));
+                jsonBody.put("user_id", session.getUserID());
+                jsonBody.put("tc_id", session.getTCID());
+                jsonBody.put("ip_id", session.getIPID());
+                jsonBody.put("page", page + "");
+                jsonBody.put("action", "getBatchDetail");
+                request.setBody(jsonBody);
+            } catch (JSONException e) {
+                e.printStackTrace();
+            }
 
 
             request.makeRequest(new NetworkRequest.listeners() {
                 @Override
                 public void onResponse(String response) {
+                    Log.d("BATCH_RESPONSE", response);
                     try {
                         refreshLayout.setRefreshing(false);
                         MyProgressDialog.hideDialog();

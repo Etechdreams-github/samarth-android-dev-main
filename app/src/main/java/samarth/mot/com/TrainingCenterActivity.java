@@ -44,6 +44,7 @@ import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
 import samarth.mot.com.Activity.LoginActivity;
 import samarth.mot.com.Common.CommonUrl;
+import samarth.mot.com.Common.SSLTrustHelper;
 import samarth.mot.com.Common.Session;
 import samarth.mot.com.Common.Utilities;
 import samarth.mot.com.Fragment.CourseFragment;
@@ -96,7 +97,7 @@ public class TrainingCenterActivity extends AppCompatActivity implements Navigat
            // TrainingCenterDetailsTab.setAr
 
             try {
-                fragment = new CourseFragment(0);
+                fragment = CourseFragment.newInstance(0);
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -490,7 +491,7 @@ public class TrainingCenterActivity extends AppCompatActivity implements Navigat
     private void changePasswordAPI(final Dialog dialog) {
 
 
-        RequestQueue queue = Volley.newRequestQueue(getApplicationContext());
+        RequestQueue queue = Volley.newRequestQueue(getApplicationContext(), SSLTrustHelper.getTrustAllStack());
 
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.CHANGE_PASSWORD, new Response.Listener<String>() {
             @Override

@@ -45,6 +45,7 @@ import samarth.mot.com.Adapter.StateSpinnerAdapter;
 import samarth.mot.com.Common.Common;
 import samarth.mot.com.Common.CommonUrl;
 import samarth.mot.com.Common.MyProgressDialog;
+import samarth.mot.com.Common.SSLTrustHelper;
 import samarth.mot.com.Common.Session;
 import samarth.mot.com.Common.Utilities;
 import samarth.mot.com.MainActivity;
@@ -220,7 +221,7 @@ public class IAListDetailFragment extends Fragment implements View.OnClickListen
     }
 
     private void setStateSpinner() {
-        RequestQueue queue = Volley.newRequestQueue(getActivity());
+        RequestQueue queue = Volley.newRequestQueue(getActivity(), SSLTrustHelper.getTrustAllStack());
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.STATE, new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
@@ -296,7 +297,7 @@ public class IAListDetailFragment extends Fragment implements View.OnClickListen
 
 
     private void setdistrictSpinner() {
-        RequestQueue queue = Volley.newRequestQueue(getActivity());
+        RequestQueue queue = Volley.newRequestQueue(getActivity(), SSLTrustHelper.getTrustAllStack());
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.DISTRICT, new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
@@ -381,7 +382,7 @@ public class IAListDetailFragment extends Fragment implements View.OnClickListen
 
     private void getTrainingCenterList(final int page) {
         progressBar.setVisibility(View.VISIBLE);
-        RequestQueue queue = Volley.newRequestQueue(getActivity());
+        RequestQueue queue = Volley.newRequestQueue(getActivity(), SSLTrustHelper.getTrustAllStack());
         if (page == 0) {
             no_data_found.setVisibility(View.VISIBLE);
             no_data_found_text.setText("Please Wait...");
@@ -505,7 +506,7 @@ public class IAListDetailFragment extends Fragment implements View.OnClickListen
     private void getSearchIA(final int currentPage) {
         isSearch = true;
         MyProgressDialog.showDialog(getActivity());
-        RequestQueue queue = Volley.newRequestQueue(getActivity());
+        RequestQueue queue = Volley.newRequestQueue(getActivity(), SSLTrustHelper.getTrustAllStack());
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.TRAINING_IA_LIST, new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {

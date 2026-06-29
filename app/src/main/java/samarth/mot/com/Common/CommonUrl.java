@@ -21,11 +21,11 @@ public class CommonUrl {
 
 
     public static String MAIN_URL = "https://samarth-textiles.gov.in/Api/"; //Global
-    //public static String MAIN_URL = "http://143.110.176.230/MIS/mis/Api/"; //Global
-//    public static String MAIN_URL = "http://139.59.39.130/MIS/API/"; //Global
+    //public static String MAIN_URL = "http://103.195.218.115/Api/"; //Global (Public IP)
+    //public static String MAIN_URL = "http://10.192.215.101/Api/"; //Global (Private IP)
     public static String IMAGE_URL = "https://samarth-textiles.gov.in/"; //Global
     public static String BASE_URL = "https://samarth-textiles.gov.in/";
-    //public static String IMAGE_URL = "http://143.110.176.230/"; //Global
+    //public static String IMAGE_URL = "http://103.195.218.115/"; //Global
     public static String CANDIDATE_REGISTRATION = "https://samarth-textiles.gov.in/CandidateApi/"; //Global
     public static String GRIVANCE = "https://samarth-textiles.gov.in/GrievanceApi/registration"; //Global
     public static String GET_CATOEGRY = "https://samarth-textiles.gov.in/GrievanceApi/"; //Global

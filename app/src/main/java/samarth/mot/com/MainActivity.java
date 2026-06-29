@@ -37,6 +37,7 @@ import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
 import samarth.mot.com.Activity.Login_Separation;
 import samarth.mot.com.Common.CommonUrl;
+import samarth.mot.com.Common.SSLTrustHelper;
 import samarth.mot.com.Common.Session;
 import samarth.mot.com.Common.Utilities;
 import samarth.mot.com.Fragment.IAListDetailFragment;
@@ -308,7 +309,7 @@ dialog.dismiss();
     private void changePasswordAPI(final Dialog dialog) {
 
 
-        RequestQueue queue = Volley.newRequestQueue(getApplicationContext());
+        RequestQueue queue = Volley.newRequestQueue(getApplicationContext(), SSLTrustHelper.getTrustAllStack());
 
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.CHANGE_PASSWORD, new Response.Listener<String>() {
             @Override

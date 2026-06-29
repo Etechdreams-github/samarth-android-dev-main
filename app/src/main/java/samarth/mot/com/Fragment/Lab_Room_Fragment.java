@@ -40,6 +40,7 @@ import samarth.mot.com.Activity.MyApplication;
 import samarth.mot.com.Adapter.Lab_Machine_Adapter;
 import samarth.mot.com.Common.Common;
 import samarth.mot.com.Common.CommonUrl;
+import samarth.mot.com.Common.SSLTrustHelper;
 import samarth.mot.com.Common.ExpendableRecyclerView;
 import samarth.mot.com.Common.GPSTracker;
 import samarth.mot.com.Common.MyProgressDialog;
@@ -222,7 +223,7 @@ public class Lab_Room_Fragment extends Fragment implements View.OnClickListener,
 
     private void getTrainingCenterList(final String courseCode) {
         progressBar.setVisibility(View.VISIBLE);
-        RequestQueue queue = Volley.newRequestQueue(getActivity());
+        RequestQueue queue = Volley.newRequestQueue(getActivity(), SSLTrustHelper.getTrustAllStack());
         no_data_found.setVisibility(View.VISIBLE);
         no_data_found_text.setText("Please Wait...");
 
@@ -319,7 +320,7 @@ public class Lab_Room_Fragment extends Fragment implements View.OnClickListener,
 
     private void addRequest() {
         MyProgressDialog.showDialog(getActivity());
-        RequestQueue queue = Volley.newRequestQueue(getActivity());
+        RequestQueue queue = Volley.newRequestQueue(getActivity(), SSLTrustHelper.getTrustAllStack());
         StringRequest postRequest = new StringRequest(Request.Method.POST, CommonUrl.LAB_ROOM_LIST,
                 new Response.Listener<String>() {
                     @Override
@@ -728,7 +729,7 @@ public class Lab_Room_Fragment extends Fragment implements View.OnClickListener,
         Log.e("course_verify", "" + jArray.toString());
 
 
-        OkHttpClient okHttpClient = new OkHttpClient();
+        OkHttpClient okHttpClient = SSLTrustHelper.getTrustAllOkHttpClient();
         okHttpClient.newCall(request).enqueue(new Callback() {
             @Override
             public void onFailure(Call call, final IOException e) {
@@ -787,7 +788,7 @@ public class Lab_Room_Fragment extends Fragment implements View.OnClickListener,
                 .post(requestBody)
                 .build();
 
-        OkHttpClient okHttpClient = new OkHttpClient();
+        OkHttpClient okHttpClient = SSLTrustHelper.getTrustAllOkHttpClient();
         okHttpClient.newCall(request).enqueue(new Callback() {
             @Override
             public void onFailure(Call call, final IOException e) {
@@ -852,9 +853,8 @@ public class Lab_Room_Fragment extends Fragment implements View.OnClickListener,
                         && keyCode == KeyEvent.KEYCODE_BACK) {
 
 
-                    CourseFragment coursesDetailTab = new CourseFragment(3);
                     FragmentTransaction transactions = getActivity().getSupportFragmentManager().beginTransaction();
-                    transactions.replace(R.id.flContent, (Fragment) coursesDetailTab.newInstance()).addToBackStack("tag").commit();
+                    transactions.replace(R.id.flContent, CourseFragment.newInstance(3)).addToBackStack("tag").commit();
 
 
                     return true;

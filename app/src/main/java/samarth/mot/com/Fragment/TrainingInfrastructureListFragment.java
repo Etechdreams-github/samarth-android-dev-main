@@ -31,6 +31,7 @@ import samarth.mot.com.Adapter.DistrictSpinnerAdapter;
 import samarth.mot.com.Adapter.StateSpinnerAdapter;
 import samarth.mot.com.Adapter.TrainingInfrastructureListAdapter;
 import samarth.mot.com.Common.CommonUrl;
+import samarth.mot.com.Common.SSLTrustHelper;
 import samarth.mot.com.Common.ExpendableListViews;
 import samarth.mot.com.Common.MyProgressDialog;
 import samarth.mot.com.Common.Session;
@@ -153,7 +154,7 @@ public class TrainingInfrastructureListFragment extends Fragment implements View
     }
 
     private void setStateSpinner() {
-        RequestQueue queue = Volley.newRequestQueue(getActivity());
+        RequestQueue queue = Volley.newRequestQueue(getActivity(), SSLTrustHelper.getTrustAllStack());
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.STATE, new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
@@ -229,7 +230,7 @@ public class TrainingInfrastructureListFragment extends Fragment implements View
 
 
     private void setdistrictSpinner() {
-        RequestQueue queue = Volley.newRequestQueue(getActivity());
+        RequestQueue queue = Volley.newRequestQueue(getActivity(), SSLTrustHelper.getTrustAllStack());
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.DISTRICT, new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
@@ -314,7 +315,7 @@ public class TrainingInfrastructureListFragment extends Fragment implements View
     private void getTrainingCenterList() {
         isSearch=false;
         MyProgressDialog.showDialog(getActivity());
-        RequestQueue queue = Volley.newRequestQueue(getActivity());
+        RequestQueue queue = Volley.newRequestQueue(getActivity(), SSLTrustHelper.getTrustAllStack());
         no_data_found.setVisibility(View.VISIBLE);
         no_data_found_text.setText("Please Wait...");
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.TRAINING_INFRASTRUCTURE_LIST, new Response.Listener<String>() {
@@ -447,7 +448,7 @@ public class TrainingInfrastructureListFragment extends Fragment implements View
     private void getSearchIA() {
         isSearch=true;
         MyProgressDialog.showDialog(getActivity());
-        RequestQueue queue = Volley.newRequestQueue(getActivity());
+        RequestQueue queue = Volley.newRequestQueue(getActivity(), SSLTrustHelper.getTrustAllStack());
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.TRAINING_INFRASTRUCTURE_LIST, new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {

@@ -45,6 +45,7 @@ import samarth.mot.com.Adapter.ClassroomImageAdapter;
 import samarth.mot.com.Adapter.ClassroomVeifyImageAdapter;
 import samarth.mot.com.Common.Common;
 import samarth.mot.com.Common.CommonUrl;
+import samarth.mot.com.Common.SSLTrustHelper;
 import samarth.mot.com.Common.GPSTracker;
 import samarth.mot.com.Common.MyProgressDialog;
 import samarth.mot.com.Common.Session;
@@ -175,7 +176,7 @@ public class Classrom_Lab_Image_Fragment extends Fragment implements View.OnClic
     }
     private void getRoomVerifyImages() {
         MyProgressDialog.showDialog(getActivity());
-        RequestQueue queue = Volley.newRequestQueue(getActivity());
+        RequestQueue queue = Volley.newRequestQueue(getActivity(), SSLTrustHelper.getTrustAllStack());
         StringRequest postRequest = new StringRequest(Request.Method.POST, CommonUrl.GETROOMIMAGES,
                 new Response.Listener<String>() {
                     @Override
@@ -457,7 +458,7 @@ public class Classrom_Lab_Image_Fragment extends Fragment implements View.OnClic
     }
     public  void deleteRoomVerifyImages(final String image_id) {
         MyProgressDialog.showDialog(getActivity());
-        RequestQueue queue = Volley.newRequestQueue(getActivity());
+        RequestQueue queue = Volley.newRequestQueue(getActivity(), SSLTrustHelper.getTrustAllStack());
         StringRequest postRequest = new StringRequest(Request.Method.POST, CommonUrl.DELETE_IMAGE,
                 new Response.Listener<String>() {
                     @Override

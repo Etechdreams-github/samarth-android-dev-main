@@ -75,8 +75,10 @@ import samarth.mot.com.Adapter.StateSpinnerAdapter;
 // import samarth.mot.com.BuildConfig;
 import samarth.mot.com.Common.Common;
 import samarth.mot.com.Common.CommonUrl;
+import samarth.mot.com.Common.SSLTrustHelper;
 import samarth.mot.com.Common.GPSTracker;
 import samarth.mot.com.Common.MyProgressDialog;
+import samarth.mot.com.Common.SSLTrustHelper;
 import samarth.mot.com.Common.Session;
 import samarth.mot.com.Common.Utilities;
 import samarth.mot.com.MainActivity;
@@ -508,32 +510,41 @@ public class TrainingCenterDetailsTab extends Fragment implements View.OnClickLi
                 e.printStackTrace();
             }
         } else if (id == R.id.save_traininh_center) {
+            Log.d("TrainingCenterTab", "Save & Next clicked. isRemark=" + isRemark + ", isSubmitted=" + isSubmitted + ", realPath=" + realPath);
             if (SystemClock.elapsedRealtime() - mLastClickTime < 1000) {
+                Log.d("TrainingCenterTab", "Debounce: too fast");
                 return;
             }
             mLastClickTime = SystemClock.elapsedRealtime();
             if (remarks.getText().toString().equalsIgnoreCase("")) {
+                Log.d("TrainingCenterTab", "Validation failed: Remarks empty");
                 Toast.makeText(getActivity(), "Please fill Remarks in Contact Person & Center Coordinator", Toast.LENGTH_SHORT).show();
             } else if (realPath.equalsIgnoreCase("")) {
+                Log.d("TrainingCenterTab", "Validation failed: Photograph missing");
                 Toast.makeText(getActivity(), "Please upload a photograph of yourself in front of the training centre premises", Toast.LENGTH_SHORT).show();
             } else {
+                Log.d("TrainingCenterTab", "Validation passed, isRemark=" + isRemark);
                 if (isRemark) {
                     if (ConnectivityReceiver.isConnected()) {
+                        Log.d("TrainingCenterTab", "isRemark=true, moving to CourseFragment");
                         CourseFragment coursesDetailTab = new CourseFragment(1);
                         FragmentTransaction transactions = getActivity().getSupportFragmentManager().beginTransaction();
                         transactions.replace(R.id.flContent, (Fragment) coursesDetailTab.newInstance()).addToBackStack("tag").commit();
 
                     } else {
+                        Log.d("TrainingCenterTab", "No internet");
                         Toast.makeText(getActivity(), "No Internet Connection", Toast.LENGTH_SHORT).show();
                     }
                 } else {
                     if (isSubmitted == 0) {
+                        Log.d("TrainingCenterTab", "isSubmitted=0, calling saveRemarks");
                         moduleName = "Training Center";
                         subModuleName = "Training Center";
                         decisionValue = decision;
                         remarksValue = remarks.getText().toString();
-                        saveRemarks(getActivity(), realPath, "", moduleName, subModuleName, decisionValue, remarksValue, "Training Center");
+                        saveRemarks(getActivity(), realPath, "0", moduleName, subModuleName, decisionValue, remarksValue, "Training Center");
                     } else {
+                        Log.d("TrainingCenterTab", "isSubmitted!=0, moving to CourseFragment");
                         CourseFragment coursesDetailTab = new CourseFragment(1);
                         FragmentTransaction transactions = getActivity().getSupportFragmentManager().beginTransaction();
                         transactions.replace(R.id.flContent, (Fragment) coursesDetailTab.newInstance()).addToBackStack("tag").commit();
@@ -565,7 +576,7 @@ public class TrainingCenterDetailsTab extends Fragment implements View.OnClickLi
                     subModuleName = "Contact Person";
                     decisionValue = decision2;
                     remarksValue = remarks2.getText().toString();
-                    saveRemarks(getActivity(), realPath, "", moduleName, subModuleName, decisionValue, remarksValue, "Training Center");
+                    saveRemarks(getActivity(), realPath, "0", moduleName, subModuleName, decisionValue, remarksValue, "Training Center");
                     gone2.setVisibility(View.VISIBLE);
                 } else {
                     CourseFragment coursesDetailTab = new CourseFragment(1);
@@ -696,7 +707,7 @@ public class TrainingCenterDetailsTab extends Fragment implements View.OnClickLi
 
     private void setVerificationData(final Dialog dialog) {
         MyProgressDialog.showDialog(getActivity());
-        RequestQueue queue = Volley.newRequestQueue(getActivity());
+        RequestQueue queue = Volley.newRequestQueue(getActivity(), SSLTrustHelper.getTrustAllStack());
         StringRequest postRequest = new StringRequest(Request.Method.POST, CommonUrl.UPDATE_TRAINING_CENTER_BYID,
                 new Response.Listener<String>() {
                     @Override
@@ -799,7 +810,7 @@ public class TrainingCenterDetailsTab extends Fragment implements View.OnClickLi
 //                .post(requestBody)
 //                .build();
 //
-//        OkHttpClient okHttpClient = new OkHttpClient();
+//        OkHttpClient okHttpClient = SSLTrustHelper.getTrustAllOkHttpClient();
 //        okHttpClient.newCall(request).enqueue(new Callback() {
 //            @Override
 //            public void onFailure(Call call, final IOException e) {
@@ -845,10 +856,11 @@ public class TrainingCenterDetailsTab extends Fragment implements View.OnClickLi
             dialog.dismiss();
         }
         MyProgressDialog.showDialog(getActivity());
-        RequestQueue queue = Volley.newRequestQueue(getActivity());
+        RequestQueue queue = Volley.newRequestQueue(getActivity(), SSLTrustHelper.getTrustAllStack());
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.VIEW_TRAINING_CENTER_Detail, new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
+                Log.d("TrainingCenterTab", "getTrainingCenterDetail Response: " + response);
                 MyProgressDialog.hideDialog();
                 try {
 
@@ -1273,7 +1285,7 @@ public class TrainingCenterDetailsTab extends Fragment implements View.OnClickLi
                 .post(requestBody)
                 .build();
 
-        OkHttpClient okHttpClient = new OkHttpClient();
+        OkHttpClient okHttpClient = SSLTrustHelper.getTrustAllOkHttpClient();
         okHttpClient.newCall(request).enqueue(new Callback() {
             @Override
             public void onFailure(Call call, final IOException e) {
@@ -1312,7 +1324,7 @@ public class TrainingCenterDetailsTab extends Fragment implements View.OnClickLi
     }
 
     private void setStateSpinner() {
-        RequestQueue queue = Volley.newRequestQueue(getActivity());
+        RequestQueue queue = Volley.newRequestQueue(getActivity(), SSLTrustHelper.getTrustAllStack());
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.STATE, new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
@@ -1377,7 +1389,7 @@ public class TrainingCenterDetailsTab extends Fragment implements View.OnClickLi
 
 
     private void setdistrictSpinner() {
-        RequestQueue queue = Volley.newRequestQueue(getActivity());
+        RequestQueue queue = Volley.newRequestQueue(getActivity(), SSLTrustHelper.getTrustAllStack());
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.DISTRICT, new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
@@ -1738,7 +1750,7 @@ public class TrainingCenterDetailsTab extends Fragment implements View.OnClickLi
     }
 
     public void openDialog(final Context context, final String activity) {
-
+        Log.d("TrainingCenterTab", "openDialog called for activity: " + activity);
         final AlertDialog.Builder alertDialog = new AlertDialog.Builder(context);
         alertDialog.setTitle("Samarth");
         alertDialog.setMessage("Do you want to go to next page ?");
@@ -1815,9 +1827,10 @@ public class TrainingCenterDetailsTab extends Fragment implements View.OnClickLi
                     .addFormDataPart("ref_id", ref_id)
                     .addFormDataPart("centerid", session.getCenterID())
                     .addFormDataPart("module_name", moduleName1)
-                    .addFormDataPart("decision", "")
+                    .addFormDataPart("decision", (desisionValue1 == null || desisionValue1.isEmpty()) ? "0" : desisionValue1)
                     .addFormDataPart("remarks", remarksValue1)
                     .addFormDataPart("sub_module", subModuleName1)
+                    .addFormDataPart("course_id", session.getCourseId())
                     .addFormDataPart("latitude", "" + gpsTracker.getLatitude())
                     .addFormDataPart("longitude", "" + gpsTracker.getLongitude())
                     .addFormDataPart("address", gpsTracker.getCompleteAddressString(getActivity(), gpsTracker.getLatitude(), gpsTracker.getLongitude()));
@@ -1839,6 +1852,7 @@ public class TrainingCenterDetailsTab extends Fragment implements View.OnClickLi
                 Log.e("center_factory", "y");
                 if(viewBinding.premisesImage.getTag()==null)
                 {
+                    Log.d("TrainingCenterTab", "saveRemarks: premisesImage tag is null");
                     MyProgressDialog.hideDialog();
                     Toast.makeText(getActivity(),"Add Premises Photo",Toast.LENGTH_SHORT).show();
                     return;
@@ -1882,6 +1896,7 @@ public class TrainingCenterDetailsTab extends Fragment implements View.OnClickLi
                 Log.e("center_segments", "y");
                 if(viewBinding.apparelGarmentingImage.getTag()==null)
                 {
+                    Log.d("TrainingCenterTab", "saveRemarks: apparelGarmentingImage tag is null");
                     MyProgressDialog.hideDialog();
                     Toast.makeText(getActivity(),"Add Segments Photo",Toast.LENGTH_SHORT).show();
                     return;
@@ -1925,6 +1940,7 @@ public class TrainingCenterDetailsTab extends Fragment implements View.OnClickLi
                 int checkid=viewBinding.documentAvailable.getCheckedRadioButtonId();
                 if(checkid==-1)
                 {
+                    Log.d("TrainingCenterTab", "saveRemarks: documentAvailable not checked");
                     Toast.makeText(getActivity(),"Check Document Validation",Toast.LENGTH_SHORT).show();
                     return;
                 }
@@ -1967,15 +1983,18 @@ public class TrainingCenterDetailsTab extends Fragment implements View.OnClickLi
 
 //            System.out.println("body="+bodyToString(request));
 
-            OkHttpClient okHttpClient = new OkHttpClient();
+            OkHttpClient okHttpClient = SSLTrustHelper.getTrustAllOkHttpClient();
+            Log.d("TrainingCenterTab", "API Call to: " + CommonUrl.REMARKS);
             okHttpClient.newCall(request).enqueue(new Callback() {
                 @Override
                 public void onFailure(Call call, final IOException e) {
+                    Log.e("TrainingCenterTab", "API Failure: " + e.getMessage());
                     getActivity().runOnUiThread(new Runnable() {
                         @Override
                         public void run() {
 
                             MyProgressDialog.hideDialog();
+                            Toast.makeText(getActivity(), "API Error: " + e.getMessage(), Toast.LENGTH_SHORT).show();
                             e.printStackTrace();
                         }
                     });
@@ -1983,29 +2002,40 @@ public class TrainingCenterDetailsTab extends Fragment implements View.OnClickLi
 
                 @Override
                 public void onResponse(Call call, final okhttp3.Response response) throws IOException {
-                    final String resp=response.body().string();
+                    String respBody = response.body().string();
+                    Log.d("TrainingCenterTab", "Raw API Response: " + respBody);
+
+                    // Handle PHP errors/warnings being prepended to JSON
+                    if (respBody.contains("{") && respBody.contains("}")) {
+                        respBody = respBody.substring(respBody.indexOf("{"), respBody.lastIndexOf("}") + 1);
+                        Log.d("TrainingCenterTab", "Cleaned JSON Response: " + respBody);
+                    }
+
+                    final String resp = respBody;
                     getActivity().runOnUiThread(new Runnable() {
                         @Override
                         public void run() {
-
                             try {
-
                                 Log.d("centers","response="+resp);
                                 JSONObject jsonObject = new JSONObject(resp);
                                 Log.e("RESPONSE_SELFI", jsonObject.toString());
                                 if (jsonObject.getString("status").equalsIgnoreCase("Data save successfully")) {
-
+                                    Log.d("TrainingCenterTab", "Data saved successfully, opening dialog");
                                     responseMessage = jsonObject.getString("status");
                                     openDialog(context, activity);
 
-                                } else if (jsonObject.getString("status").equalsIgnoreCase("fail")) {
-                                    //Toast.makeText(context, ja.getString("message"), Toast.LENGTH_SHORT).show();
+                                } else {
+                                    String msg = jsonObject.optString("message", "Data save failed");
+                                    Log.e("TrainingCenterTab", "API Fail Status: " + msg);
+                                    Toast.makeText(context, msg, Toast.LENGTH_SHORT).show();
                                 }
 
                                 MyProgressDialog.hideDialog();
                             } catch (Exception e) {
+                                Log.e("TrainingCenterTab", "JSON Exception: " + e.getMessage());
                                 e.printStackTrace();
                                 MyProgressDialog.hideDialog();
+                                Toast.makeText(context, "Response parsing error", Toast.LENGTH_SHORT).show();
                             }
 
 

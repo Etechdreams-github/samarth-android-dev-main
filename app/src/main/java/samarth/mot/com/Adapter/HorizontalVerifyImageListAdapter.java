@@ -25,6 +25,7 @@ import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
 import samarth.mot.com.Activity.SplashScreen;
 import samarth.mot.com.Common.CommonUrl;
+import samarth.mot.com.Common.SSLTrustHelper;
 import samarth.mot.com.Common.Session;
 import samarth.mot.com.Fragment.ZoomFragment;
 import samarth.mot.com.Model.ImageModel;
@@ -178,7 +179,7 @@ public class HorizontalVerifyImageListAdapter extends RecyclerView.Adapter<Horiz
 
     public void deleteRoomVerifyImages(final Context context, final String image_id) {
         // MyProgressDialog.showDialog(getActivity());
-        RequestQueue queue = Volley.newRequestQueue(context);
+        RequestQueue queue = Volley.newRequestQueue(context, SSLTrustHelper.getTrustAllStack());
         StringRequest postRequest = new StringRequest(Request.Method.POST, CommonUrl.DELETE_INFRA_IMAGE,
                 new Response.Listener<String>() {
                     @Override

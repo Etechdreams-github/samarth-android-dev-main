@@ -85,7 +85,9 @@ import okhttp3.RequestBody;
 import okio.Buffer;
 import samarth.mot.com.Common.Common;
 import samarth.mot.com.Common.CommonUrl;
+import samarth.mot.com.Common.SSLTrustHelper;
 import samarth.mot.com.Common.MyProgressDialog;
+import samarth.mot.com.Common.SSLTrustHelper;
 import samarth.mot.com.Common.Session;
 import samarth.mot.com.Common.Utilities;
 import samarth.mot.com.MainActivity;
@@ -516,7 +518,7 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
 */
 
     private void getMachineList() {
-        RequestQueue queue = Volley.newRequestQueue(this);
+        RequestQueue queue = Volley.newRequestQueue(this, SSLTrustHelper.getTrustAllStack());
 
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.LIVE_PHYSICAL_VERIFICATION_MACHINE_LIST, new Response.Listener<String>() {
 
@@ -775,7 +777,7 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
 
             //Log.e("requestBody", requestBody.toString());
             Utilities.showErrorLog(TAG,bodyToString(requestBody));
-            OkHttpClient okHttpClient = new OkHttpClient();
+            OkHttpClient okHttpClient = SSLTrustHelper.getTrustAllOkHttpClient();
 
             okHttpClient.newCall(request).enqueue(new Callback() {
                 @Override
@@ -890,7 +892,7 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
                     .build();
 
             Utilities.showErrorLog(TAG, bodyToString(requestBody));
-            OkHttpClient okHttpClient = new OkHttpClient();
+            OkHttpClient okHttpClient = SSLTrustHelper.getTrustAllOkHttpClient();
 
             okHttpClient.newCall(request).enqueue(new Callback() {
                 @Override
@@ -1170,7 +1172,7 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
     private void changePasswordAPI(final Dialog dialog) {
 
 
-        RequestQueue queue = Volley.newRequestQueue(getApplicationContext());
+        RequestQueue queue = Volley.newRequestQueue(getApplicationContext(), SSLTrustHelper.getTrustAllStack());
 
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.CHANGE_PASSWORD, new Response.Listener<String>() {
             @Override

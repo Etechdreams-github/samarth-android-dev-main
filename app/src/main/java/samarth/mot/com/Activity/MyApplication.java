@@ -9,6 +9,10 @@ import androidx.multidex.MultiDex;
 import com.android.volley.Request;
 import com.android.volley.RequestQueue;
 import com.android.volley.toolbox.Volley;
+import java.net.CookieHandler;
+import java.net.CookieManager;
+import java.net.CookiePolicy;
+import samarth.mot.com.Common.SSLTrustHelper;
 import samarth.mot.com.Model.ConnectivityReceiver;
 
 /**
@@ -26,6 +30,12 @@ public class MyApplication extends Application {
     public void onCreate() {
         super.onCreate();
         mInstance = this;
+
+        SSLTrustHelper.trustAllHosts();
+
+        CookieManager cookieManager = new CookieManager();
+        cookieManager.setCookiePolicy(CookiePolicy.ACCEPT_ALL);
+        CookieHandler.setDefault(cookieManager);
     }
     public void setConnectivityListener(ConnectivityReceiver.ConnectivityReceiverListener listener) {
         ConnectivityReceiver.connectivityReceiverListener = listener;
@@ -36,7 +46,7 @@ public class MyApplication extends Application {
 
     public RequestQueue getRequestQueue() {
         if (mRequestQueue == null) {
-            mRequestQueue = Volley.newRequestQueue(getApplicationContext());
+            mRequestQueue = Volley.newRequestQueue(getApplicationContext(), SSLTrustHelper.getTrustAllStack());
         }
 
         return mRequestQueue;

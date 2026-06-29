@@ -35,6 +35,7 @@ import samarth.mot.com.Adapter.GetCourseAdapter;
 import samarth.mot.com.Adapter.StateSpinnerAdapter;
 import samarth.mot.com.Common.Common;
 import samarth.mot.com.Common.CommonUrl;
+import samarth.mot.com.Common.SSLTrustHelper;
 import samarth.mot.com.Common.GPSTracker;
 import samarth.mot.com.Common.MyProgressDialog;
 import samarth.mot.com.Common.Session;
@@ -334,7 +335,7 @@ public class Add_Classroom_Activity extends AppCompatActivity implements View.On
                 .post(requestBody)
                 .build();
 
-        OkHttpClient okHttpClient = new OkHttpClient();
+        OkHttpClient okHttpClient = SSLTrustHelper.getTrustAllOkHttpClient();
         okHttpClient.newCall(request).enqueue(new Callback() {
             @Override
             public void onFailure(Call call, final IOException e) {
@@ -382,7 +383,7 @@ public class Add_Classroom_Activity extends AppCompatActivity implements View.On
 
 
     private void setSectorSpinner() {
-        RequestQueue queue = Volley.newRequestQueue(Add_Classroom_Activity.this);
+        RequestQueue queue = Volley.newRequestQueue(Add_Classroom_Activity.this, SSLTrustHelper.getTrustAllStack());
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.GETSECTOR, new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
@@ -461,7 +462,7 @@ public class Add_Classroom_Activity extends AppCompatActivity implements View.On
 
 
     private void setCourseSpinner() {
-        RequestQueue queue = Volley.newRequestQueue(Add_Classroom_Activity.this);
+        RequestQueue queue = Volley.newRequestQueue(Add_Classroom_Activity.this, SSLTrustHelper.getTrustAllStack());
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.GETCOURSE, new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
@@ -552,7 +553,7 @@ public class Add_Classroom_Activity extends AppCompatActivity implements View.On
 
     private void submitClassRommData() {
         MyProgressDialog.showDialog(Add_Classroom_Activity.this);
-        RequestQueue queue = Volley.newRequestQueue(Add_Classroom_Activity.this);
+        RequestQueue queue = Volley.newRequestQueue(Add_Classroom_Activity.this, SSLTrustHelper.getTrustAllStack());
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.ADD_ROOM, new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {

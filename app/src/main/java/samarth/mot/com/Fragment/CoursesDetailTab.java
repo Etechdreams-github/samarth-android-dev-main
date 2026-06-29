@@ -123,20 +123,23 @@ public class CoursesDetailTab extends Fragment implements View.OnClickListener, 
     Session session;
 
 
-    @SuppressLint("ValidFragment")
-    public CoursesDetailTab(int position) {
-        this.position = position;
+    public CoursesDetailTab() {
     }
 
-    public CoursesDetailTab newInstance() {
-
-        CoursesDetailTab fragment = new CoursesDetailTab(position);
+    public static CoursesDetailTab newInstance(int position) {
+        CoursesDetailTab fragment = new CoursesDetailTab();
+        Bundle args = new Bundle();
+        args.putInt("position", position);
+        fragment.setArguments(args);
         return fragment;
     }
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (getArguments() != null) {
+            position = getArguments().getInt("position");
+        }
     }
 
     @Override
@@ -204,7 +207,7 @@ public class CoursesDetailTab extends Fragment implements View.OnClickListener, 
         } else {
             Toast.makeText(getActivity(), "Please Check Your Internet Connection", Toast.LENGTH_SHORT).show();
         }
-       /* if (position == 4) {
+        if (position == 4) {
             course_layout.setVisibility(View.GONE);
             lab_layout.setVisibility(View.VISIBLE);
             lab_layout.setBackgroundResource(0);
@@ -220,12 +223,12 @@ public class CoursesDetailTab extends Fragment implements View.OnClickListener, 
             courses_layout.setVisibility(View.VISIBLE);
             courses_layout.setBackgroundResource(0);
             decision_making_layout.setVisibility(View.GONE);
-        } else if (position == 2) {*/
+        } else if (position == 2) {
             course_layout.setVisibility(View.VISIBLE);
             lab_layout.setVisibility(View.GONE);
             classroom_layout.setVisibility(View.GONE);
             courses_layout.setVisibility(View.VISIBLE);
-       /* }*/
+        }
 
         decision_making = (Spinner) view.findViewById(R.id.decision_making);
 
@@ -299,11 +302,10 @@ public class CoursesDetailTab extends Fragment implements View.OnClickListener, 
 
             if (position == 4) {
                 FragmentTransaction transactions = getActivity().getSupportFragmentManager().beginTransaction();
-                transactions.replace(R.id.flContent, (Fragment) FinalReportsFragment.newInstance()).addToBackStack("tag").commit();
+                transactions.replace(R.id.flContent, FinalReportsFragment.newInstance()).addToBackStack("tag").commit();
             } else if (position == 3) {
-                CourseFragment coursesDetailTab = new CourseFragment(4);
                 FragmentTransaction transactions = getActivity().getSupportFragmentManager().beginTransaction();
-                transactions.replace(R.id.flContent, (Fragment) coursesDetailTab.newInstance()).addToBackStack("tag").commit();
+                transactions.replace(R.id.flContent, CourseFragment.newInstance(4)).addToBackStack("tag").commit();
             } else {
                    /* if (decision_making.getSelectedItem().toString().equalsIgnoreCase("-Select-")) {
                         Toast.makeText(getActivity(), "Please Select Decision", Toast.LENGTH_SHORT).show();
@@ -319,18 +321,16 @@ public class CoursesDetailTab extends Fragment implements View.OnClickListener, 
                             Toast.makeText(getActivity(),"Please Check Your Internet Connection",Toast.LENGTH_SHORT).show();
 
                         }*/
-                CourseFragment coursesDetailTab = new CourseFragment(3);
                 FragmentTransaction transactions = getActivity().getSupportFragmentManager().beginTransaction();
-                transactions.replace(R.id.flContent, (Fragment) coursesDetailTab.newInstance()).addToBackStack("tag").commit();
+                transactions.replace(R.id.flContent, CourseFragment.newInstance(3)).addToBackStack("tag").commit();
             }
         } else if (id == R.id.course_next_button) {
             if (position == 4) {
                 FragmentTransaction transactions = getActivity().getSupportFragmentManager().beginTransaction();
-                transactions.replace(R.id.flContent, (Fragment) FinalReportsFragment.newInstance()).addToBackStack("tag").commit();
+                transactions.replace(R.id.flContent, FinalReportsFragment.newInstance()).addToBackStack("tag").commit();
             } else if (position == 3) {
-                CourseFragment coursesDetailTab = new CourseFragment(4);
                 FragmentTransaction transactions = getActivity().getSupportFragmentManager().beginTransaction();
-                transactions.replace(R.id.flContent, (Fragment) coursesDetailTab.newInstance()).addToBackStack("tag").commit();
+                transactions.replace(R.id.flContent, CourseFragment.newInstance(4)).addToBackStack("tag").commit();
             } else {
                    /* if (decision_making.getSelectedItem().toString().equalsIgnoreCase("-Select-")) {
                         Toast.makeText(getActivity(), "Please Select Decision", Toast.LENGTH_SHORT).show();
@@ -346,9 +346,8 @@ public class CoursesDetailTab extends Fragment implements View.OnClickListener, 
                             Toast.makeText(getActivity(),"Please Check Your Internet Connection",Toast.LENGTH_SHORT).show();
 
                         }*/
-                CourseFragment coursesDetailTab = new CourseFragment(3);
                 FragmentTransaction transactions = getActivity().getSupportFragmentManager().beginTransaction();
-                transactions.replace(R.id.flContent, (Fragment) coursesDetailTab.newInstance()).addToBackStack("tag").commit();
+                transactions.replace(R.id.flContent, CourseFragment.newInstance(3)).addToBackStack("tag").commit();
             }
         }
 
@@ -1060,21 +1059,17 @@ public class CoursesDetailTab extends Fragment implements View.OnClickListener, 
 
 
                    /* if (position == 4) {
-                        CourseFragment coursesDetailTab = new CourseFragment(3);
                         FragmentTransaction transactions = getActivity().getSupportFragmentManager().beginTransaction();
-                        transactions.replace(R.id.flContent, (Fragment) coursesDetailTab.newInstance()).addToBackStack("tag").commit();
+                        transactions.replace(R.id.flContent, CourseFragment.newInstance(3)).addToBackStack("tag").commit();
                     } else if (position == 3) {
-                        CourseFragment coursesDetailTab = new CourseFragment(2);
                         FragmentTransaction transactions = getActivity().getSupportFragmentManager().beginTransaction();
-                        transactions.replace(R.id.flContent, (Fragment) coursesDetailTab.newInstance()).addToBackStack("tag").commit();
+                        transactions.replace(R.id.flContent, CourseFragment.newInstance(2)).addToBackStack("tag").commit();
                     } else if (position == 2) {*/
-                        CourseFragment coursesDetailTab = new CourseFragment(1);
                         FragmentTransaction transactions = getActivity().getSupportFragmentManager().beginTransaction();
-                        transactions.replace(R.id.flContent, (Fragment) coursesDetailTab.newInstance()).addToBackStack("tag").commit();
+                        transactions.replace(R.id.flContent, CourseFragment.newInstance(1)).addToBackStack("tag").commit();
                    /* }else if (position == 1) {
-                        CourseFragment coursesDetailTab = new CourseFragment(0);
                         FragmentTransaction transactions = getActivity().getSupportFragmentManager().beginTransaction();
-                        transactions.replace(R.id.flContent, (Fragment) coursesDetailTab.newInstance()).addToBackStack("tag").commit();
+                        transactions.replace(R.id.flContent, CourseFragment.newInstance(0)).addToBackStack("tag").commit();
                     }else {
                         Intent activity=new Intent(getActivity(), MainActivity.class);
 

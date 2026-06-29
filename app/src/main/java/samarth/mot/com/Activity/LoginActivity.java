@@ -39,6 +39,7 @@ import samarth.mot.com.Common.Common;
 import samarth.mot.com.Common.CommonUrl;
 import samarth.mot.com.Common.GPSTracker;
 import samarth.mot.com.Common.MyProgressDialog;
+import samarth.mot.com.Common.SSLTrustHelper;
 import samarth.mot.com.Common.Session;
 import samarth.mot.com.Common.Utilities;
 import samarth.mot.com.MainActivity;
@@ -172,7 +173,7 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
     }
 
     private void changeForgotPasswordAPI(final Dialog dialog) {
-        RequestQueue queue = Volley.newRequestQueue(getApplicationContext());
+        RequestQueue queue = Volley.newRequestQueue(getApplicationContext(), SSLTrustHelper.getTrustAllStack());
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.FORGOT_PASSWORD, new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
@@ -230,12 +231,21 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
         if (Common.getLocationPermission(getApplicationContext())) {
             getLocation();
         }
-        RequestQueue queue = Volley.newRequestQueue(LoginActivity.this);
+        RequestQueue queue = Volley.newRequestQueue(LoginActivity.this, SSLTrustHelper.getTrustAllStack());
         MyProgressDialog.showDialog(this);
-        StringRequest postRequest = new StringRequest(Request.Method.POST, CommonUrl.Web_login,
+        final String url = CommonUrl.Web_login;
+        final Map<String, String> params = new HashMap<String, String>();
+        params.put("username", editEmail.getText().toString());
+        params.put("password", editPassword.getText().toString());
+        params.put("action", "login");
+        params.put("latitude", "" + gpsTracker.getLatitude());
+        params.put("longitude", "" + gpsTracker.getLongitude());
+
+        Log.e("API_CALL", "Request URL: " + url + "\nRequest Parameters: " + params);
+
+        StringRequest postRequest = new StringRequest(Request.Method.POST, url,
                 response -> {
-                    Log.e("Login Response", response);
-                    System.out.println("the response is:"+response);
+                    Log.e("API_CALL", "URL: " + url + "\nRequest Parameters: " + params + "\nResponse: " + response);
                     MyProgressDialog.hideDialog();
                     JSONObject jsonObject = null;
                     try {
@@ -267,19 +277,13 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
                     }
                 },
                 error -> {
+                    Log.e("API_CALL", "URL: " + url + "\nRequest Parameters: " + params + "\nError: " + error.getMessage());
                     MyProgressDialog.hideDialog();
                     Utilities.handleVolleyError(LoginActivity.this, error);
                 }
         ) {
             @Override
             protected Map<String, String> getParams() {
-                Map<String, String> params = new HashMap<String, String>();
-                params.put("username", editEmail.getText().toString());
-                params.put("password", editPassword.getText().toString());
-                params.put("action", "login");
-                params.put("latitude", "" + gpsTracker.getLatitude());
-                params.put("longitude", "" + gpsTracker.getLongitude());
-                Log.e("Login Parameter", "" + params);
                 return params;
             }
         };

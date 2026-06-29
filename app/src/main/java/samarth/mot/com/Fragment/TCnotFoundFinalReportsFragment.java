@@ -38,6 +38,7 @@ import samarth.mot.com.Activity.TCnotFoundYourSigninActivity;
 import samarth.mot.com.Adapter.FinalReort_Adapter;
 import samarth.mot.com.Common.Common;
 import samarth.mot.com.Common.CommonUrl;
+import samarth.mot.com.Common.SSLTrustHelper;
 import samarth.mot.com.Common.ExpendableListViews;
 import samarth.mot.com.Common.GPSTracker;
 import samarth.mot.com.Common.MyProgressDialog;
@@ -240,7 +241,7 @@ public class TCnotFoundFinalReportsFragment extends Fragment implements View.OnC
 
    /* private void getFinalReport() {
         MyProgressDialog.showDialog(getActivity());
-        RequestQueue queue = Volley.newRequestQueue(getActivity());
+        RequestQueue queue = Volley.newRequestQueue(getActivity(), SSLTrustHelper.getTrustAllStack());
         StringRequest postRequest = new StringRequest(Request.Method.POST, CommonUrl.GETFINALREPORTS,
                 new Response.Listener<String>() {
                     @Override
@@ -325,9 +326,8 @@ public class TCnotFoundFinalReportsFragment extends Fragment implements View.OnC
                         && keyCode == KeyEvent.KEYCODE_BACK) {
                     TrainingCenterDetailsTab.realPath="";
                     TrainingCenterDetailsTab.localRealPath ="";
-                    CourseFragment coursesDetailTab = new CourseFragment(0);
                     FragmentTransaction transactions = getActivity().getSupportFragmentManager().beginTransaction();
-                    transactions.replace(R.id.flContent, (Fragment) coursesDetailTab).addToBackStack("tag").commit();
+                    transactions.replace(R.id.flContent, CourseFragment.newInstance(0)).addToBackStack("tag").commit();
                     return true;
                 }
                 return false;
@@ -517,7 +517,7 @@ public class TCnotFoundFinalReportsFragment extends Fragment implements View.OnC
                     .post(requestBody)
                     .build();
             Log.e("requestBody ", "" + requestBody.toString());
-            OkHttpClient okHttpClient = new OkHttpClient();
+            OkHttpClient okHttpClient = SSLTrustHelper.getTrustAllOkHttpClient();
 
             okHttpClient.newCall(request).enqueue(new Callback() {
                 @Override
@@ -651,7 +651,7 @@ public class TCnotFoundFinalReportsFragment extends Fragment implements View.OnC
 
     private void getFinalReport() {
         MyProgressDialog.showDialog(getActivity());
-        RequestQueue queue = Volley.newRequestQueue(getActivity());
+        RequestQueue queue = Volley.newRequestQueue(getActivity(), SSLTrustHelper.getTrustAllStack());
         StringRequest postRequest = new StringRequest(Request.Method.POST, CommonUrl.GETTCNOTFOUNDFINALREPORTS,
                 new Response.Listener<String>() {
                     @Override

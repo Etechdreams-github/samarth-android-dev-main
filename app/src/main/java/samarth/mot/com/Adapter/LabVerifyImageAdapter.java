@@ -25,6 +25,7 @@ import samarth.mot.com.Activity.Lab_Image_Activity;
 import samarth.mot.com.Activity.SplashScreen;
 import samarth.mot.com.Activity.ZoomActivity;
 import samarth.mot.com.Common.CommonUrl;
+import samarth.mot.com.Common.SSLTrustHelper;
 import samarth.mot.com.Common.Session;
 import samarth.mot.com.Model.ImageModel;
 import samarth.mot.com.R;
@@ -182,7 +183,7 @@ public class LabVerifyImageAdapter extends RecyclerView.Adapter<LabVerifyImageAd
 
     }public  void deleteRoomVerifyImages(final Context context, final String image_id) {
         // MyProgressDialog.showDialog(getActivity());
-        RequestQueue queue = Volley.newRequestQueue(context);
+        RequestQueue queue = Volley.newRequestQueue(context, SSLTrustHelper.getTrustAllStack());
         StringRequest postRequest = new StringRequest(Request.Method.POST, CommonUrl.DELETE_ClLASSROOM_IMAGE,
                 new Response.Listener<String>() {
                     @Override

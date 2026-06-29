@@ -35,6 +35,7 @@ import samarth.mot.com.Activity.MyApplication;
 import samarth.mot.com.Adapter.Course_Detail_Adapter;
 import samarth.mot.com.Common.Common;
 import samarth.mot.com.Common.CommonUrl;
+import samarth.mot.com.Common.SSLTrustHelper;
 import samarth.mot.com.Common.GPSTracker;
 import samarth.mot.com.Common.MyProgressDialog;
 import samarth.mot.com.Common.Session;
@@ -205,9 +206,8 @@ public class ClassRoomFragment extends Fragment implements View.OnClickListener,
                 if (event.getAction() == KeyEvent.ACTION_UP
                         && keyCode == KeyEvent.KEYCODE_BACK) {
 
-                    CourseFragment coursesDetailTab = new CourseFragment(2);
                     FragmentTransaction transactions = getActivity().getSupportFragmentManager().beginTransaction();
-                    transactions.replace(R.id.flContent, (Fragment) coursesDetailTab.newInstance()).addToBackStack("tag").commit();
+                    transactions.replace(R.id.flContent, CourseFragment.newInstance(2)).addToBackStack("tag").commit();
 
                     return true;
                 }
@@ -218,16 +218,21 @@ public class ClassRoomFragment extends Fragment implements View.OnClickListener,
 
     private void addRequest() {
         MyProgressDialog.showDialog(getActivity());
-        RequestQueue queue = Volley.newRequestQueue(getActivity());
+        RequestQueue queue = Volley.newRequestQueue(getActivity(), SSLTrustHelper.getTrustAllStack());
         StringRequest postRequest = new StringRequest(Request.Method.POST, CommonUrl.CLASS_ROOM_LIST,
                 new Response.Listener<String>() {
                     @Override
                     public void onResponse(String response) {
+                        Log.d("ClassRoomFragment", "onResponse: " + response);
+                        String respBody = response;
+                        if (respBody.contains("{") && respBody.contains("}")) {
+                            respBody = respBody.substring(respBody.indexOf("{"), respBody.lastIndexOf("}") + 1);
+                        }
                         MyProgressDialog.hideDialog();
-                        Log.e("ThreeReports", "" + response);
+                        Log.e("ThreeReports", "" + respBody);
                         JSONObject jsonObject = null;
                         try {
-                            jsonObject = new JSONObject(response);
+                            jsonObject = new JSONObject(respBody);
                         } catch (JSONException e) {
                             e.printStackTrace();
                         }
@@ -551,7 +556,7 @@ public class ClassRoomFragment extends Fragment implements View.OnClickListener,
                 .post(requestBody)
                 .build();
 
-        OkHttpClient okHttpClient = new OkHttpClient();
+        OkHttpClient okHttpClient = SSLTrustHelper.getTrustAllOkHttpClient();
         okHttpClient.newCall(request).enqueue(new Callback() {
             @Override
             public void onFailure(Call call, final IOException e) {

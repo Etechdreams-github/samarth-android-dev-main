@@ -41,6 +41,7 @@ import samarth.mot.com.Activity.YourSignActivity;
 import samarth.mot.com.Adapter.FinalReort_Adapter;
 import samarth.mot.com.Common.Common;
 import samarth.mot.com.Common.CommonUrl;
+import samarth.mot.com.Common.SSLTrustHelper;
 import samarth.mot.com.Common.ExpendableListViews;
 import samarth.mot.com.Common.GPSTracker;
 import samarth.mot.com.Common.MyProgressDialog;
@@ -279,7 +280,7 @@ public class FinalReportsFragment extends Fragment implements View.OnClickListen
 
    /* private void getFinalReport() {
         MyProgressDialog.showDialog(getActivity());
-        RequestQueue queue = Volley.newRequestQueue(getActivity());
+        RequestQueue queue = Volley.newRequestQueue(getActivity(), SSLTrustHelper.getTrustAllStack());
         StringRequest postRequest = new StringRequest(Request.Method.POST, CommonUrl.GETFINALREPORTS,
                 new Response.Listener<String>() {
                     @Override
@@ -362,9 +363,8 @@ public class FinalReportsFragment extends Fragment implements View.OnClickListen
 
                 if (event.getAction() == KeyEvent.ACTION_UP
                         && keyCode == KeyEvent.KEYCODE_BACK) {
-                    CourseFragment coursesDetailTab = new CourseFragment(3);
                     FragmentTransaction transactions = getActivity().getSupportFragmentManager().beginTransaction();
-                    transactions.replace(R.id.flContent, (Fragment) coursesDetailTab).addToBackStack("tag").commit();
+                    transactions.replace(R.id.flContent, CourseFragment.newInstance(3)).addToBackStack("tag").commit();
                     return true;
                 }
                 return false;
@@ -555,7 +555,7 @@ public class FinalReportsFragment extends Fragment implements View.OnClickListen
             Log.e("ipcheck", check2);
 
             Log.e("requestBody ", "requestbody" + requestBody.toString());
-            OkHttpClient okHttpClient = new OkHttpClient();
+            OkHttpClient okHttpClient = SSLTrustHelper.getTrustAllOkHttpClient();
 
             okHttpClient.newCall(request).enqueue(new Callback() {
                 @Override
@@ -678,7 +678,7 @@ public class FinalReportsFragment extends Fragment implements View.OnClickListen
 
     private void getFinalReport() {
         MyProgressDialog.showDialog(getActivity());
-        RequestQueue queue = Volley.newRequestQueue(getActivity());
+        RequestQueue queue = Volley.newRequestQueue(getActivity(), SSLTrustHelper.getTrustAllStack());
         StringRequest postRequest = new StringRequest(Request.Method.POST, CommonUrl.GETFINALREPORTS,
                 new Response.Listener<String>() {
                     @Override

@@ -123,7 +123,7 @@ public class TrainingInfraStructureTab extends Fragment implements View.OnClickL
 
     ArrayList<String> yourArray;
     String classRomm = " ", labRoom = " ", power_back_text = "", internet_spinner_text = "", fire_fight_text = "", firstKit = " ", adhar = " ", femaleWashroom = " ", maleWashroom = " ", lcdProjector = " ", computerSystems = " ";
-    ProgressBar main_progress;
+    View main_progress;
 
 
     public static TrainingInfraStructureTab newInstance() {
@@ -197,7 +197,7 @@ public class TrainingInfraStructureTab extends Fragment implements View.OnClickL
 
         infra_gone1 = (LinearLayout) view.findViewById(R.id.infra_gone1);
         first_aid_layout = (LinearLayout) view.findViewById(R.id.first_aid_layout);
-        main_progress=view.findViewById(R.id.main_progress);
+        main_progress=view.findViewById(R.id.progress_layout);
         area_image = (ImageView) view.findViewById(R.id.area_image);
         internet_spinner_image = (ImageView) view.findViewById(R.id.internet_spinner_image);
         fire_fight_image = (ImageView) view.findViewById(R.id.fire_fight_image);
@@ -290,9 +290,8 @@ public class TrainingInfraStructureTab extends Fragment implements View.OnClickL
         back_tarining_center.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                CourseFragment trainingCenterDetailsTab = new CourseFragment(0);
                 FragmentTransaction transactions = getActivity().getSupportFragmentManager().beginTransaction();
-                transactions.replace(R.id.flContent, (Fragment) trainingCenterDetailsTab.newInstance()).addToBackStack("tag").commit();
+                transactions.replace(R.id.flContent, CourseFragment.newInstance(0)).addToBackStack("tag").commit();
             }
         });
         infraSubmit.setOnClickListener(new View.OnClickListener() {
@@ -342,7 +341,7 @@ public class TrainingInfraStructureTab extends Fragment implements View.OnClickL
                                     femaleWashroom = female_washroom_info_pv.getText().toString();
                                     maleWashroom = male_washroom_info_pv.getText().toString();
                                     lcdProjector = lcd_name_pv.getText().toString();
-                                    computerSystems = lcd_name_pv.getText().toString();
+                                    computerSystems = computer_systems_name_pv.getText().toString();
 
 
                                     jGroup.put("no_of_classroom", classRomm);
@@ -381,9 +380,8 @@ public class TrainingInfraStructureTab extends Fragment implements View.OnClickL
                         }
 
                     } else {
-                        CourseFragment courseFragment = new CourseFragment(2);
                         FragmentTransaction transactions = getActivity().getSupportFragmentManager().beginTransaction();
-                        transactions.replace(R.id.flContent, (Fragment) courseFragment).addToBackStack("tag").commit();
+                        transactions.replace(R.id.flContent, CourseFragment.newInstance(2)).addToBackStack("tag").commit();
                     }
 
                 }
@@ -881,9 +879,8 @@ public class TrainingInfraStructureTab extends Fragment implements View.OnClickL
                 if (event.getAction() == KeyEvent.ACTION_UP
                         && keyCode == KeyEvent.KEYCODE_BACK) {
 
-                    CourseFragment coursesDetailTab = new CourseFragment(0);
                     FragmentTransaction transactions = getActivity().getSupportFragmentManager().beginTransaction();
-                    transactions.replace(R.id.flContent, (Fragment) coursesDetailTab.newInstance()).addToBackStack("tag").commit();
+                    transactions.replace(R.id.flContent, CourseFragment.newInstance(0)).addToBackStack("tag").commit();
 
 //                    TrainingCenterDetailsTab coursesDetailTab = new TrainingCenterDetailsTab();
 //                    FragmentTransaction transactions = getActivity().getSupportFragmentManager().beginTransaction();
@@ -914,7 +911,9 @@ public class TrainingInfraStructureTab extends Fragment implements View.OnClickL
     }
 
     private void getTrainingCenterDetail() {
-        main_progress.setVisibility(View.VISIBLE);
+        if (main_progress != null) {
+            main_progress.setVisibility(View.VISIBLE);
+        }
         RequestQueue queue = Volley.newRequestQueue(getActivity());
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.VIEW_TRAINING_INFRASTRUCTURE_Detail, new Response.Listener<String>() {
             @Override
@@ -927,79 +926,78 @@ public class TrainingInfraStructureTab extends Fragment implements View.OnClickL
                         JSONObject jsonObjects = ja.getJSONObject("data");
                         isSubmitted = jsonObjects.getInt("isSubmitted");
                         JSONObject jsonObject = jsonObjects.getJSONObject("profile");
-                        infra_id = jsonObject.getString("id");
-                        editTrainingCenterName.setText(jsonObject.getString("TotalInfraArea"));
-                        training_hours.setText(jsonObject.getString("trainingHourPerDay"));
-                        training_hours.setText(jsonObject.getString("trainingHourPerDay"));
-                        working_hours.setText(jsonObject.getString("workingHourPerDay"));
-                        no_of_classw.setText(jsonObject.getString("classroomNo"));
-                        lab_no.setText(jsonObject.getString("labNo"));
-                        female_washroom.setText(jsonObject.getString("femaleWashroom"));
-                        male_washroom.setText(jsonObject.getString("maleWashroom"));
-                        computer_systems_name.setText("");
-                        lcd_name.setText("");
-                        verify.setText(jsonObject.getString("receptionarea"));
-                        no_of_students.setText(jsonObject.getString("studentRatio"));
-                        maximum_batch.setText(jsonObject.getString("batchProposed"));
-                        total_batch.setText(jsonObject.getString("batchProposedPerAnnum"));
-                        batch_size.setText(jsonObject.getString("batchSize"));
-                        drinking_water.setText(jsonObject.getString("waterCooler"));
+                        infra_id = jsonObject.optString("id");
+                        editTrainingCenterName.setText(jsonObject.optString("TotalInfraArea"));
+                        training_hours.setText(jsonObject.optString("trainingHourPerDay"));
+                        working_hours.setText(jsonObject.optString("workingHourPerDay"));
+                        no_of_classw.setText(jsonObject.optString("classroomNo"));
+                        lab_no.setText(jsonObject.optString("labNo"));
+                        female_washroom.setText(jsonObject.optString("femaleWashroom"));
+                        male_washroom.setText(jsonObject.optString("maleWashroom"));
+                        computer_systems_name.setText(jsonObject.optString("computerSystems"));
+                        lcd_name.setText(jsonObject.optString("lcdProjector"));
+                        verify.setText(jsonObject.optString("receptionarea"));
+                        no_of_students.setText(jsonObject.optString("studentRatio"));
+                        maximum_batch.setText(jsonObject.optString("batchProposed"));
+                        total_batch.setText(jsonObject.optString("batchProposedPerAnnum"));
+                        batch_size.setText(jsonObject.optString("batchSize"));
+                        drinking_water.setText(jsonObject.optString("waterCooler"));
                         verify.setBackgroundColor(Color.parseColor("#D3D3D3"));
                         verify.setEnabled(false);
-                        if (jsonObject.getString("firstAidkit").equalsIgnoreCase("Yes")) {
+                        if (jsonObject.optString("firstAidkit").equalsIgnoreCase("Yes")) {
                             first_aid_kit.setSelection(1);
-                        } else if (jsonObject.getString("firstAidkit").equalsIgnoreCase("No")) {
+                        } else if (jsonObject.optString("firstAidkit").equalsIgnoreCase("No")) {
                             first_aid_kit.setSelection(2);
                         } else {
                             first_aid_kit.setSelection(0);
                         }
-                        if (jsonObject.getString("firefight").equalsIgnoreCase("Yes")) {
+                        if (jsonObject.optString("firefight").equalsIgnoreCase("Yes")) {
                             fire_fight.setSelection(1);
-                        } else if (jsonObject.getString("firefight").equalsIgnoreCase("No")) {
+                        } else if (jsonObject.optString("firefight").equalsIgnoreCase("No")) {
                             fire_fight.setSelection(2);
                         } else {
                             fire_fight.setSelection(0);
                         }
                         fire_fight.setEnabled(false);
-                        if (jsonObject.getString("internet").equalsIgnoreCase("Yes")) {
+                        if (jsonObject.optString("internet").equalsIgnoreCase("Yes")) {
                             internet_spinner.setSelection(1);
                             internet_spinner.setEnabled(false);
                             internet_spinner.setBackgroundColor(Color.parseColor("#D3D3D3"));
-                        } else if (jsonObject.getString("internet").equalsIgnoreCase("No")) {
+                        } else if (jsonObject.optString("internet").equalsIgnoreCase("No")) {
                             internet_spinner.setSelection(2);
                         } else {
                             internet_spinner.setSelection(0);
                         }
                         internet_spinner.setEnabled(false);
 
-                        if (jsonObject.getString("powerBackup").equalsIgnoreCase("Yes")) {
+                        if (jsonObject.optString("powerBackup").equalsIgnoreCase("Yes")) {
                             power_back.setSelection(1);
                             power_back.setEnabled(false);
                             power_back.setBackgroundColor(Color.parseColor("#D3D3D3"));
-                        } else if (jsonObject.getString("powerBackup").equalsIgnoreCase("No")) {
+                        } else if (jsonObject.optString("powerBackup").equalsIgnoreCase("No")) {
                             power_back.setSelection(2);
                         } else {
                             power_back.setSelection(0);
                         }
-                        if (jsonObject.getString("trainerQualification").equalsIgnoreCase("Yes")) {
+                        if (jsonObject.optString("trainerQualification").equalsIgnoreCase("Yes")) {
                             Spinner_qualification.setSelection(1);
-                        } else if (jsonObject.getString("trainerQualification").equalsIgnoreCase("No")) {
+                        } else if (jsonObject.optString("trainerQualification").equalsIgnoreCase("No")) {
                             Spinner_qualification.setSelection(2);
                         } else {
                             Spinner_qualification.setSelection(0);
                         }
-                        if (jsonObject.getString("rampLift").equalsIgnoreCase("Yes")) {
+                        if (jsonObject.optString("rampLift").equalsIgnoreCase("Yes")) {
                             availability_of_ramps.setSelection(1);
                             availability_of_ramps.setBackgroundColor(Color.parseColor("#D3D3D3"));
-                        } else if (jsonObject.getString("rampLift").equalsIgnoreCase("No")) {
+                        } else if (jsonObject.optString("rampLift").equalsIgnoreCase("No")) {
                             availability_of_ramps.setSelection(2);
                         } else {
                             availability_of_ramps.setSelection(0);
                         }
                         availability_of_ramps.setEnabled(false);
 
-                        cctv.setText(jsonObject.getString("ccTv"));
-                        no_adhar.setText(jsonObject.getString("aebasMachine"));
+                        cctv.setText(jsonObject.optString("ccTv"));
+                        no_adhar.setText(jsonObject.optString("aebasMachine"));
 
 
 
@@ -1550,10 +1548,12 @@ public class TrainingInfraStructureTab extends Fragment implements View.OnClickL
                     }
 
 
-                } catch (JSONException e) {
+                } catch (Exception e) {
                     e.printStackTrace();
                 }
-                main_progress.setVisibility(View.GONE);
+                if (main_progress != null) {
+                    main_progress.setVisibility(View.GONE);
+                }
 
             }
         }, new Response.ErrorListener() {
@@ -1562,7 +1562,9 @@ public class TrainingInfraStructureTab extends Fragment implements View.OnClickL
                 MyProgressDialog.hideDialog();
                 Utilities.handleVolleyError(getActivity(), error);
                 Utilities.showLog(error.toString());
-                main_progress.setVisibility(View.GONE);
+                if (main_progress != null) {
+                    main_progress.setVisibility(View.GONE);
+                }
             }
         }
         ) {
@@ -1593,7 +1595,7 @@ public class TrainingInfraStructureTab extends Fragment implements View.OnClickL
         }
         MyProgressDialog.showDialog(getActivity());
 
-        RequestBody requestBody = new MultipartBody.Builder()
+        MultipartBody.Builder builder = new MultipartBody.Builder()
                 .setType(MultipartBody.FORM)
                 .addFormDataPart("ref_id", infra_id)
                 .addFormDataPart("user_id", session.getUserID())
@@ -1603,15 +1605,30 @@ public class TrainingInfraStructureTab extends Fragment implements View.OnClickL
                 .addFormDataPart("Modulename", "Infra")
                 .addFormDataPart("Latitude", "" + gpsTracker.getLatitude())
                 .addFormDataPart("Longtitude", "" + gpsTracker.getLongitude())
-                .addFormDataPart("infra_verify", jArray.toString())
-                .build();
+                .addFormDataPart("infra_verify", jArray.toString());
 
+        // Adding course_id to fix "Field 'course_id' doesn't have a default value" error
+        String courseId = session.getCourseId();
+        if (courseId == null || courseId.isEmpty()) {
+            courseId = "0";
+        }
+        builder.addFormDataPart("course_id", courseId);
 
-        Log.e("ref_id", "" + infra_id);
-        Log.e("user_id", "" + session.getUserID());
-        Log.e("centerid", "" + session.getCenterID());
-        Log.e("org_id", "" + session.getORGID());
-        Log.e("jArray.toString()", "" + jArray.toString());
+        RequestBody requestBody = builder.build();
+
+        // Adding API_CALL log to match Logcat for debugging
+        HashMap<String, String> logParams = new HashMap<>();
+        logParams.put("ref_id", infra_id);
+        logParams.put("user_id", session.getUserID());
+        logParams.put("device_id", session.getDeviceId(getActivity()));
+        logParams.put("centerid", session.getCenterID());
+        logParams.put("org_id", session.getORGID());
+        logParams.put("Modulename", "Infra");
+        logParams.put("Latitude", "" + gpsTracker.getLatitude());
+        logParams.put("Longtitude", "" + gpsTracker.getLongitude());
+        logParams.put("infra_verify", jArray.toString());
+        logParams.put("course_id", courseId);
+        Log.e("API_CALL", "Request URL: " + CommonUrl.VERIFICATION_INFRA + "\nRequest Parameters: " + logParams);
 
         okhttp3.Request request = new okhttp3.Request.Builder()
                 .url(CommonUrl.VERIFICATION_INFRA)
@@ -1622,38 +1639,41 @@ public class TrainingInfraStructureTab extends Fragment implements View.OnClickL
         okHttpClient.newCall(request).enqueue(new Callback() {
             @Override
             public void onFailure(Call call, final IOException e) {
-
-                getActivity().runOnUiThread(new Runnable() {
-                    @Override
-                    public void run() {
-                        MyProgressDialog.hideDialog();
-                    }
-                });
+                if (getActivity() != null) {
+                    getActivity().runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            MyProgressDialog.hideDialog();
+                            Toast.makeText(getActivity(), "Connection failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                        }
+                    });
+                }
             }
 
             @Override
             public void onResponse(Call call, final okhttp3.Response response) throws IOException {
-                getActivity().runOnUiThread(new Runnable() {
-                    @Override
-                    public void run() {
-                        try {
+                final String responseBody = response.body().string();
+                if (getActivity() != null) {
+                    getActivity().runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            MyProgressDialog.hideDialog();
+                            Log.e("RESPONSE Infra", "" + responseBody);
                             try {
-                                MyProgressDialog.hideDialog();
-                                JSONObject jsonObject = new JSONObject(response.body().toString());
-                                Log.e("RESPONSE Infra", "" + jsonObject.toString());
-
+                                JSONObject jsonObject = new JSONObject(responseBody);
+                                if (jsonObject.optString("status").equalsIgnoreCase("success")) {
+                                    Toast.makeText(getActivity(), "Data Saved Successfully", Toast.LENGTH_SHORT).show();
+                                    Common.openDialog(getActivity(), "Training Infrastructure");
+                                } else {
+                                    Toast.makeText(getActivity(), jsonObject.optString("message", "Error saving data"), Toast.LENGTH_SHORT).show();
+                                }
                             } catch (JSONException e) {
                                 e.printStackTrace();
+                                Toast.makeText(getActivity(), "Server error. Please try again later.", Toast.LENGTH_SHORT).show();
                             }
-
-
-                        } catch (Exception e) {
-                            e.printStackTrace();
                         }
-
-
-                    }
-                });
+                    });
+                }
             }
         });
     }

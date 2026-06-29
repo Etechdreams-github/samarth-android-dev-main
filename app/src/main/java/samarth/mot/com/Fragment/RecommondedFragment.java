@@ -406,9 +406,8 @@ public class RecommondedFragment extends Fragment implements View.OnClickListene
                         && keyCode == KeyEvent.KEYCODE_BACK) {
 
 
-                    CourseFragment coursesDetailTab = new CourseFragment(4);
                     FragmentTransaction transactions = getActivity().getSupportFragmentManager().beginTransaction();
-                    transactions.replace(R.id.flContent, (Fragment) coursesDetailTab).addToBackStack("tag").commit();
+                    transactions.replace(R.id.flContent, CourseFragment.newInstance(4)).addToBackStack("tag").commit();
                     return true;
                 }
                 return false;

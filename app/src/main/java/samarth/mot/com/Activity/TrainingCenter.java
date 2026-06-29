@@ -1,7 +1,6 @@
 package samarth.mot.com.Activity;
 
 import android.os.Bundle;
-import android.view.View;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
@@ -33,7 +32,7 @@ public class TrainingCenter extends AppCompatActivity {
         overridePendingTransition(R.anim.enter_from_right, 0);
 
 
-        toolbar = (Toolbar) findViewById(R.id.toolbar);
+        toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         getSupportActionBar().setTitle("Courses Detail");
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
@@ -41,19 +40,14 @@ public class TrainingCenter extends AppCompatActivity {
         getSupportActionBar().setDisplayShowTitleEnabled(true);
 
 
-        viewPager = (CustomViewPager) findViewById(R.id.viewpager);
+        viewPager = findViewById(R.id.viewpager);
         setupViewPager(viewPager);
 
-        tabLayout = (TabLayout) findViewById(R.id.tabs);
+        tabLayout = findViewById(R.id.tabs);
         tabLayout.setupWithViewPager(viewPager);
 
 
-        toolbar.setNavigationOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                onBackPressed();
-            }
-        });
+        toolbar.setNavigationOnClickListener(view -> onBackPressed());
         viewPager.setEnableSwipe(false);
 
     }
@@ -62,9 +56,9 @@ public class TrainingCenter extends AppCompatActivity {
     private void setupViewPager(ViewPager viewPager) {
         ViewPagerAdapter adapter = new ViewPagerAdapter(getSupportFragmentManager());
 
-        adapter.addFragment(new CoursesDetailTab(0), "Course Detail");
-        adapter.addFragment(new CoursesDetailTab(1), "Classroom Details");
-        adapter.addFragment(new CoursesDetailTab(2), "Lab Details");
+        adapter.addFragment(CoursesDetailTab.newInstance(2), "Course Detail");
+        adapter.addFragment(CoursesDetailTab.newInstance(3), "Classroom Details");
+        adapter.addFragment(CoursesDetailTab.newInstance(4), "Lab Details");
         viewPager.setAdapter(adapter);
     }
 

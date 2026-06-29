@@ -48,6 +48,7 @@ import samarth.mot.com.Activity.Login_Separation;
 import samarth.mot.com.Activity.MyApplication;
 import samarth.mot.com.Adapter.class_room_list_adapter;
 import samarth.mot.com.Common.CommonUrl;
+import samarth.mot.com.Common.SSLTrustHelper;
 import samarth.mot.com.Common.MyProgressDialog;
 import samarth.mot.com.Common.Session;
 import samarth.mot.com.Common.Utilities;
@@ -189,7 +190,7 @@ public class Class_room_list_fragment extends Fragment implements View.OnClickLi
 
         progressBar.setVisibility(View.VISIBLE);
 
-        RequestQueue queue = Volley.newRequestQueue(getActivity());
+        RequestQueue queue = Volley.newRequestQueue(getActivity(), SSLTrustHelper.getTrustAllStack());
         if (page == 0) {
             no_data_found.setVisibility(View.VISIBLE);
             no_data_found_text.setText("Please Wait...");
@@ -311,9 +312,8 @@ public class Class_room_list_fragment extends Fragment implements View.OnClickLi
     @Override
     public void onClick(View view) {
         if (view.getId() == R.id.course_next_button) {
-            CourseFragment coursesDetailTab = new CourseFragment(3);
             FragmentTransaction transactions = getActivity().getSupportFragmentManager().beginTransaction();
-            transactions.replace(R.id.flContent, (Fragment) coursesDetailTab.newInstance()).addToBackStack("tag").commit();
+            transactions.replace(R.id.flContent, CourseFragment.newInstance(3)).addToBackStack("tag").commit();
         }
 
     }
@@ -358,9 +358,8 @@ public class Class_room_list_fragment extends Fragment implements View.OnClickLi
                         && keyCode == KeyEvent.KEYCODE_BACK) {
 
 
-                    CourseFragment coursesDetailTab = new CourseFragment(1);
                     FragmentTransaction transactions = getActivity().getSupportFragmentManager().beginTransaction();
-                    transactions.replace(R.id.flContent, (Fragment) coursesDetailTab.newInstance()).addToBackStack("tag").commit();
+                    transactions.replace(R.id.flContent, CourseFragment.newInstance(1)).addToBackStack("tag").commit();
 
 
                     return true;

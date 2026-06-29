@@ -339,9 +339,8 @@ public class Lab_list_fragment extends Fragment implements View.OnClickListener,
                         && keyCode == KeyEvent.KEYCODE_BACK) {
 
 
-                    CourseFragment coursesDetailTab = new CourseFragment(2);
                     FragmentTransaction transactions = getActivity().getSupportFragmentManager().beginTransaction();
-                    transactions.replace(R.id.flContent, (Fragment) coursesDetailTab.newInstance()).addToBackStack("tag").commit();
+                    transactions.replace(R.id.flContent, CourseFragment.newInstance(2)).addToBackStack("tag").commit();
 
 
                     return true;

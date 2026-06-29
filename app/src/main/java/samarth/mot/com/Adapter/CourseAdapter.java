@@ -20,6 +20,7 @@ import com.android.volley.VolleyError;
 import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
 import samarth.mot.com.Common.CommonUrl;
+import samarth.mot.com.Common.SSLTrustHelper;
 import samarth.mot.com.Common.Session;
 import samarth.mot.com.Common.SessionManager;
 import samarth.mot.com.Model.CourseSpinnerModel;
@@ -146,7 +147,7 @@ public class CourseAdapter extends ArrayAdapter<CourseSpinnerModel> {
 
 
     private void deleteAddCourse() {
-        RequestQueue queue = Volley.newRequestQueue(context);
+        RequestQueue queue = Volley.newRequestQueue(context, SSLTrustHelper.getTrustAllStack());
         StringRequest postRequest = new StringRequest(Request.Method.POST, CommonUrl.GET_COURSE_COURSE_List_DELETE,
                 new Response.Listener<String>() {
                     @Override

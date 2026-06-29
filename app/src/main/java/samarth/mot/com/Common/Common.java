@@ -218,7 +218,7 @@ public class Common {
 
     public static void saveRemarks(final Context context, final String ref_id, final String moduleName1, final String subModuleName1, final String desisionValue1, final String remarksValue1, final String activity) {
         session = new Session(context);
-        RequestQueue queue = Volley.newRequestQueue(context);
+        RequestQueue queue = Volley.newRequestQueue(context, SSLTrustHelper.getTrustAllStack());
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.REMARKS, new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
@@ -258,9 +258,10 @@ public class Common {
                 params.put("ref_id", ref_id);
                 params.put("centerid", session.getCenterID());
                 params.put("module_name", moduleName1);
-                params.put("decision", "");
+                params.put("decision", TextUtils.isEmpty(desisionValue1) ? "0" : desisionValue1);
                 params.put("remarks", remarksValue1);
                 params.put("sub_module", subModuleName1);
+                params.put("course_id", session.getCourseId());
                 Log.e("SAVE REMARKS", "remark" + params.toString());
                 return params;
             }
@@ -280,21 +281,17 @@ public class Common {
                 if (ConnectivityReceiver.isConnected()) {
                     Log.e("ACTIVITY", "" + activity);
                     if (activity.equalsIgnoreCase("Training Center")) {
-                        CourseFragment courseFragment = new CourseFragment(1);
                         FragmentTransaction transactions = ((TrainingCenterActivity) context).getSupportFragmentManager().beginTransaction();
-                        transactions.replace(R.id.flContent, (Fragment) courseFragment).addToBackStack("tag").commit();
+                        transactions.replace(R.id.flContent, CourseFragment.newInstance(1)).addToBackStack("tag").commit();
                     } else if (activity.equalsIgnoreCase("Training Infrastructure")) {
-                        CourseFragment courseFragment = new CourseFragment(2);
                         FragmentTransaction transactions = ((TrainingCenterActivity) context).getSupportFragmentManager().beginTransaction();
-                        transactions.replace(R.id.flContent, (Fragment) courseFragment).addToBackStack("tag").commit();
+                        transactions.replace(R.id.flContent, CourseFragment.newInstance(2)).addToBackStack("tag").commit();
                     } else if (activity.equalsIgnoreCase("Classroom")) {
-                        CourseFragment courseFragment = new CourseFragment(2);
                         FragmentTransaction transactions = ((TrainingCenterActivity) context).getSupportFragmentManager().beginTransaction();
-                        transactions.replace(R.id.flContent, (Fragment) courseFragment).addToBackStack("tag").commit();
+                        transactions.replace(R.id.flContent, CourseFragment.newInstance(2)).addToBackStack("tag").commit();
                     } else if (activity.equalsIgnoreCase("Labs")) {
-                        CourseFragment courseFragment = new CourseFragment(3);
                         FragmentTransaction transactions = ((TrainingCenterActivity) context).getSupportFragmentManager().beginTransaction();
-                        transactions.replace(R.id.flContent, (Fragment) courseFragment).addToBackStack("tag").commit();
+                        transactions.replace(R.id.flContent, CourseFragment.newInstance(3)).addToBackStack("tag").commit();
                     }
                 } else {
                     Toast.makeText(context, "No Internet Connection", Toast.LENGTH_SHORT).show();

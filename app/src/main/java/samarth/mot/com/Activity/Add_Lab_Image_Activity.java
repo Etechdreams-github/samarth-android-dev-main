@@ -45,6 +45,7 @@ import samarth.mot.com.Adapter.AddLabVerifyImageAdapter;
 import samarth.mot.com.Adapter.SearchGrivanceListViewAdapter;
 import samarth.mot.com.Common.Common;
 import samarth.mot.com.Common.CommonUrl;
+import samarth.mot.com.Common.SSLTrustHelper;
 import samarth.mot.com.Common.ExpendableRecyclerView;
 import samarth.mot.com.Common.GPSTracker;
 import samarth.mot.com.Common.MyProgressDialog;
@@ -210,7 +211,7 @@ public class Add_Lab_Image_Activity extends AppCompatActivity implements View.On
 
     public void deleteRoomVerifyImages(final String image_id) {
         MyProgressDialog.showDialog(Add_Lab_Image_Activity.this);
-        RequestQueue queue = Volley.newRequestQueue(Add_Lab_Image_Activity.this);
+        RequestQueue queue = Volley.newRequestQueue(Add_Lab_Image_Activity.this, SSLTrustHelper.getTrustAllStack());
         StringRequest postRequest = new StringRequest(Request.Method.POST, CommonUrl.DELETE_IMAGE,
                 new Response.Listener<String>() {
                     @Override
@@ -260,7 +261,7 @@ public class Add_Lab_Image_Activity extends AppCompatActivity implements View.On
 
     private void getRoomVerifyImages() {
         MyProgressDialog.showDialog(Add_Lab_Image_Activity.this);
-        RequestQueue queue = Volley.newRequestQueue(Add_Lab_Image_Activity.this);
+        RequestQueue queue = Volley.newRequestQueue(Add_Lab_Image_Activity.this, SSLTrustHelper.getTrustAllStack());
         StringRequest postRequest = new StringRequest(Request.Method.POST, CommonUrl.GETROOMIMAGES,
                 new Response.Listener<String>() {
                     @Override
@@ -602,7 +603,7 @@ public class Add_Lab_Image_Activity extends AppCompatActivity implements View.On
                     .post(requestBody)
                     .build();
 
-            OkHttpClient okHttpClient = new OkHttpClient();
+            OkHttpClient okHttpClient = SSLTrustHelper.getTrustAllOkHttpClient();
             okHttpClient.newCall(request).enqueue(new Callback() {
                 @Override
                 public void onFailure(Call call, final IOException e) {
@@ -668,7 +669,7 @@ public class Add_Lab_Image_Activity extends AppCompatActivity implements View.On
     private void searchGrievanceList() {
         progressBar.setVisibility(View.VISIBLE);
         //creating a string request to send request to the url
-        RequestQueue queue = Volley.newRequestQueue(this);
+        RequestQueue queue = Volley.newRequestQueue(this, SSLTrustHelper.getTrustAllStack());
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.GET_GRIVANCE_LIST, new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {

@@ -42,6 +42,7 @@ import samarth.mot.com.Adapter.LabMachineImageAdapter;
 import samarth.mot.com.Adapter.LabMachineVerifyImageAdapter;
 import samarth.mot.com.Common.Common;
 import samarth.mot.com.Common.CommonUrl;
+import samarth.mot.com.Common.SSLTrustHelper;
 import samarth.mot.com.Common.GPSTracker;
 import samarth.mot.com.Common.MyProgressDialog;
 import samarth.mot.com.Common.Session;
@@ -183,7 +184,7 @@ public class Lab_machine_image_activity extends AppCompatActivity implements Vie
     private void getRoomVerifyImages() {
 
         MyProgressDialog.showDialog(Lab_machine_image_activity.this);
-        RequestQueue queue = Volley.newRequestQueue(Lab_machine_image_activity.this);
+        RequestQueue queue = Volley.newRequestQueue(Lab_machine_image_activity.this, SSLTrustHelper.getTrustAllStack());
         queue.getCache().clear();
         StringRequest postRequest = new StringRequest(Request.Method.POST, CommonUrl.GET_IMAGE,
                 new Response.Listener<String>() {
@@ -534,7 +535,7 @@ public class Lab_machine_image_activity extends AppCompatActivity implements Vie
                     .post(requestBody)
                     .build();
 
-            OkHttpClient okHttpClient = new OkHttpClient();
+            OkHttpClient okHttpClient = SSLTrustHelper.getTrustAllOkHttpClient();
             okHttpClient.newCall(request).enqueue(new Callback() {
                 @Override
                 public void onFailure(Call call, final IOException e) {

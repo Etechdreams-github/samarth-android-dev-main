@@ -23,6 +23,7 @@ import samarth.mot.com.Common.Common;
 import samarth.mot.com.Common.CommonUrl;
 import samarth.mot.com.Common.GPSTracker;
 import samarth.mot.com.Common.MyProgressDialog;
+import samarth.mot.com.Common.SSLTrustHelper;
 import samarth.mot.com.Common.Session;
 import samarth.mot.com.Fragment.CoursesDetailTab;
 import samarth.mot.com.Model.ConnectivityReceiver;
@@ -279,7 +280,7 @@ public class CourseDetailAdapter extends ArrayAdapter<CourseSpinnerModel> implem
                 .post(requestBody)
                 .build();
 
-        OkHttpClient okHttpClient = new OkHttpClient();
+        OkHttpClient okHttpClient = SSLTrustHelper.getTrustAllOkHttpClient();
         okHttpClient.newCall(request).enqueue(new Callback() {
             @Override
             public void onFailure(Call call, final IOException e) {

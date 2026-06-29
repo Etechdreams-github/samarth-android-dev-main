@@ -28,6 +28,7 @@ import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
 import samarth.mot.com.Adapter.PaginationAdapter;
 import samarth.mot.com.Common.CommonUrl;
+import samarth.mot.com.Common.SSLTrustHelper;
 import samarth.mot.com.Common.Session;
 import samarth.mot.com.Common.Utilities;
 import samarth.mot.com.Model.Infrastructure;
@@ -159,7 +160,7 @@ public class IAListFragment extends Fragment {
 
     private void getTrainingCenterList(final int page) {
         progressBar.setVisibility(View.VISIBLE);
-        RequestQueue queue = Volley.newRequestQueue(getActivity());
+        RequestQueue queue = Volley.newRequestQueue(getActivity(), SSLTrustHelper.getTrustAllStack());
         no_data_found.setVisibility(View.VISIBLE);
         no_data_found_text.setText("Please Wait...");
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.TRAINING_IA_LIST, new Response.Listener<String>() {

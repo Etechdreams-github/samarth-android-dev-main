@@ -2,5 +2,18 @@
 <network-security-config>
     <domain-config cleartextTrafficPermitted="true">
         <domain includeSubdomains="true">143.110.176.230</domain>
+        <domain includeSubdomains="true">103.195.218.115</domain>
+        <domain includeSubdomains="true">10.192.215.101</domain>
+        <domain includeSubdomains="true">samarth-textiles.gov.in</domain>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
     </domain-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </base-config>
 </network-security-config>

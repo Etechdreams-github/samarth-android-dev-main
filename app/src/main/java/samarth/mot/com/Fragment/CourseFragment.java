@@ -3,6 +3,7 @@ package samarth.mot.com.Fragment;
 import android.annotation.SuppressLint;
 import android.app.ProgressDialog;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -32,15 +33,31 @@ public class CourseFragment extends Fragment {
     Session sessionManager;
 
 
-    @SuppressLint("ValidFragment")
+    public CourseFragment() {
+    }
 
-    public CourseFragment(int position) {
-        pageno = position;
+    public CourseFragment(int pageno) {
+        this.pageno = pageno;
     }
 
     public CourseFragment newInstance() {
-        CourseFragment fragment = new CourseFragment(pageno);
+        return new CourseFragment();
+    }
+
+    public static CourseFragment newInstance(int position) {
+        CourseFragment fragment = new CourseFragment();
+        Bundle args = new Bundle();
+        args.putInt("pageno", position);
+        fragment.setArguments(args);
         return fragment;
+    }
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        if (getArguments() != null) {
+            pageno = getArguments().getInt("pageno");
+        }
     }
 
     @Override
@@ -93,8 +110,7 @@ public class CourseFragment extends Fragment {
         tabLayout = (TabLayout) v.findViewById(R.id.tabs);
         mAdapter = new ViewPagerAdapter(getChildFragmentManager());
         mPager = (ViewPager) v.findViewById(R.id.viewpager);
-
-
+        Log.d("CourseFragment", "Setting up ViewPager with pageno: " + pageno);
         mAdapter.addFragment(new TrainingCenterDetailsTab(), "Training Center");
         mAdapter.addFragment(new TrainingInfraStructureTab(), "Training Infrastructure");
 
@@ -103,11 +119,9 @@ public class CourseFragment extends Fragment {
         // mAdapter.addFragment(new SettingsFragment(), "Settings");
 
         mPager.setAdapter(mAdapter);
-        //Notice how the Tab Layout links with the Pager Adapter
-        tabLayout.setTabsFromPagerAdapter(mAdapter);
-        mPager.setCurrentItem(pageno, false);
-        //Notice how The Tab Layout adn View Pager object are linked
         tabLayout.setupWithViewPager(mPager);
+        Log.d("CourseFragment", "Setting current item to: " + pageno);
+        mPager.setCurrentItem(pageno, false);
         mPager.addOnPageChangeListener(new ViewPager.OnPageChangeListener() {
             @Override
             public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {

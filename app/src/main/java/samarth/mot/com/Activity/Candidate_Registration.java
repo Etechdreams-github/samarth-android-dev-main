@@ -67,6 +67,7 @@ import samarth.mot.com.Adapter.TradeSpinnerAdapter;
 import samarth.mot.com.Adapter.TrainingCenterAddessAdapter;
 import samarth.mot.com.Common.Common;
 import samarth.mot.com.Common.CommonUrl;
+import samarth.mot.com.Common.SSLTrustHelper;
 import samarth.mot.com.Common.GPSTracker;
 import samarth.mot.com.Common.MyProgressDialog;
 import samarth.mot.com.Common.Session;
@@ -639,7 +640,7 @@ public class Candidate_Registration extends AppCompatActivity implements View.On
     }
 
     private void setStateSpinner() {
-        RequestQueue queue = Volley.newRequestQueue(Candidate_Registration.this);
+        RequestQueue queue = Volley.newRequestQueue(Candidate_Registration.this, SSLTrustHelper.getTrustAllStack());
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.CANDIDATE_REGISTRATION + "" + "getState", new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
@@ -709,7 +710,7 @@ public class Candidate_Registration extends AppCompatActivity implements View.On
 
 
     private void setdistrictSpinner() {
-        RequestQueue queue = Volley.newRequestQueue(Candidate_Registration.this);
+        RequestQueue queue = Volley.newRequestQueue(Candidate_Registration.this, SSLTrustHelper.getTrustAllStack());
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.CANDIDATE_REGISTRATION + "" + "getDistrict", new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
@@ -788,7 +789,7 @@ public class Candidate_Registration extends AppCompatActivity implements View.On
 
 
     private void setRelegion() {
-        RequestQueue queue = Volley.newRequestQueue(Candidate_Registration.this);
+        RequestQueue queue = Volley.newRequestQueue(Candidate_Registration.this, SSLTrustHelper.getTrustAllStack());
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.CANDIDATE_REGISTRATION + "" + "getReligion", new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
@@ -859,7 +860,7 @@ public class Candidate_Registration extends AppCompatActivity implements View.On
     }
 
     private void setCatogery() {
-        RequestQueue queue = Volley.newRequestQueue(Candidate_Registration.this);
+        RequestQueue queue = Volley.newRequestQueue(Candidate_Registration.this, SSLTrustHelper.getTrustAllStack());
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.CANDIDATE_REGISTRATION + "" + "getCategory", new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
@@ -931,7 +932,7 @@ public class Candidate_Registration extends AppCompatActivity implements View.On
 
 
     private void setQualification() {
-        RequestQueue queue = Volley.newRequestQueue(Candidate_Registration.this);
+        RequestQueue queue = Volley.newRequestQueue(Candidate_Registration.this, SSLTrustHelper.getTrustAllStack());
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.CANDIDATE_REGISTRATION + "" + "getQualification", new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
@@ -1003,7 +1004,7 @@ public class Candidate_Registration extends AppCompatActivity implements View.On
 
 
     private void setTrade() {
-        RequestQueue queue = Volley.newRequestQueue(Candidate_Registration.this);
+        RequestQueue queue = Volley.newRequestQueue(Candidate_Registration.this, SSLTrustHelper.getTrustAllStack());
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.CANDIDATE_REGISTRATION + "" + "getSector", new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
@@ -1075,7 +1076,7 @@ public class Candidate_Registration extends AppCompatActivity implements View.On
 
 
     private void setCourse() {
-        RequestQueue queue = Volley.newRequestQueue(Candidate_Registration.this);
+        RequestQueue queue = Volley.newRequestQueue(Candidate_Registration.this, SSLTrustHelper.getTrustAllStack());
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.CANDIDATE_REGISTRATION + "" + "getCourse", new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
@@ -1154,7 +1155,7 @@ public class Candidate_Registration extends AppCompatActivity implements View.On
 
 
     private void setPreState() {
-        RequestQueue queue = Volley.newRequestQueue(Candidate_Registration.this);
+        RequestQueue queue = Volley.newRequestQueue(Candidate_Registration.this, SSLTrustHelper.getTrustAllStack());
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.CANDIDATE_REGISTRATION + "" + "getState", new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
@@ -1228,7 +1229,7 @@ public class Candidate_Registration extends AppCompatActivity implements View.On
 
 
     private void setPreDistrict() {
-        RequestQueue queue = Volley.newRequestQueue(Candidate_Registration.this);
+        RequestQueue queue = Volley.newRequestQueue(Candidate_Registration.this, SSLTrustHelper.getTrustAllStack());
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.CANDIDATE_REGISTRATION + "" + "getDistrict", new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
@@ -1320,7 +1321,7 @@ public class Candidate_Registration extends AppCompatActivity implements View.On
 
     private void getPrefferedTrainingCenter() {
         main_progress.setVisibility(View.VISIBLE);
-        RequestQueue queue = Volley.newRequestQueue(Candidate_Registration.this);
+        RequestQueue queue = Volley.newRequestQueue(Candidate_Registration.this, SSLTrustHelper.getTrustAllStack());
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.CANDIDATE_REGISTRATION + "" + "getTrainingCenter", new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
@@ -1456,7 +1457,7 @@ public class Candidate_Registration extends AppCompatActivity implements View.On
                     .post(requestBody)
 
                     .build();
-            OkHttpClient okHttpClient = new OkHttpClient();
+            OkHttpClient okHttpClient = SSLTrustHelper.getTrustAllOkHttpClient();
             okHttpClient.newCall(request).enqueue(new Callback() {
                 @Override
                 public void onFailure(Call call, final IOException e) {
@@ -1795,7 +1796,7 @@ public class Candidate_Registration extends AppCompatActivity implements View.On
 
 
 //    private void setMiority() {
-//        RequestQueue queue = Volley.newRequestQueue(Candidate_Registration.this);
+//        RequestQueue queue = Volley.newRequestQueue(Candidate_Registration.this, SSLTrustHelper.getTrustAllStack());
 //        StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.STATE, new Response.Listener<String>() {
 //            @Override
 //            public void onResponse(String response) {
@@ -1867,7 +1868,7 @@ public class Candidate_Registration extends AppCompatActivity implements View.On
 //    }
 //
 //    private void setPWd() {
-//        RequestQueue queue = Volley.newRequestQueue(Candidate_Registration.this);
+//        RequestQueue queue = Volley.newRequestQueue(Candidate_Registration.this, SSLTrustHelper.getTrustAllStack());
 //        StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.STATE, new Response.Listener<String>() {
 //            @Override
 //            public void onResponse(String response) {

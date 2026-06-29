@@ -71,46 +71,44 @@ public class NetworkRequest {
                 public void onErrorResponse(VolleyError volleyError) {
                     Log.d("main", "error=" + volleyError);
 
+                    String errorMsg = volleyError.toString();
                     NetworkResponse response = volleyError.networkResponse;
-                    if (volleyError instanceof ServerError && response != null) {
+                    if (response != null && response.data != null) {
                         try {
                             String res = new String(response.data,
                                     HttpHeaderParser.parseCharset(response.headers, "utf-8"));
-                            // Now you can use any deserializer to make sense of data
-//                                JSONObject obj = new JSONObject(res);
-                            Log.e("main", "error=" + res);
-                            listner.onError(res);
+                            Log.e("main", "error response=" + res);
+                            errorMsg = res;
                         } catch (UnsupportedEncodingException e1) {
-                            // Couldn't properly decode data to string
                             e1.printStackTrace();
                         }
                     }
-//
+                    listner.onError(errorMsg);
                 }
             }) {
 
 
-//                @Override
-//                public String getBodyContentType() {
-//                    return "application/json; charset=utf-8";
-//                }
+                @Override
+                public String getBodyContentType() {
+                    if (body != null) {
+                        return "application/json; charset=utf-8";
+                    }
+                    return super.getBodyContentType();
+                }
 
-//                @Override
-//                public byte[] getBody() throws AuthFailureError {
-//                    String requestBody;
-//                    try {
-//                        if(body==null)
-//                            return null;
-//
-//                        requestBody = body.toString();
-//                        Log.d("register", "body=" + body);
-//
-//                        return requestBody == null ? null : requestBody.getBytes("utf-8");
-//                    } catch (Exception uee) {
-//                        VolleyLog.wtf("Unsupported Encoding while trying to get the bytes of %s using ", "utf-8");
-//                        return null;
-//                    }
-//                }
+                @Override
+                public byte[] getBody() throws AuthFailureError {
+                    try {
+                        if (body != null) {
+                            Log.d("network_body", body.toString());
+                            return body.toString().getBytes("utf-8");
+                        }
+                        return super.getBody();
+                    } catch (UnsupportedEncodingException uee) {
+                        VolleyLog.wtf("Unsupported Encoding while trying to get the bytes using utf-8");
+                        return null;
+                    }
+                }
 
                 @Override
                 protected Map<String, String> getParams() {

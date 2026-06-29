@@ -52,6 +52,7 @@ import java.util.Map;
 
 import samarth.mot.com.Adapter.LiveBatchAdapter;
 import samarth.mot.com.Common.CommonUrl;
+import samarth.mot.com.Common.SSLTrustHelper;
 import samarth.mot.com.Common.Session;
 import samarth.mot.com.Common.Utilities;
 import samarth.mot.com.MainActivity;
@@ -120,7 +121,7 @@ public class LiveBatchVerificationActivity extends AppCompatActivity implements 
 
     private void getTrainingCenterList() {
         progressBar.setVisibility(View.VISIBLE);
-        RequestQueue queue = Volley.newRequestQueue(this);
+        RequestQueue queue = Volley.newRequestQueue(this, SSLTrustHelper.getTrustAllStack());
         noDataFoundLl.setVisibility(View.VISIBLE);
         noDataFoundTv.setText("Please Wait...");
 
@@ -268,7 +269,7 @@ public class LiveBatchVerificationActivity extends AppCompatActivity implements 
 /*
     private void getTrainingCenterList() {
         progressBar.setVisibility(View.VISIBLE);
-        RequestQueue queue = Volley.newRequestQueue(this);
+        RequestQueue queue = Volley.newRequestQueue(this, SSLTrustHelper.getTrustAllStack());
         noDataFoundLl.setVisibility(View.VISIBLE);
         noDataFoundTv.setText("Please Wait...");
 
@@ -529,7 +530,7 @@ public class LiveBatchVerificationActivity extends AppCompatActivity implements 
     private void changePasswordAPI(final Dialog dialog) {
 
 
-        RequestQueue queue = Volley.newRequestQueue(getApplicationContext());
+        RequestQueue queue = Volley.newRequestQueue(getApplicationContext(), SSLTrustHelper.getTrustAllStack());
 
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.CHANGE_PASSWORD, new Response.Listener<String>() {
             @Override
