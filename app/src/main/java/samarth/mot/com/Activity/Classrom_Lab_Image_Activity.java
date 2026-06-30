@@ -45,6 +45,7 @@ import samarth.mot.com.Common.CommonUrl;
 import samarth.mot.com.Common.GPSTracker;
 import samarth.mot.com.Common.MyProgressDialog;
 import samarth.mot.com.Common.Session;
+import samarth.mot.com.Common.Utilities;
 import samarth.mot.com.Fragment.ClassRoomFragment;
 import samarth.mot.com.Model.CompressImage;
 import samarth.mot.com.Model.ConnectivityReceiver;
@@ -194,55 +195,85 @@ public class Classrom_Lab_Image_Activity extends AppCompatActivity implements Vi
     private void getRoomVerifyImages() {
         MyProgressDialog.showDialog(Classrom_Lab_Image_Activity.this);
         RequestQueue queue = Volley.newRequestQueue(Classrom_Lab_Image_Activity.this);
+
         StringRequest postRequest = new StringRequest(Request.Method.POST, CommonUrl.GETROOMIMAGES,
                 new Response.Listener<String>() {
                     @Override
                     public void onResponse(String response) {
+
                         MyProgressDialog.hideDialog();
-                        Log.e("ThreeReports", "" + response);
+
+                        Log.e("GETROOMIMAGES RESPONSE", response);
+                        Utilities.showLog(response);
+
                         JSONObject jsonObject = null;
                         try {
-                            jsonObject = new JSONObject(response);
+                            if (response != null) {
+                                int jsonStart = response.indexOf("{");
+                                if (jsonStart != -1) {
+                                    String jsonPart = response.substring(jsonStart);
+                                    jsonObject = new JSONObject(jsonPart);
+                                }
+                            }
                         } catch (JSONException e) {
                             e.printStackTrace();
                         }
+
                         try {
-                            if (jsonObject.getString("status").equalsIgnoreCase("success")) {
+                            if (jsonObject != null && jsonObject.optString("status").equalsIgnoreCase("success")) {
+
                                 JSONObject jObj = jsonObject.getJSONObject("data");
                                 JSONArray jArray = jObj.getJSONArray("ImageDetail");
+
+                                VeififyInfrastructureList.clear();
+
                                 for (int i = 0; i < jArray.length(); i++) {
+
                                     JSONObject jsonObject1 = jArray.getJSONObject(i);
-                                    image_path = CommonUrl.IMAGE_URL + jsonObject1.getString("image_path") + jsonObject1.getString("image_name");
-                                    Log.e(Course + "_Verify_Image", image_path);
+
+                                    image_path = CommonUrl.IMAGE_URL
+                                            + jsonObject1.getString("image_path")
+                                            + jsonObject1.getString("image_name");
+
                                     ImageModel imageModel = new ImageModel();
                                     imageModel.setId(jsonObject1.getString("id"));
+
                                     if (!jsonObject1.getString("image_name").equalsIgnoreCase("")) {
                                         imageModel.setImagePath(image_path);
                                     } else {
                                         imageModel.setImagePath("");
                                     }
-                                    VeififyInfrastructureList.add(imageModel);
 
+                                    VeififyInfrastructureList.add(imageModel);
                                 }
+
                                 add_Verify_adapter();
-                            } else if (jsonObject.getString("status").equalsIgnoreCase("Fail")) {
-                                // Toast.makeText(getActivity(), jsonObject.getString("message"), Toast.LENGTH_SHORT).show();
+
                             }
+
                         } catch (JSONException e) {
                             e.printStackTrace();
                         }
+
                     }
                 },
+
                 new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
+
                         MyProgressDialog.hideDialog();
+                        Utilities.handleVolleyError(Classrom_Lab_Image_Activity.this, error);
+                        Utilities.showLog(error.toString());
+
                     }
-                }
-        ) {
+                }) {
+
             @Override
             protected Map<String, String> getParams() throws AuthFailureError {
-                HashMap<String, String> params = new HashMap();
+
+                HashMap<String, String> params = new HashMap<>();
+
                 params.put("user_id", session.getUserID());
                 params.put("device_id", session.getDeviceId(Classrom_Lab_Image_Activity.this));
                 params.put("pia_id", session.getORGID());
@@ -251,11 +282,17 @@ public class Classrom_Lab_Image_Activity extends AppCompatActivity implements Vi
                 params.put("room_id", session.getRoomId());
                 params.put("room_type", Course);
 
+                Log.e("GETROOMIMAGES PARAM", "" + params);
 
                 return params;
             }
         };
-        postRequest.setRetryPolicy(new DefaultRetryPolicy(20000, DefaultRetryPolicy.DEFAULT_MAX_RETRIES, DefaultRetryPolicy.DEFAULT_BACKOFF_MULT));
+
+        postRequest.setRetryPolicy(new DefaultRetryPolicy(
+                20000,
+                DefaultRetryPolicy.DEFAULT_MAX_RETRIES,
+                DefaultRetryPolicy.DEFAULT_BACKOFF_MULT));
+
         queue.add(postRequest);
     }
 
@@ -433,15 +470,28 @@ public class Classrom_Lab_Image_Activity extends AppCompatActivity implements Vi
 
         if (resultCode == Activity.RESULT_OK) {
             if (requestCode == REQUEST_CAMERA) {
+
+                Log.e("CAMERA_URI", "" + selectedImageUri);
+
                 try {
                     realPath1 = selectedImageUri.getPath();
 
-                    realPath = CompressImage.compressImage(realPath1);
-                } catch (Exception e) {
-                    realPath = selectedImageUri.getPath();
-                    e.printStackTrace();
-                }
+                    String compressPath = CompressImage.compressImage(realPath1);
 
+                    if (compressPath == null || compressPath.isEmpty()) {
+                        realPath = realPath1;
+                    } else {
+                        realPath = compressPath;
+                    }
+
+                } catch (Exception e) {
+
+                    e.printStackTrace();
+
+                    realPath = selectedImageUri.getPath();
+
+                    Log.e("CATCH_PATH", "" + realPath);
+                }
             } else if (requestCode == REQUEST_GALLERY) {
                 selectedImageUri = data.getData();
                 if (Build.VERSION.SDK_INT < 11) {
@@ -523,24 +573,39 @@ public class Classrom_Lab_Image_Activity extends AppCompatActivity implements Vi
                         Log.e("ThreeReports", "" + response);
                         JSONObject jsonObject = null;
                         try {
-                            jsonObject = new JSONObject(response);
-                        } catch (JSONException e) {
-                            e.printStackTrace();
-                        }
-                        try {
-                            if (jsonObject.getString("status").equalsIgnoreCase("success")) {
-
-                            } else if (jsonObject.getString("status").equalsIgnoreCase("Fail")) {
-                                // Toast.makeText(getActivity(), jsonObject.getString("message"), Toast.LENGTH_SHORT).show();
+                            // Updated by neeraj on 30 june from line 418 to line 418
+                            // jsonObject = new JSONObject(response);
+                            if (response != null) {
+                                int jsonStart = response.indexOf("{");
+                                if (jsonStart != -1) {
+                                    String jsonPart = response.substring(jsonStart);
+                                    jsonObject = new JSONObject(jsonPart);
+                                }
                             }
                         } catch (JSONException e) {
                             e.printStackTrace();
                         }
+                        try {
+                            // Updated by neeraj on 30 june from line 423 to line 423
+                            // if (jsonObject.getString("status").equalsIgnoreCase("success")) {
+                            if (jsonObject != null && jsonObject.optString("status").equalsIgnoreCase("success")) {
+
+                            } else if (jsonObject != null && jsonObject.optString("status").equalsIgnoreCase("Fail")) {
+                                // Toast.makeText(getActivity(), jsonObject.getString("message"), Toast.LENGTH_SHORT).show();
+                            }
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                        }
+                        Log.e("DELETE_IMAGE RESPONSE", response);
+                        Utilities.showLog(response);
                     }
                 },
                 new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
+                        MyProgressDialog.hideDialog();
+                        Utilities.handleVolleyError(Classrom_Lab_Image_Activity.this, error);
+                        Utilities.showLog(error.toString());
                     }
                 }
         ) {
@@ -555,6 +620,7 @@ public class Classrom_Lab_Image_Activity extends AppCompatActivity implements Vi
                 params.put("room_id", session.getRoomId());
                 params.put("room_type", Course);
                 params.put("image_id", image_id);
+                Log.e("DELETE_IMAGE PARAM", "" + params);
                 return params;
             }
         };
@@ -562,102 +628,166 @@ public class Classrom_Lab_Image_Activity extends AppCompatActivity implements Vi
         queue.add(postRequest);
     }
 
-    private void setVerificationData(final String courseNmae, final String realPath, final String course_image_type, final String course_image_path) throws Exception {
+    private void setVerificationData(final String courseNmae,
+                                     final String realPath,
+                                     final String course_image_type,
+                                     final String course_image_path) {
+
         if (Common.getLocationPermission(Classrom_Lab_Image_Activity.this)) {
             getLocation();
         }
+
+        Log.e("UPLOAD_REAL_PATH", "" + realPath);
+        Log.e("UPLOAD_IMAGE_PATH", "" + course_image_path);
+        Log.e("UPLOAD_ROOM_TYPE", "" + courseNmae);
+
+        if (realPath == null || realPath.trim().isEmpty()) {
+            Toast.makeText(Classrom_Lab_Image_Activity.this,
+                    "Image path not found.",
+                    Toast.LENGTH_SHORT).show();
+            return;
+        }
+
         try {
+
             MyProgressDialog.showDialog(Classrom_Lab_Image_Activity.this);
+
             File file = new File(realPath);
+
+            if (!file.exists()) {
+                MyProgressDialog.hideDialog();
+                Toast.makeText(Classrom_Lab_Image_Activity.this,
+                        "Image file not found.",
+                        Toast.LENGTH_SHORT).show();
+                Log.e("UPLOAD_ERROR", "File not found : " + realPath);
+                return;
+            }
+
             String contentType = file.toURL().openConnection().getContentType();
-            RequestBody fileBody = RequestBody.create(MediaType.parse(contentType), file);
-            final String filename = "file_" + System.currentTimeMillis() / 1000L;
+            if (contentType == null) {
+                contentType = "image/jpeg";
+            }
+
+            RequestBody fileBody =
+                    RequestBody.create(MediaType.parse(contentType), file);
+
+            final String fileName = "file_" + System.currentTimeMillis() + ".jpg";
+
             RequestBody requestBody = new MultipartBody.Builder()
                     .setType(MultipartBody.FORM)
                     .addFormDataPart("verified_by", session.getUserID())
                     .addFormDataPart("device_id", session.getDeviceId(Classrom_Lab_Image_Activity.this))
-                    .addFormDataPart("tc_id", "" + session.getCenterID())
-                    .addFormDataPart("pia_id", "" + session.getORGID())
-                    .addFormDataPart("course_id", "" + session.getCourseId())
-                    .addFormDataPart("room_id", "" + session.getRoomId())
+                    .addFormDataPart("tc_id", session.getCenterID())
+                    .addFormDataPart("pia_id", session.getORGID())
+                    .addFormDataPart("course_id", session.getCourseId())
+                    .addFormDataPart("room_id", session.getRoomId())
                     .addFormDataPart("room_type", courseNmae)
                     .addFormDataPart("latitude", "" + gpsTracker.getLatitude())
                     .addFormDataPart("longitude", "" + gpsTracker.getLongitude())
-                    .addFormDataPart("image_name", filename + ".jpg", fileBody)
+                    .addFormDataPart("image_name", fileName, fileBody)
                     .addFormDataPart("image_path", course_image_path)
                     .build();
 
-
-            Log.e("verified_by", "" + session.getUserID());
-            Log.e("device_id", "" + session.getDeviceId(Classrom_Lab_Image_Activity.this));
-            Log.e("tc_id", "" + session.getCenterID());
-            Log.e("pia_id", "" + session.getORGID());
-            Log.e("course_id", "" + session.getCourseId());
-            Log.e("room_id", "" + session.getRoomId());
-            Log.e("room_type", "" + courseNmae);
+            Log.e("ROOM_UPLOAD_URL", CommonUrl.ROOMS_IMAGE_UPLOAD);
+            Log.e("ROOM_UPLOAD_FILE", realPath);
+            Log.e("verified_by", session.getUserID());
+            Log.e("device_id", session.getDeviceId(Classrom_Lab_Image_Activity.this));
+            Log.e("tc_id", session.getCenterID());
+            Log.e("pia_id", session.getORGID());
+            Log.e("course_id", session.getCourseId());
+            Log.e("room_id", session.getRoomId());
+            Log.e("room_type", courseNmae);
             Log.e("latitude", "" + gpsTracker.getLatitude());
             Log.e("longitude", "" + gpsTracker.getLongitude());
-            Log.e("image_name", "" + gpsTracker.getLongitude());
-            Log.e("image_path", "" + course_image_path);
-
+            Log.e("image_path", course_image_path);
 
             okhttp3.Request request = new okhttp3.Request.Builder()
                     .url(CommonUrl.ROOMS_IMAGE_UPLOAD)
                     .post(requestBody)
                     .build();
 
-            OkHttpClient okHttpClient = new OkHttpClient();
-            okHttpClient.newCall(request).enqueue(new Callback() {
+            OkHttpClient client = new OkHttpClient();
+
+            client.newCall(request).enqueue(new Callback() {
+
                 @Override
                 public void onFailure(Call call, final IOException e) {
+
                     runOnUiThread(new Runnable() {
                         @Override
                         public void run() {
+
                             MyProgressDialog.hideDialog();
-                            openSocketTimeoutDialog(Classrom_Lab_Image_Activity.this, courseNmae, realPath, course_image_type, course_image_path);
+
+                            Log.e("ROOM_UPLOAD_ERROR", e.toString());
+                            Utilities.showLog(e.toString());
+
+                            openSocketTimeoutDialog(
+                                    Classrom_Lab_Image_Activity.this,
+                                    courseNmae,
+                                    realPath,
+                                    course_image_type,
+                                    course_image_path);
                         }
                     });
                 }
 
                 @Override
-                public void onResponse(Call call, final okhttp3.Response response) throws IOException {
-                final String resp=response.body().string();
+                public void onResponse(Call call, okhttp3.Response response) throws IOException {
+
+                    final String resp = response.body().string();
+
+                    Log.e("ROOM_UPLOAD_RESPONSE", resp);
+                    Utilities.showLog(resp);
+
                     runOnUiThread(new Runnable() {
                         @Override
                         public void run() {
+
+                            MyProgressDialog.hideDialog();
+
                             try {
-                                Log.e("RESPONSE CLASSROOM", "" + resp);
-                                try {
-                                    JSONObject jsonObject = new JSONObject(resp);
-                                    if (jsonObject.getString("status").equalsIgnoreCase("Data save successfully")) {
-                                        image_id = jsonObject.getInt("image_id");
-                                        Log.e("RESPONSE", "" + image_id);
-                                        ImageModel model = new ImageModel();
-                                        model.setId("" + image_id);
-                                        model.setImagePath(realPath);
-                                        VeififyInfrastructureList.add(model);
-                                        add_Verify_adapter();
-                                    } else if (jsonObject.getString("status").equalsIgnoreCase("Fail")) {
+
+                                JSONObject jsonObject = null;
+
+                                if (resp != null) {
+                                    int jsonStart = resp.indexOf("{");
+
+                                    if (jsonStart != -1) {
+                                        jsonObject = new JSONObject(resp.substring(jsonStart));
                                     }
-                                } catch (JSONException e) {
-                                    e.printStackTrace();
                                 }
 
-                                MyProgressDialog.hideDialog();
+                                if (jsonObject != null &&
+                                        jsonObject.optString("status")
+                                                .equalsIgnoreCase("Data save successfully")) {
+
+                                    image_id = jsonObject.getInt("image_id");
+
+                                    ImageModel model = new ImageModel();
+                                    model.setId(String.valueOf(image_id));
+                                    model.setImagePath(realPath);
+
+                                    VeififyInfrastructureList.add(model);
+                                    add_Verify_adapter();
+                                }
+
                             } catch (Exception e) {
+                                Log.e("ROOM_UPLOAD_PARSE", e.toString());
                                 e.printStackTrace();
                             }
-
                         }
                     });
                 }
             });
+
         } catch (Exception e) {
+
             MyProgressDialog.hideDialog();
+            Log.e("ROOM_UPLOAD_EXCEPTION", Log.getStackTraceString(e));
             e.printStackTrace();
         }
     }
-
     @Override
     public void onNetworkConnectionChanged(boolean isConnected) {
 
@@ -668,4 +798,3 @@ public class Classrom_Lab_Image_Activity extends AppCompatActivity implements Vi
         super.onBackPressed();
     }
 }
-
