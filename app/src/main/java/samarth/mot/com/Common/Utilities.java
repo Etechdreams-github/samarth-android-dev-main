@@ -289,6 +289,16 @@ public class Utilities {
         }
     }
 
+    public static String cleanJson(String response) {
+        if (response == null) return null;
+        int jsonStart = response.indexOf("{");
+        int jsonEnd = response.lastIndexOf("}");
+        if (jsonStart != -1 && jsonEnd != -1 && jsonEnd > jsonStart) {
+            return response.substring(jsonStart, jsonEnd + 1);
+        }
+        return response;
+    }
+
 
 
 }

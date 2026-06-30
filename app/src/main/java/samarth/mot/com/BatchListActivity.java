@@ -69,6 +69,7 @@ public class BatchListActivity extends AppCompatActivity implements NavigationVi
     private RecyclerView recyclerView;
     private BatchAdapter adapter;
     private SwipeRefreshLayout refreshLayout;
+    private TextView no_data_found;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -94,6 +95,7 @@ public class BatchListActivity extends AppCompatActivity implements NavigationVi
 
 
         refreshLayout = (SwipeRefreshLayout) findViewById(R.id.swipeRefreshLayout);
+        no_data_found = (TextView) findViewById(R.id.no_data_found);
         refreshLayout.setOnRefreshListener(new SwipeRefreshLayout.OnRefreshListener() {
             @Override
             public void onRefresh() {
@@ -523,6 +525,12 @@ dialog.dismiss();
 
                             adapter.setLoaded();
                             adapter.notifyDataSetChanged();
+
+                            if (batches.isEmpty()) {
+                                no_data_found.setVisibility(View.VISIBLE);
+                            } else {
+                                no_data_found.setVisibility(View.GONE);
+                            }
 
 
 

@@ -775,7 +775,7 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
 
             //Log.e("requestBody", requestBody.toString());
             Utilities.showErrorLog(TAG,bodyToString(requestBody));
-            OkHttpClient okHttpClient = new OkHttpClient();
+            OkHttpClient okHttpClient = MyApplication.getOkHttpClient();
 
             okHttpClient.newCall(request).enqueue(new Callback() {
                 @Override
@@ -799,7 +799,7 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
                                 try {
                                     StrictMode.ThreadPolicy policy = new StrictMode.ThreadPolicy.Builder().permitAll().build();
                                     StrictMode.setThreadPolicy(policy);
-                                    String resp = response.body().string();
+                                    String resp = Utilities.cleanJson(response.body().string());
                                     Log.d("Response1",  resp);
                                     Log.d("Response2",  response.toString());
                                     JSONObject jsonObject = new JSONObject(resp);
@@ -890,7 +890,7 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
                     .build();
 
             Utilities.showErrorLog(TAG, bodyToString(requestBody));
-            OkHttpClient okHttpClient = new OkHttpClient();
+            OkHttpClient okHttpClient = MyApplication.getOkHttpClient();
 
             okHttpClient.newCall(request).enqueue(new Callback() {
                 @Override
@@ -1508,8 +1508,7 @@ public class LiveVerificationFormActivity extends AppCompatActivity implements N
             InputStream is = new ByteArrayInputStream(imageBytes);
             Bitmap image = BitmapFactory.decodeStream(is);
 
-            File mediaStorageDir = new File(Environment.getExternalStoragePublicDirectory(
-                    Environment.DIRECTORY_PICTURES), "Samarth");
+            File mediaStorageDir = new File(getExternalFilesDir(Environment.DIRECTORY_PICTURES), "Samarth");
             if (!mediaStorageDir.exists()) {
                 if (!mediaStorageDir.mkdirs()) {
                     return false;

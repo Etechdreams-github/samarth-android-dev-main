@@ -44,6 +44,7 @@ import okhttp3.Callback;
 import okhttp3.MediaType;
 import okhttp3.MultipartBody;
 import okhttp3.OkHttpClient;
+import samarth.mot.com.Activity.MyApplication;
 import okhttp3.RequestBody;
 
 ;
@@ -279,7 +280,7 @@ public class CourseDetailAdapter extends ArrayAdapter<CourseSpinnerModel> implem
                 .post(requestBody)
                 .build();
 
-        OkHttpClient okHttpClient = new OkHttpClient();
+        OkHttpClient okHttpClient = MyApplication.getOkHttpClient();
         okHttpClient.newCall(request).enqueue(new Callback() {
             @Override
             public void onFailure(Call call, final IOException e) {

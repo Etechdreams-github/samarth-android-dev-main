@@ -103,6 +103,7 @@ import okhttp3.MediaType;
 import okhttp3.MultipartBody;
 import okhttp3.OkHttpClient;
 import okhttp3.RequestBody;
+import samarth.mot.com.Common.Utilities;
 
 public class Public_Grievance extends AppCompatActivity implements View.OnClickListener {
     private static final String SEARCH_STATUS_UNAVAILABLE_MESSAGE = "Grievance status lookup is unavailable right now. Please contact Samarth helpline at 1800-258-7150.";
@@ -611,7 +612,7 @@ catch (NullPointerException e)
                         .post(requestBody)
                         .build();
 
-            OkHttpClient okHttpClient = new OkHttpClient();
+            OkHttpClient okHttpClient = MyApplication.getOkHttpClient();
             okHttpClient.newCall(request).enqueue(new Callback() {
                 @Override
                 public void onFailure(Call call, final IOException e) {
@@ -633,7 +634,8 @@ catch (NullPointerException e)
                             Log.e("RESPONSE LIST IMAGE", "" + response.toString());
                             try {
                                 try {
-                                    JSONObject jsonObject = new JSONObject(response.body().string());
+                                    String resp = Utilities.cleanJson(response.body().string());
+                                    JSONObject jsonObject = new JSONObject(resp);
                                     Toast.makeText(Public_Grievance.this, "" + jsonObject.getString("message"), Toast.LENGTH_SHORT).show();
 
 
@@ -702,7 +704,7 @@ catch (NullPointerException e)
         if (result == RESULT_OK) {
             if (requestCode == REQUEST_CAMERA) {
                 try {
-                    realPath1 = selectedImageUri.getPath();
+                    // realPath1 is already set in initCameraIntent
                     realPath = CompressImage.compressImage(realPath1);
                     File file = new File(realPath);
                     try {
@@ -1184,21 +1186,21 @@ catch (NullPointerException e)
 
     private void initCameraIntent() {
         Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
-        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         File file = getOutputMediafile(1);
-        selectedImageUri = Uri.fromFile(file);
-        intent.putExtra(MediaStore.EXTRA_OUTPUT, selectedImageUri);
-        if (intent.resolveActivity(Public_Grievance.this.getPackageManager()) != null) {
-            StrictMode.VmPolicy.Builder builder = new StrictMode.VmPolicy.Builder();
-            StrictMode.setVmPolicy(builder.build());
+        if (file != null) {
+            realPath1 = file.getAbsolutePath();
+            selectedImageUri = androidx.core.content.FileProvider.getUriForFile(
+                    Public_Grievance.this,
+                    getApplicationContext().getPackageName() + ".fileprovider",
+                    file);
+            intent.putExtra(MediaStore.EXTRA_OUTPUT, selectedImageUri);
+            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             startActivityForResult(intent, REQUEST_CAMERA);
         }
     }
 
     private File getOutputMediafile(int type) {
-        File mediaStorageDir = new File(Environment.getExternalStoragePublicDirectory(
-                Environment.DIRECTORY_PICTURES), getResources().getString(R.string.app_name)
-        );
+        File mediaStorageDir = new File(getExternalFilesDir(Environment.DIRECTORY_PICTURES), getResources().getString(R.string.app_name));
         if (!mediaStorageDir.exists()) {
             if (!mediaStorageDir.mkdirs()) {
                 return null;

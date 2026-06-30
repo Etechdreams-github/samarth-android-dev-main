@@ -168,4 +168,6 @@
      <string name="user_text">subhrajeet.sagar@gmail.com</string>-->
 
 
+    <string name="fetching_data">Please wait, fetching data&#8230;</string>
+    <string name="saving_data">Please wait, saving data&#8230;</string>
 </resources>

@@ -13,6 +13,7 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -99,6 +100,7 @@ import okhttp3.MediaType;
 import okhttp3.MultipartBody;
 import okhttp3.OkHttpClient;
 import okhttp3.RequestBody;
+import samarth.mot.com.Common.Utilities;
 import samarth.mot.com.R;
 import samarth.mot.com.Activity.MyApplication;
 
@@ -1482,7 +1484,7 @@ public class Candidate_Registration extends AppCompatActivity implements View.On
                             try {
                                 try {
 
-                                    String resp=response.body().string();
+                                    String resp = Utilities.cleanJson(response.body().string());
                                     Log.e("RESPONSE LIST IMAGE", "response" + resp);
                                     JSONObject jsonObject = new JSONObject(resp);
 
@@ -1590,30 +1592,24 @@ public class Candidate_Registration extends AppCompatActivity implements View.On
     }
 
     private void initCameraIntent() {
-        Intent cameraIntent = new Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE);
-        startActivityForResult(cameraIntent, REQUEST_CAMERA);
+        Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+        File file = getOutputMediafile(1);
+        if (file != null) {
+            realPath1 = file.getAbsolutePath();
+            selectedImageUri = androidx.core.content.FileProvider.getUriForFile(
+                    Candidate_Registration.this,
+                    getApplicationContext().getPackageName() + ".fileprovider",
+                    file);
+            intent.putExtra(MediaStore.EXTRA_OUTPUT, selectedImageUri);
+            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            startActivityForResult(intent, REQUEST_CAMERA);
+        }
     }
-    private File createImageFile() throws IOException {
-        // Create an image file name
-        String timeStamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
-        String imageFileName = "JPEG_" + timeStamp + "_";
-        File storageDir = Environment.getExternalStoragePublicDirectory(
-                Environment.DIRECTORY_PICTURES);
-        File image = File.createTempFile(
-                imageFileName,  // prefix
-                ".jpg",         // suffix
-                storageDir      // directory
-        );
 
-        // Save a file: path for use with ACTION_VIEW intents
-        mCurrentPhotoPath  = "file:" + image.getAbsolutePath();
-        Log.e("Capture Path",""+mCurrentPhotoPath );
-        return image;
-    }
     private File getOutputMediafile(int type) {
-        File mediaStorageDir = new File(Environment.getExternalStoragePublicDirectory(
-                Environment.DIRECTORY_PICTURES), getResources().getString(R.string.app_name)
-        );
+        File baseDir = getExternalFilesDir(Environment.DIRECTORY_PICTURES);
+        if (baseDir == null) return null;
+        File mediaStorageDir = new File(baseDir, getResources().getString(R.string.app_name));
         if (!mediaStorageDir.exists()) {
             if (!mediaStorageDir.mkdirs()) {
                 return null;
@@ -1667,9 +1663,20 @@ public class Candidate_Registration extends AppCompatActivity implements View.On
         super.onActivityResult(requestCode, resultCode, data);
 
         if (resultCode == Activity.RESULT_OK) {
-          if (requestCode == REQUEST_CAMERA)
-                onCaptureImageResult(data);
-
+            if (requestCode == REQUEST_CAMERA) {
+                if (realPath1 != null && !realPath1.isEmpty()) {
+                    thumbnail = BitmapFactory.decodeFile(realPath1);
+                    if (thumbnail != null) {
+                        doc_image.setImageBitmap(thumbnail);
+                        filename = realPath1.substring(realPath1.lastIndexOf("/") + 1);
+                        Log.e("CAMERA : ", "path : " + realPath1 + " filename : " + filename);
+                    } else {
+                        onCaptureImageResult(data);
+                    }
+                } else {
+                    onCaptureImageResult(data);
+                }
+            }
         }
     }
 

@@ -72,6 +72,7 @@ import okhttp3.MediaType;
 import okhttp3.MultipartBody;
 import okhttp3.OkHttpClient;
 import okhttp3.RequestBody;
+import samarth.mot.com.Common.Utilities;
 
 public class Add_Class_Image_Activity extends AppCompatActivity implements View.OnClickListener, ConnectivityReceiver.ConnectivityReceiverListener {
 
@@ -384,21 +385,21 @@ public class Add_Class_Image_Activity extends AppCompatActivity implements View.
 
     private void initCameraIntent() {
         Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
-        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         File file = getOutputMediafile(1);
-        selectedImageUri = Uri.fromFile(file);
-        intent.putExtra(MediaStore.EXTRA_OUTPUT, selectedImageUri);
-        if (intent.resolveActivity(Add_Class_Image_Activity.this.getPackageManager()) != null) {
-            StrictMode.VmPolicy.Builder builder = new StrictMode.VmPolicy.Builder();
-            StrictMode.setVmPolicy(builder.build());
+        if (file != null) {
+            realPath1 = file.getAbsolutePath();
+            selectedImageUri = androidx.core.content.FileProvider.getUriForFile(
+                    Add_Class_Image_Activity.this,
+                    getApplicationContext().getPackageName() + ".fileprovider",
+                    file);
+            intent.putExtra(MediaStore.EXTRA_OUTPUT, selectedImageUri);
+            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             startActivityForResult(intent, REQUEST_CAMERA);
         }
     }
 
     private File getOutputMediafile(int type) {
-        File mediaStorageDir = new File(Environment.getExternalStoragePublicDirectory(
-                Environment.DIRECTORY_PICTURES), getResources().getString(R.string.app_name)
-        );
+        File mediaStorageDir = new File(getExternalFilesDir(Environment.DIRECTORY_PICTURES), getResources().getString(R.string.app_name));
         if (!mediaStorageDir.exists()) {
             if (!mediaStorageDir.mkdirs()) {
                 return null;
@@ -422,11 +423,10 @@ public class Add_Class_Image_Activity extends AppCompatActivity implements View.
         if (resultCode == Activity.RESULT_OK) {
             if (requestCode == REQUEST_CAMERA) {
                 try {
-                    realPath1 = selectedImageUri.getPath();
-
+                    // realPath1 is already set in initCameraIntent
                     realPath = CompressImage.compressImage(realPath1);
                 } catch (Exception e) {
-                    realPath = selectedImageUri.getPath();
+                    realPath = realPath1;
                     e.printStackTrace();
                 }
 
@@ -607,7 +607,8 @@ public class Add_Class_Image_Activity extends AppCompatActivity implements View.
                             try {
                                 Log.e("RESPONSE CLASSROOM", "" + response.toString());
                                 try {
-                                    JSONObject jsonObject = new JSONObject(response.body().string());
+                                    String resp = Utilities.cleanJson(response.body().string());
+                                    JSONObject jsonObject = new JSONObject(resp);
                                     if (jsonObject.getString("status").equalsIgnoreCase("Data save successfully")) {
                                         image_id = jsonObject.getInt("image_id");
                                         Log.e("RESPONSE", "" + image_id);

@@ -64,6 +64,7 @@ import okhttp3.Call;
 import okhttp3.Callback;
 import okhttp3.MultipartBody;
 import okhttp3.OkHttpClient;
+import samarth.mot.com.Activity.MyApplication;
 import okhttp3.RequestBody;
 
 import static android.app.Activity.RESULT_OK;
@@ -728,7 +729,7 @@ public class Lab_Room_Fragment extends Fragment implements View.OnClickListener,
         Log.e("course_verify", "" + jArray.toString());
 
 
-        OkHttpClient okHttpClient = new OkHttpClient();
+        OkHttpClient okHttpClient = MyApplication.getOkHttpClient();
         okHttpClient.newCall(request).enqueue(new Callback() {
             @Override
             public void onFailure(Call call, final IOException e) {
@@ -787,7 +788,7 @@ public class Lab_Room_Fragment extends Fragment implements View.OnClickListener,
                 .post(requestBody)
                 .build();
 
-        OkHttpClient okHttpClient = new OkHttpClient();
+        OkHttpClient okHttpClient = MyApplication.getOkHttpClient();
         okHttpClient.newCall(request).enqueue(new Callback() {
             @Override
             public void onFailure(Call call, final IOException e) {

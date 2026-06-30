@@ -67,6 +67,7 @@ import okhttp3.Callback;
 import okhttp3.MediaType;
 import okhttp3.MultipartBody;
 import okhttp3.OkHttpClient;
+import samarth.mot.com.Activity.MyApplication;
 import okhttp3.RequestBody;
 
 public class TCnotFoundFinalReportsFragment extends Fragment implements View.OnClickListener, ConnectivityReceiver.ConnectivityReceiverListener {
@@ -247,13 +248,8 @@ public class TCnotFoundFinalReportsFragment extends Fragment implements View.OnC
                     public void onResponse(String response) {
                         MyProgressDialog.hideDialog();
                         Log.e("ThreeReports", "" + response);
-                        JSONObject jsonObject = null;
                         try {
-                            jsonObject = new JSONObject(response);
-                        } catch (JSONException e) {
-                            e.printStackTrace();
-                        }
-                        try {
+                            JSONObject jsonObject = new JSONObject(response);
                             if (jsonObject.getString("status").equalsIgnoreCase("success")) {
                                 JSONObject jArray = jsonObject.getJSONObject("data");
                                 remarks.setText("" + jArray.getString("finalremarks"));
@@ -387,8 +383,10 @@ public class TCnotFoundFinalReportsFragment extends Fragment implements View.OnC
             if (!new File(mBaseFolderPath).exists()) {
                 new File(mBaseFolderPath).mkdir();
             }*/
-            File mediaStorageDir = new File(Environment.getExternalStoragePublicDirectory(
-                    Environment.DIRECTORY_PICTURES), "Samarth");
+            if (getActivity() == null) return;
+            File baseDir = getActivity().getExternalFilesDir(Environment.DIRECTORY_PICTURES);
+            if (baseDir == null) return;
+            File mediaStorageDir = new File(baseDir, "Samarth");
             if (!mediaStorageDir.exists()) {
                 if (!mediaStorageDir.mkdirs()) {
                     return ;
@@ -517,7 +515,7 @@ public class TCnotFoundFinalReportsFragment extends Fragment implements View.OnC
                     .post(requestBody)
                     .build();
             Log.e("requestBody ", "" + requestBody.toString());
-            OkHttpClient okHttpClient = new OkHttpClient();
+            OkHttpClient okHttpClient = MyApplication.getOkHttpClient();
 
             okHttpClient.newCall(request).enqueue(new Callback() {
                 @Override
@@ -658,13 +656,8 @@ public class TCnotFoundFinalReportsFragment extends Fragment implements View.OnC
                     public void onResponse(String response) {
                         MyProgressDialog.hideDialog();
                         Log.e("ThreeReports", "" + response);
-                        JSONObject jsonObject = null;
                         try {
-                            jsonObject = new JSONObject(response);
-                        } catch (JSONException e) {
-                            e.printStackTrace();
-                        }
-                        try {
+                            JSONObject jsonObject = new JSONObject(response);
                             if (jsonObject.getString("status").equalsIgnoreCase("success")) {
                                 JSONObject jArray = jsonObject.getJSONObject("data");
                                 isSubmitted = jsonObject.getInt("isSubmitted");

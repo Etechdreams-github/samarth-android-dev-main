@@ -238,14 +238,8 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
                     Log.e("Login Response", response);
                     System.out.println("the response is:"+response);
                     MyProgressDialog.hideDialog();
-                    JSONObject jsonObject = null;
                     try {
-                        jsonObject = new JSONObject(response);
-                    } catch (JSONException e) {
-                        e.printStackTrace();
-                    }
-                    try {
-                        assert jsonObject != null;
+                        JSONObject jsonObject = new JSONObject(response);
                         if (jsonObject.getString("status").equalsIgnoreCase("success")) {
                             JSONObject job = jsonObject.getJSONObject("data");
                             session.setIsLiveTcVerification(isLiveTcVerification);

@@ -109,6 +109,7 @@ import okhttp3.Callback;
 import okhttp3.MediaType;
 import okhttp3.MultipartBody;
 import okhttp3.OkHttpClient;
+import samarth.mot.com.Activity.MyApplication;
 import okhttp3.RequestBody;
 
 
@@ -799,7 +800,7 @@ public class TrainingCenterDetailsTab extends Fragment implements View.OnClickLi
 //                .post(requestBody)
 //                .build();
 //
-//        OkHttpClient okHttpClient = new OkHttpClient();
+//        OkHttpClient okHttpClient = MyApplication.getOkHttpClient();
 //        okHttpClient.newCall(request).enqueue(new Callback() {
 //            @Override
 //            public void onFailure(Call call, final IOException e) {
@@ -1051,15 +1052,17 @@ public class TrainingCenterDetailsTab extends Fragment implements View.OnClickLi
                             decision_makings.setEnabled(false);
 
                             decision_makings.setBackgroundColor(Color.parseColor("#D3D3D3"));
-                            JSONObject json_decision_contact = json.getJSONObject("ContactPersonDecisionDetail");
-                            String decision_detail_contact = json_decision_contact.getString("decision");
-                            String remarks_detail_contact = json_decision_contact.getString("remarks");
+                            JSONObject json_decision_contact = json.optJSONObject("ContactPersonDecisionDetail");
+                            if (json_decision_contact != null) {
+                                String decision_detail_contact = json_decision_contact.getString("decision");
+                                String remarks_detail_contact = json_decision_contact.getString("remarks");
 
-                            remarks2.setText("" + remarks_detail_contact);
+                                remarks2.setText("" + remarks_detail_contact);
 
-                            for (int k = 0; k < decision_making2.getCount(); k++) {
-                                if (decision_making2.getItemAtPosition(k).toString().equalsIgnoreCase(decision_detail_contact)) {
-                                    decision_making2.setSelection(k);
+                                for (int k = 0; k < decision_making2.getCount(); k++) {
+                                    if (decision_making2.getItemAtPosition(k).toString().equalsIgnoreCase(decision_detail_contact)) {
+                                        decision_making2.setSelection(k);
+                                    }
                                 }
                             }
 
@@ -1273,7 +1276,7 @@ public class TrainingCenterDetailsTab extends Fragment implements View.OnClickLi
                 .post(requestBody)
                 .build();
 
-        OkHttpClient okHttpClient = new OkHttpClient();
+        OkHttpClient okHttpClient = MyApplication.getOkHttpClient();
         okHttpClient.newCall(request).enqueue(new Callback() {
             @Override
             public void onFailure(Call call, final IOException e) {
@@ -1602,37 +1605,31 @@ public class TrainingCenterDetailsTab extends Fragment implements View.OnClickLi
             else
 
             if (requestCode == REQUEST_CAMERA_PREMISES) {
-                String path=selectedImageUri.getPath();
-                String com_path= compressImage(path);
-                String localPath= compressImage(path);
-//                    viewBinding.premisesImage.setVisibility(View.VISIBLE);
                 try {
+                    Bitmap bmp = getBitmapFromUri(selectedImageUri, requireContext());
+                    String localPath = compressImage(bmp, requireContext());
+                    
                     Picasso.with(getActivity()).load("file://" + localPath).into(viewBinding.premisesImage);
                     viewBinding.premisesImage.setVisibility(View.VISIBLE);
                     viewBinding.premisesImage.setTag(localPath);
                 } catch (Exception e) {
                     viewBinding.premisesImage.setImageResource(R.drawable.user);
-
+                    e.printStackTrace();
                 }
-
-//                    realPath1 = selectedImageUri.getPath();
-//                    realPath = CompressImage.compressImage(realPath1);
-//                    localrealpath = CompressImage.compressImage(realPath1);
             }
             else
 
             if (requestCode == REQUEST_CAMERA_APPAREL) {
-                String path=selectedImageUri.getPath();
-                String com_path= compressImage(path);
-                String localPath= compressImage(path);
-//                    viewBinding.premisesImage.setVisibility(View.VISIBLE);
                 try {
+                    Bitmap bmp = getBitmapFromUri(selectedImageUri, requireContext());
+                    String localPath = compressImage(bmp, requireContext());
+
                     Picasso.with(getActivity()).load("file://" + localPath).into(viewBinding.apparelGarmentingImage);
                     viewBinding.apparelGarmentingImage.setVisibility(View.VISIBLE);
                     viewBinding.apparelGarmentingImage.setTag(localPath);
                 } catch (Exception e) {
                     viewBinding.apparelGarmentingImage.setImageResource(R.drawable.user);
-
+                    e.printStackTrace();
                 }
             }
 
@@ -1967,7 +1964,7 @@ public class TrainingCenterDetailsTab extends Fragment implements View.OnClickLi
 
 //            System.out.println("body="+bodyToString(request));
 
-            OkHttpClient okHttpClient = new OkHttpClient();
+            OkHttpClient okHttpClient = MyApplication.getOkHttpClient();
             okHttpClient.newCall(request).enqueue(new Callback() {
                 @Override
                 public void onFailure(Call call, final IOException e) {

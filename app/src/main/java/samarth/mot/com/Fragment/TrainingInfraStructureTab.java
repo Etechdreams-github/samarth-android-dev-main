@@ -80,6 +80,7 @@ import okhttp3.Callback;
 import okhttp3.MediaType;
 import okhttp3.MultipartBody;
 import okhttp3.OkHttpClient;
+import samarth.mot.com.Activity.MyApplication;
 import okhttp3.RequestBody;
 
 ;
@@ -109,7 +110,7 @@ public class TrainingInfraStructureTab extends Fragment implements View.OnClickL
     HorizontalImageListAdapter availhorizontalgetAdapterss, receptionhorizontalgetAdapterss, cctvhorizontalgetAdapterss, malehorizontalgetAdapterss, femalehorizontalgetAdapterss, drinkingWaterhorizontalgetAdapters, firefighthorizontalgetAdapters, powerhorizontalgetAdapters, areahorizontalgetAdapters, internet_spinnerhorizontalgetAdapterss;
     HorizontalVerifyImageListAdapter malehorizontalgetAdapters, femalehorizontalgetAdapters, availhorizontalgetAdapters, internet_spinnerhorizontalgetAdapters, power_backhorizontalgetAdapters, fire_fighthorizontalgetAdapters, receptionhorizontalgetAdapters, cctvhorizontalgetAdapters, drinking_waterhorizontalgetAdapters;
     ImageView area_camera_upload;
-    LinearLayout fighting, tc_linear, power_linear, people, first_aid_layout, infra_gone1, area_View_icon;
+    LinearLayout fighting, tc_linear, power_linear, people, first_aid_layout, infra_gone1, area_View_icon, loader_layout;
     ImageView availability_of_ramps_image, cctv_image, male_washroom_image, female_washroom_image, area_image, internet_spinner_image, power_back_image, fire_fight_image, reception_image, drinking_water_image_infra;
     RecyclerView drinking_water_horizontal_recycler_view, drinking_water_horizontal_recycler_view_pv, reception_horizontal_recycler_view_pv, reception_horizontal_recycler_view, male_horizontal_recycler_view, availability_horizontal_recycler_view_pv, availability_horizontal_recycler_view, cctv_horizontal_recycler_view_pv, cctv_horizontal_recycler_view, male_horizontal_recycler_view_pv, female_horizontal_recycler_view_pv, female_horizontal_recycler_view, internet_spinner_horizontal_recycler_view, fire_fight_horizontal_recycler_view, internet_spinner_horizontal_recycler_view_pv, power_back_horizontal_recycler_view, power_back_horizontal_recycler_view_pv, fire_fight_horizontal_recycler_view_pv, area_horizontal_recycler_view, area_horizontal_recycler_view_pv;
     private final CharSequence[] items = {"Take Photo"};
@@ -196,6 +197,7 @@ public class TrainingInfraStructureTab extends Fragment implements View.OnClickL
     public void getFields() {
 
         infra_gone1 = (LinearLayout) view.findViewById(R.id.infra_gone1);
+        loader_layout = (LinearLayout) view.findViewById(R.id.loader_layout);
         first_aid_layout = (LinearLayout) view.findViewById(R.id.first_aid_layout);
         main_progress=view.findViewById(R.id.main_progress);
         area_image = (ImageView) view.findViewById(R.id.area_image);
@@ -615,21 +617,24 @@ public class TrainingInfraStructureTab extends Fragment implements View.OnClickL
 
     private void initCameraIntent() {
         Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
-        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         File file = getOutputMediafile(1);
-        selectedImageUri = Uri.fromFile(file);
-        intent.putExtra(MediaStore.EXTRA_OUTPUT, selectedImageUri);
-        //if (intent.resolveActivity(getActivity().getPackageManager()) != null) {
-            StrictMode.VmPolicy.Builder builder = new StrictMode.VmPolicy.Builder();
-            StrictMode.setVmPolicy(builder.build());
+        if (file != null) {
+            realPath1 = file.getAbsolutePath();
+            selectedImageUri = androidx.core.content.FileProvider.getUriForFile(
+                    getActivity(),
+                    getActivity().getPackageName() + ".fileprovider",
+                    file);
+            intent.putExtra(MediaStore.EXTRA_OUTPUT, selectedImageUri);
+            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             startActivityForResult(intent, REQUEST_CAMERA);
-        //}
+        }
     }
 
     private File getOutputMediafile(int type) {
-        File mediaStorageDir = new File(Environment.getExternalStoragePublicDirectory(
-                Environment.DIRECTORY_PICTURES), getResources().getString(R.string.app_name)
-        );
+        if (getActivity() == null) return null;
+        File baseDir = getActivity().getExternalFilesDir(Environment.DIRECTORY_PICTURES);
+        if (baseDir == null) return null;
+        File mediaStorageDir = new File(baseDir, getResources().getString(R.string.app_name));
         if (!mediaStorageDir.exists()) {
             if (!mediaStorageDir.mkdirs()) {
                 return null;
@@ -653,8 +658,7 @@ public class TrainingInfraStructureTab extends Fragment implements View.OnClickL
         if (resultCode == Activity.RESULT_OK) {
             if (requestCode == REQUEST_CAMERA) {
                 try {
-                    realPath1 = selectedImageUri.getPath();
-
+                    // realPath1 is already set in initCameraIntent
                     realPath = CompressImage.compressImage(realPath1);
                 } catch (Exception e) {
                     realPath = selectedImageUri.getPath();
@@ -914,7 +918,7 @@ public class TrainingInfraStructureTab extends Fragment implements View.OnClickL
     }
 
     private void getTrainingCenterDetail() {
-        main_progress.setVisibility(View.VISIBLE);
+        loader_layout.setVisibility(View.VISIBLE);
         RequestQueue queue = Volley.newRequestQueue(getActivity());
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.VIEW_TRAINING_INFRASTRUCTURE_Detail, new Response.Listener<String>() {
             @Override
@@ -1408,8 +1412,9 @@ public class TrainingInfraStructureTab extends Fragment implements View.OnClickL
                         total_batch.setEnabled(false);
                         batch_size.setEnabled(false);
                         try {
-                            JSONArray jsonArray = jsonObjects.getJSONArray("verified_data");
-                            for (int k = 0; k < jsonArray.length(); k++) {
+                            JSONArray jsonArray = jsonObjects.optJSONArray("verified_data");
+                            if (jsonArray != null) {
+                                for (int k = 0; k < jsonArray.length(); k++) {
                                 JSONObject jsonObject1 = jsonArray.getJSONObject(k);
 
                                 if (jsonObject1.getString("power_backup").equalsIgnoreCase("Yes")) {
@@ -1474,7 +1479,8 @@ public class TrainingInfraStructureTab extends Fragment implements View.OnClickL
 
                                 lcd_name_pv.setText(jsonObject1.getString("lcd_projector"));
                             }
-                        } catch (Exception e) {
+                        }
+                    } catch (Exception e) {
                             e.printStackTrace();
                         }
                         if (isSubmitted != 0) {
@@ -1553,7 +1559,7 @@ public class TrainingInfraStructureTab extends Fragment implements View.OnClickL
                 } catch (JSONException e) {
                     e.printStackTrace();
                 }
-                main_progress.setVisibility(View.GONE);
+                loader_layout.setVisibility(View.GONE);
 
             }
         }, new Response.ErrorListener() {
@@ -1562,7 +1568,7 @@ public class TrainingInfraStructureTab extends Fragment implements View.OnClickL
                 MyProgressDialog.hideDialog();
                 Utilities.handleVolleyError(getActivity(), error);
                 Utilities.showLog(error.toString());
-                main_progress.setVisibility(View.GONE);
+                loader_layout.setVisibility(View.GONE);
             }
         }
         ) {
@@ -1570,7 +1576,7 @@ public class TrainingInfraStructureTab extends Fragment implements View.OnClickL
             protected Map<String, String> getParams() throws AuthFailureError {
                 HashMap<String, String> params = new HashMap();
                 params.put("user_id", "" + session.getUserID());
-                params.put("device_id", session.getDeviceId(getActivity()));
+                params.put("device_id", getActivity() != null ? session.getDeviceId(getActivity()) : "");
                 params.put("org_id", session.getORGID());
                 params.put("centerid", session.getCenterID());
               /*  params.put("user_id", "" +261);
@@ -1591,7 +1597,7 @@ public class TrainingInfraStructureTab extends Fragment implements View.OnClickL
         if (Common.getLocationPermission(getActivity())) {
             getLocation();
         }
-        MyProgressDialog.showDialog(getActivity());
+        MyProgressDialog.showDialog(getActivity(), getString(R.string.saving_data));
 
         RequestBody requestBody = new MultipartBody.Builder()
                 .setType(MultipartBody.FORM)
@@ -1618,7 +1624,7 @@ public class TrainingInfraStructureTab extends Fragment implements View.OnClickL
                 .post(requestBody)
                 .build();
 
-        OkHttpClient okHttpClient = new OkHttpClient();
+        OkHttpClient okHttpClient = MyApplication.getOkHttpClient();
         okHttpClient.newCall(request).enqueue(new Callback() {
             @Override
             public void onFailure(Call call, final IOException e) {
@@ -1639,7 +1645,8 @@ public class TrainingInfraStructureTab extends Fragment implements View.OnClickL
                         try {
                             try {
                                 MyProgressDialog.hideDialog();
-                                JSONObject jsonObject = new JSONObject(response.body().toString());
+                                String resp = Utilities.cleanJson(response.body().string());
+                                JSONObject jsonObject = new JSONObject(resp);
                                 Log.e("RESPONSE Infra", "" + jsonObject.toString());
 
                             } catch (JSONException e) {
@@ -1664,7 +1671,7 @@ public class TrainingInfraStructureTab extends Fragment implements View.OnClickL
             getLocation();
         }
         try {
-            MyProgressDialog.showDialog(getActivity());
+            MyProgressDialog.showDialog(getActivity(), getString(R.string.saving_data));
             File file = new File(realPath);
             String contentType = file.toURL().openConnection().getContentType();
             RequestBody fileBody = RequestBody.create(MediaType.parse(contentType), file);
@@ -1695,7 +1702,7 @@ public class TrainingInfraStructureTab extends Fragment implements View.OnClickL
             Log.e("image_path ", "" + IMAGE_PATH);
 
 
-            OkHttpClient okHttpClient = new OkHttpClient();
+            OkHttpClient okHttpClient = MyApplication.getOkHttpClient();
 
 
             okHttpClient.newCall(request).enqueue(new Callback() {
@@ -1717,7 +1724,7 @@ public class TrainingInfraStructureTab extends Fragment implements View.OnClickL
 
                 @Override
                 public void onResponse(Call call, final okhttp3.Response response) throws IOException {
-                   final String resp=response.body().string();
+                    final String resp = Utilities.cleanJson(response.body().string());
                     getActivity().runOnUiThread(new Runnable() {
                         @Override
                         public void run() {

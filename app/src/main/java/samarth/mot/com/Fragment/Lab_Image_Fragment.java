@@ -75,9 +75,9 @@ import okhttp3.Callback;
 import okhttp3.MediaType;
 import okhttp3.MultipartBody;
 import okhttp3.OkHttpClient;
+import samarth.mot.com.Activity.MyApplication;
 import okhttp3.RequestBody;
-
-;
+import samarth.mot.com.Common.Utilities;
 
 public class Lab_Image_Fragment extends Fragment implements View.OnClickListener, ConnectivityReceiver.ConnectivityReceiverListener {
 
@@ -421,21 +421,23 @@ public class Lab_Image_Fragment extends Fragment implements View.OnClickListener
 
     private void initCameraIntent() {
         Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
-        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         File file = getOutputMediafile(1);
-        selectedImageUri = Uri.fromFile(file);
-        intent.putExtra(MediaStore.EXTRA_OUTPUT, selectedImageUri);
-        if (intent.resolveActivity(getActivity().getPackageManager()) != null) {
-            StrictMode.VmPolicy.Builder builder = new StrictMode.VmPolicy.Builder();
-            StrictMode.setVmPolicy(builder.build());
+        if (file != null) {
+            realPath1 = file.getAbsolutePath();
+            selectedImageUri = androidx.core.content.FileProvider.getUriForFile(
+                    getActivity(),
+                    getActivity().getPackageName() + ".fileprovider",
+                    file);
+            intent.putExtra(MediaStore.EXTRA_OUTPUT, selectedImageUri);
+            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             startActivityForResult(intent, REQUEST_CAMERA);
         }
     }
 
     private File getOutputMediafile(int type) {
-        File mediaStorageDir = new File(Environment.getExternalStoragePublicDirectory(
-                Environment.DIRECTORY_PICTURES), getResources().getString(R.string.app_name)
-        );
+        File baseDir = getActivity().getExternalFilesDir(Environment.DIRECTORY_PICTURES);
+        if (baseDir == null) return null;
+        File mediaStorageDir = new File(baseDir, getResources().getString(R.string.app_name));
         if (!mediaStorageDir.exists()) {
             if (!mediaStorageDir.mkdirs()) {
                 return null;
@@ -459,8 +461,7 @@ public class Lab_Image_Fragment extends Fragment implements View.OnClickListener
         if (resultCode == Activity.RESULT_OK) {
             if (requestCode == REQUEST_CAMERA) {
                 try {
-                    realPath1 = selectedImageUri.getPath();
-
+                    // realPath1 is already set in initCameraIntent
                     realPath = CompressImage.compressImage(realPath1);
                 } catch (Exception e) {
                     realPath = selectedImageUri.getPath();
@@ -532,7 +533,7 @@ public class Lab_Image_Fragment extends Fragment implements View.OnClickListener
                     .post(requestBody)
                     .build();
 
-            OkHttpClient okHttpClient = new OkHttpClient();
+            OkHttpClient okHttpClient = MyApplication.getOkHttpClient();
             okHttpClient.newCall(request).enqueue(new Callback() {
                 @Override
                 public void onFailure(Call call, final IOException e) {
@@ -547,7 +548,7 @@ public class Lab_Image_Fragment extends Fragment implements View.OnClickListener
 
                 @Override
                 public void onResponse(Call call, final okhttp3.Response response) throws IOException {
-                   final String resp=response.body().string();
+                   final String resp = Utilities.cleanJson(response.body().string());
                     getActivity().runOnUiThread(new Runnable() {
                         @Override
                         public void run() {

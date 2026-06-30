@@ -84,6 +84,7 @@ import samarth.mot.com.Model.ImageModel;
 import samarth.mot.com.R;
 import samarth.mot.com.helper.ImageUtils;
 import samarth.mot.com.helper.RealPathUtil;
+import samarth.mot.com.Common.Utilities;
 
 public class BatchDateImageActivity extends AppCompatActivity implements View.OnClickListener, ConnectivityReceiver.ConnectivityReceiverListener {
 
@@ -101,7 +102,7 @@ public class BatchDateImageActivity extends AppCompatActivity implements View.On
     private static final int REQUEST_CAMERA_PERMISSION = 1;
     Uri selectedImageUri;
     //    Toolbar toolbar;
-    String realPath;
+    String realPath, realPath1;
     ProgressDialog progress;
     Session session;
     GPSTracker gpsTracker;
@@ -620,21 +621,21 @@ public class BatchDateImageActivity extends AppCompatActivity implements View.On
 
     private void initCameraIntent() {
         Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
-        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         File file = getOutputMediafile(1);
-        selectedImageUri = Uri.fromFile(file);
-        intent.putExtra(MediaStore.EXTRA_OUTPUT, selectedImageUri);
-        if (intent.resolveActivity(getPackageManager()) != null) {
-            StrictMode.VmPolicy.Builder builder = new StrictMode.VmPolicy.Builder();
-            StrictMode.setVmPolicy(builder.build());
+        if (file != null) {
+            realPath1 = file.getAbsolutePath();
+            selectedImageUri = androidx.core.content.FileProvider.getUriForFile(
+                    BatchDateImageActivity.this,
+                    getApplicationContext().getPackageName() + ".fileprovider",
+                    file);
+            intent.putExtra(MediaStore.EXTRA_OUTPUT, selectedImageUri);
+            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             startActivityForResult(intent, REQUEST_CAMERA);
         }
     }
 
     private File getOutputMediafile(int type) {
-        File mediaStorageDir = new File(Environment.getExternalStoragePublicDirectory(
-                Environment.DIRECTORY_PICTURES), getResources().getString(R.string.app_name)
-        );
+        File mediaStorageDir = new File(getExternalFilesDir(Environment.DIRECTORY_PICTURES), getResources().getString(R.string.app_name));
         if (!mediaStorageDir.exists()) {
             if (!mediaStorageDir.mkdirs()) {
                 return null;
@@ -725,11 +726,8 @@ public class BatchDateImageActivity extends AppCompatActivity implements View.On
 
             if (requestCode == REQUEST_CAMERA) {
                 try {
-
-                    if (selectedImageUri == null) return; // 🔴 FIX
-
-                    String realPath1 = selectedImageUri.getPath();
-                    if (realPath1 == null) return; // 🔴 FIX
+                    // realPath1 is already set in initCameraIntent
+                    if (realPath1 == null) return;
 
                     String realPath2 = CompressImage.compressImage(realPath1);
                     Bitmap bitmap = BitmapFactory.decodeFile(realPath2);
@@ -865,7 +863,7 @@ public class BatchDateImageActivity extends AppCompatActivity implements View.On
                     .post(requestBody)
                     .build();
 
-            OkHttpClient okHttpClient = new OkHttpClient();
+            OkHttpClient okHttpClient = MyApplication.getOkHttpClient();
             okHttpClient.newCall(request).enqueue(new Callback() {
                 @Override
                 public void onFailure(Call call, final IOException e) {
@@ -882,7 +880,7 @@ public class BatchDateImageActivity extends AppCompatActivity implements View.On
                 @Override
                 public void onResponse(Call call, final okhttp3.Response response) throws IOException {
 
-                    final String resp = response.body().string();
+                    final String resp = Utilities.cleanJson(response.body().string());
                     runOnUiThread(new Runnable() {
                         @Override
                         public void run() {

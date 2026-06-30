@@ -73,6 +73,7 @@ import okhttp3.MediaType;
 import okhttp3.MultipartBody;
 import okhttp3.OkHttpClient;
 import okhttp3.RequestBody;
+import samarth.mot.com.Common.Utilities;
 
 public class Classrom_Lab_Image_Activity extends AppCompatActivity implements View.OnClickListener, ConnectivityReceiver.ConnectivityReceiverListener {
 
@@ -433,21 +434,21 @@ public class Classrom_Lab_Image_Activity extends AppCompatActivity implements Vi
 
     private void initCameraIntent() {
         Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
-        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         File file = getOutputMediafile(1);
-        selectedImageUri = Uri.fromFile(file);
-        intent.putExtra(MediaStore.EXTRA_OUTPUT, selectedImageUri);
-        //if (intent.resolveActivity(Classrom_Lab_Image_Activity.this.getPackageManager()) != null) {
-            StrictMode.VmPolicy.Builder builder = new StrictMode.VmPolicy.Builder();
-            StrictMode.setVmPolicy(builder.build());
+        if (file != null) {
+            realPath1 = file.getAbsolutePath();
+            selectedImageUri = androidx.core.content.FileProvider.getUriForFile(
+                    Classrom_Lab_Image_Activity.this,
+                    getApplicationContext().getPackageName() + ".fileprovider",
+                    file);
+            intent.putExtra(MediaStore.EXTRA_OUTPUT, selectedImageUri);
+            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             startActivityForResult(intent, REQUEST_CAMERA);
-        //}
+        }
     }
 
     private File getOutputMediafile(int type) {
-        File mediaStorageDir = new File(Environment.getExternalStoragePublicDirectory(
-                Environment.DIRECTORY_PICTURES), getResources().getString(R.string.app_name)
-        );
+        File mediaStorageDir = new File(getExternalFilesDir(Environment.DIRECTORY_PICTURES), getResources().getString(R.string.app_name));
         if (!mediaStorageDir.exists()) {
             if (!mediaStorageDir.mkdirs()) {
                 return null;
@@ -474,8 +475,7 @@ public class Classrom_Lab_Image_Activity extends AppCompatActivity implements Vi
                 Log.e("CAMERA_URI", "" + selectedImageUri);
 
                 try {
-                    realPath1 = selectedImageUri.getPath();
-
+                    // realPath1 is already set in initCameraIntent
                     String compressPath = CompressImage.compressImage(realPath1);
 
                     if (compressPath == null || compressPath.isEmpty()) {
@@ -706,7 +706,7 @@ public class Classrom_Lab_Image_Activity extends AppCompatActivity implements Vi
                     .post(requestBody)
                     .build();
 
-            OkHttpClient client = new OkHttpClient();
+            OkHttpClient client = MyApplication.getOkHttpClient();
 
             client.newCall(request).enqueue(new Callback() {
 
@@ -751,11 +751,8 @@ public class Classrom_Lab_Image_Activity extends AppCompatActivity implements Vi
                                 JSONObject jsonObject = null;
 
                                 if (resp != null) {
-                                    int jsonStart = resp.indexOf("{");
-
-                                    if (jsonStart != -1) {
-                                        jsonObject = new JSONObject(resp.substring(jsonStart));
-                                    }
+                                    String cleanedResp = Utilities.cleanJson(resp);
+                                    jsonObject = new JSONObject(cleanedResp);
                                 }
 
                                 if (jsonObject != null &&

@@ -336,8 +336,8 @@ public class CompressImage {
     }
 
     private static File getOutputMediafile() {
-        File mediaStorageDir = new File(Environment.getExternalStoragePublicDirectory(
-                Environment.DIRECTORY_PICTURES), "Samarth");
+        // Use internal cache directory to avoid permission issues on Android 11+
+        File mediaStorageDir = new File(samarth.mot.com.Activity.MyApplication.getInstance().getExternalCacheDir(), "Samarth");
         if (!mediaStorageDir.exists()) {
             if (!mediaStorageDir.mkdirs()) {
                 return null;

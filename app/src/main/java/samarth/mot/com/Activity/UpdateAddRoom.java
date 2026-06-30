@@ -124,14 +124,8 @@ public class UpdateAddRoom extends AppCompatActivity implements View.OnClickList
                 response -> {
                     Log.e("ThreeReports", response);
                     MyProgressDialog.hideDialog();
-                    JSONObject jsonObject = null;
                     try {
-                        jsonObject = new JSONObject(response);
-                    } catch (JSONException e) {
-                        e.printStackTrace();
-                    }
-                    try {
-                        assert jsonObject != null;
+                        JSONObject jsonObject = new JSONObject(response);
                         if (jsonObject.getString("status").equalsIgnoreCase("success")) {
                             JSONArray jre = jsonObject.getJSONArray("data");
                             for (int j = 0; j < jre.length(); j++) {

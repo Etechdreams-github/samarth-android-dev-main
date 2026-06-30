@@ -88,7 +88,7 @@ public class CoursesDetailTab extends Fragment implements View.OnClickListener, 
     private final CharSequence[] items = {"Take Photo"};
     private LinearLayout upload_total_classromm;
     private Uri selectedImageUri;
-    public static String realPath;
+    public static String realPath, realPath1;
     public static String sectorID, sectorName, courseName, courseID;
     Spinner decision_making;
     String desision, IMAGE_TYPE, IMAGE_PATH;
@@ -1147,21 +1147,23 @@ public class CoursesDetailTab extends Fragment implements View.OnClickListener, 
 
     private void initCameraIntent(Context context) {
         Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
-        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         File file = getOutputMediafile(1, context);
-        selectedImageUri = Uri.fromFile(file);
-        intent.putExtra(MediaStore.EXTRA_OUTPUT, selectedImageUri);
-        if (intent.resolveActivity(context.getPackageManager()) != null) {
-            StrictMode.VmPolicy.Builder builder = new StrictMode.VmPolicy.Builder();
-            StrictMode.setVmPolicy(builder.build());
+        if (file != null) {
+            realPath1 = file.getAbsolutePath();
+            selectedImageUri = androidx.core.content.FileProvider.getUriForFile(
+                    context,
+                    context.getPackageName() + ".fileprovider",
+                    file);
+            intent.putExtra(MediaStore.EXTRA_OUTPUT, selectedImageUri);
+            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             ((Activity) context).startActivityForResult(intent, REQUEST_CAMERA);
         }
     }
 
     private File getOutputMediafile(int type, Context context) {
-        File mediaStorageDir = new File(Environment.getExternalStoragePublicDirectory(
-                Environment.DIRECTORY_PICTURES), context.getResources().getString(R.string.app_name)
-        );
+        File baseDir = context.getExternalFilesDir(Environment.DIRECTORY_PICTURES);
+        if (baseDir == null) return null;
+        File mediaStorageDir = new File(baseDir, context.getResources().getString(R.string.app_name));
         if (!mediaStorageDir.exists()) {
             if (!mediaStorageDir.mkdirs()) {
                 return null;
@@ -1184,7 +1186,8 @@ public class CoursesDetailTab extends Fragment implements View.OnClickListener, 
 
         if (resultCode == Activity.RESULT_OK) {
             if (requestCode == REQUEST_CAMERA) {
-                realPath = selectedImageUri.getPath();
+                // realPath1 is already set in initCameraIntent
+                realPath = realPath1;
             } else if (requestCode == REQUEST_GALLERY) {
                 selectedImageUri = data.getData();
                 if (Build.VERSION.SDK_INT < 11) {

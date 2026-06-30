@@ -72,6 +72,7 @@ import okhttp3.Callback;
 import okhttp3.MediaType;
 import okhttp3.MultipartBody;
 import okhttp3.OkHttpClient;
+import samarth.mot.com.Activity.MyApplication;
 import okhttp3.RequestBody;
 
 public class FinalReportsFragment extends Fragment implements View.OnClickListener, ConnectivityReceiver.ConnectivityReceiverListener {
@@ -425,8 +426,10 @@ public class FinalReportsFragment extends Fragment implements View.OnClickListen
             InputStream is = new ByteArrayInputStream(imageBytes);
             Bitmap image = BitmapFactory.decodeStream(is);
 
-            File mediaStorageDir = new File(Environment.getExternalStoragePublicDirectory(
-                    Environment.DIRECTORY_PICTURES), "Samarth");
+            if (getActivity() == null) return;
+            File baseDir = getActivity().getExternalFilesDir(Environment.DIRECTORY_PICTURES);
+            if (baseDir == null) return;
+            File mediaStorageDir = new File(baseDir, "Samarth");
             if (!mediaStorageDir.exists()) {
                 if (!mediaStorageDir.mkdirs()) {
                     return ;
@@ -555,7 +558,7 @@ public class FinalReportsFragment extends Fragment implements View.OnClickListen
             Log.e("ipcheck", check2);
 
             Log.e("requestBody ", "requestbody" + requestBody.toString());
-            OkHttpClient okHttpClient = new OkHttpClient();
+            OkHttpClient okHttpClient = MyApplication.getOkHttpClient();
 
             okHttpClient.newCall(request).enqueue(new Callback() {
                 @Override
@@ -685,13 +688,8 @@ public class FinalReportsFragment extends Fragment implements View.OnClickListen
                     public void onResponse(String response) {
                         MyProgressDialog.hideDialog();
                         Log.e("ThreeReports", "" + response);
-                        JSONObject jsonObject = null;
                         try {
-                            jsonObject = new JSONObject(response);
-                        } catch (JSONException e) {
-                            e.printStackTrace();
-                        }
-                        try {
+                            JSONObject jsonObject = new JSONObject(response);
                             if (jsonObject.getString("status").equalsIgnoreCase("success")) {
                                 JSONObject jArray = jsonObject.getJSONObject("data");
                                 isSubmitted=jsonObject.getInt("isSubmitted");
