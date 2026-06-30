@@ -39,6 +39,7 @@ import com.android.volley.VolleyError;
 import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
 import samarth.mot.com.Adapter.AddClassroomVeifyImageAdapter;
+import samarth.mot.com.Activity.MyApplication;
 import samarth.mot.com.Common.Common;
 import samarth.mot.com.Common.CommonUrl;
 import samarth.mot.com.Common.GPSTracker;
@@ -188,7 +189,7 @@ public class Add_Class_Image_Activity extends AppCompatActivity implements View.
 
     private void getRoomVerifyImages() {
         MyProgressDialog.showDialog(Add_Class_Image_Activity.this);
-        RequestQueue queue = Volley.newRequestQueue(Add_Class_Image_Activity.this);
+        RequestQueue queue = MyApplication.getInstance().getRequestQueue();
         StringRequest postRequest = new StringRequest(Request.Method.POST, CommonUrl.GETROOMIMAGES,
                 new Response.Listener<String>() {
                     @Override
@@ -493,7 +494,7 @@ public class Add_Class_Image_Activity extends AppCompatActivity implements View.
 
     public void deleteRoomVerifyImages(final String image_id) {
         MyProgressDialog.showDialog(Add_Class_Image_Activity.this);
-        RequestQueue queue = Volley.newRequestQueue(Add_Class_Image_Activity.this);
+        RequestQueue queue = MyApplication.getInstance().getRequestQueue();
         StringRequest postRequest = new StringRequest(Request.Method.POST, CommonUrl.DELETE_IMAGE,
                 new Response.Listener<String>() {
                     @Override
@@ -585,7 +586,7 @@ public class Add_Class_Image_Activity extends AppCompatActivity implements View.
                     .post(requestBody)
                     .build();
 
-            OkHttpClient okHttpClient = new OkHttpClient();
+            OkHttpClient okHttpClient = MyApplication.getOkHttpClient();
             okHttpClient.newCall(request).enqueue(new Callback() {
                 @Override
                 public void onFailure(Call call, final IOException e) {

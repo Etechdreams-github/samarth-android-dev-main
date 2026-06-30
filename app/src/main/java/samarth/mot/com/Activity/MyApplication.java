@@ -9,8 +9,21 @@ import androidx.multidex.MultiDex;
 import com.android.volley.Request;
 import com.android.volley.RequestQueue;
 import com.android.volley.toolbox.Volley;
+
+import java.security.cert.CertificateException;
+import java.util.concurrent.TimeUnit;
+
+import javax.net.ssl.HostnameVerifier;
+import javax.net.ssl.SSLContext;
+import javax.net.ssl.SSLSession;
+import javax.net.ssl.TrustManager;
+import javax.net.ssl.X509TrustManager;
+
+import okhttp3.OkHttpClient;
+import okhttp3.logging.HttpLoggingInterceptor;
 import samarth.mot.com.Model.ConnectivityReceiver;
 import samarth.mot.com.helper.HttpsTrustManager;
+import samarth.mot.com.helper.OkHttpStack;
 
 /**
  * Created by Akshay Raj on 7/17/2016.
@@ -20,6 +33,7 @@ import samarth.mot.com.helper.HttpsTrustManager;
 public class MyApplication extends Application {
     public static final String TAG = MyApplication.class.getSimpleName();
     private RequestQueue mRequestQueue;
+    private static OkHttpClient mOkHttpClient;
 
     private static MyApplication mInstance;
 
@@ -27,7 +41,7 @@ public class MyApplication extends Application {
     public void onCreate() {
         super.onCreate();
         mInstance = this;
-        // updated by neeraj on 29 june - Activating SSL bypass
+        // Restored SSL bypass
         HttpsTrustManager.allowAllSSL();
     }
     public void setConnectivityListener(ConnectivityReceiver.ConnectivityReceiverListener listener) {
@@ -37,9 +51,49 @@ public class MyApplication extends Application {
         return mInstance;
     }
 
+    public static OkHttpClient getOkHttpClient() {
+        if (mOkHttpClient == null) {
+            // Custom logger to use a common tag
+            HttpLoggingInterceptor logging = new HttpLoggingInterceptor(message -> android.util.Log.d("SAMARTH_API", message));
+            logging.setLevel(HttpLoggingInterceptor.Level.BODY);
+
+            OkHttpClient.Builder builder = new OkHttpClient.Builder()
+                    .addInterceptor(logging)
+                    .connectTimeout(90, TimeUnit.SECONDS)
+                    .readTimeout(90, TimeUnit.SECONDS)
+                    .writeTimeout(90, TimeUnit.SECONDS);
+
+            // SSL Bypass to fix "No Connection Error" if server cert is invalid
+            try {
+                final TrustManager[] trustAllCerts = new TrustManager[]{
+                        new X509TrustManager() {
+                            @Override
+                            public void checkClientTrusted(java.security.cert.X509Certificate[] chain, String authType) {}
+                            @Override
+                            public void checkServerTrusted(java.security.cert.X509Certificate[] chain, String authType) {}
+                            @Override
+                            public java.security.cert.X509Certificate[] getAcceptedIssuers() {
+                                return new java.security.cert.X509Certificate[]{};
+                            }
+                        }
+                };
+                final SSLContext sslContext = SSLContext.getInstance("TLS");
+                sslContext.init(null, trustAllCerts, new java.security.SecureRandom());
+                builder.sslSocketFactory(sslContext.getSocketFactory(), (X509TrustManager) trustAllCerts[0]);
+                builder.hostnameVerifier((hostname, session) -> true);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+
+            mOkHttpClient = builder.build();
+        }
+        return mOkHttpClient;
+    }
+
     public RequestQueue getRequestQueue() {
         if (mRequestQueue == null) {
-            mRequestQueue = Volley.newRequestQueue(getApplicationContext());
+            // Using the actual Volley library class directly to avoid recursion
+            mRequestQueue = com.android.volley.toolbox.Volley.newRequestQueue(getApplicationContext(), new OkHttpStack(getOkHttpClient()));
         }
 
         return mRequestQueue;

@@ -184,7 +184,7 @@ public class ImplementingPartnerLoginActivity extends AppCompatActivity implemen
     }
 
     private void changeForgotPasswordAPI(final Dialog dialog) {
-        RequestQueue queue = Volley.newRequestQueue(getApplicationContext());
+        RequestQueue queue = MyApplication.getInstance().getRequestQueue();
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.FORGOT_PASSWORD, new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
@@ -245,7 +245,7 @@ public class ImplementingPartnerLoginActivity extends AppCompatActivity implemen
         if (Common.getLocationPermission(getApplicationContext())) {
             getLocation();
         }
-        RequestQueue queue = Volley.newRequestQueue(ImplementingPartnerLoginActivity.this);
+        RequestQueue queue = MyApplication.getInstance().getRequestQueue();
         MyProgressDialog.showDialog(this);
         Log.d("login","url="+CommonUrl.IP_LOGIN);
         StringRequest postRequest = new StringRequest(Request.Method.POST, CommonUrl.IP_LOGIN,

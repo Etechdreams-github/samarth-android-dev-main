@@ -49,6 +49,7 @@ import samarth.mot.com.Common.Utilities;
 import samarth.mot.com.Fragment.CourseFragment;
 import samarth.mot.com.Fragment.IAListDetailFragment;
 import samarth.mot.com.Model.ConnectivityReceiver;
+import samarth.mot.com.Activity.MyApplication;
 
 import com.google.android.material.navigation.NavigationView;
 
@@ -490,7 +491,7 @@ public class TrainingCenterActivity extends AppCompatActivity implements Navigat
     private void changePasswordAPI(final Dialog dialog) {
 
 
-        RequestQueue queue = Volley.newRequestQueue(getApplicationContext());
+        RequestQueue queue = MyApplication.getInstance().getRequestQueue();
 
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.CHANGE_PASSWORD, new Response.Listener<String>() {
             @Override

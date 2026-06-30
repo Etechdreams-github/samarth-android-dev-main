@@ -334,7 +334,7 @@ public class Add_Classroom_Activity extends AppCompatActivity implements View.On
                 .post(requestBody)
                 .build();
 
-        OkHttpClient okHttpClient = new OkHttpClient();
+        OkHttpClient okHttpClient = MyApplication.getOkHttpClient();
         okHttpClient.newCall(request).enqueue(new Callback() {
             @Override
             public void onFailure(Call call, final IOException e) {
@@ -382,7 +382,7 @@ public class Add_Classroom_Activity extends AppCompatActivity implements View.On
 
 
     private void setSectorSpinner() {
-        RequestQueue queue = Volley.newRequestQueue(Add_Classroom_Activity.this);
+        RequestQueue queue = MyApplication.getInstance().getRequestQueue();
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.GETSECTOR, new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
@@ -461,7 +461,7 @@ public class Add_Classroom_Activity extends AppCompatActivity implements View.On
 
 
     private void setCourseSpinner() {
-        RequestQueue queue = Volley.newRequestQueue(Add_Classroom_Activity.this);
+        RequestQueue queue = MyApplication.getInstance().getRequestQueue();
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.GETCOURSE, new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
@@ -552,7 +552,7 @@ public class Add_Classroom_Activity extends AppCompatActivity implements View.On
 
     private void submitClassRommData() {
         MyProgressDialog.showDialog(Add_Classroom_Activity.this);
-        RequestQueue queue = Volley.newRequestQueue(Add_Classroom_Activity.this);
+        RequestQueue queue = MyApplication.getInstance().getRequestQueue();
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.ADD_ROOM, new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {

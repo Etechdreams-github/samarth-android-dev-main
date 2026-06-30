@@ -43,6 +43,7 @@ import samarth.mot.com.Common.Session;
 import samarth.mot.com.Common.Utilities;
 import samarth.mot.com.MainActivity;
 import samarth.mot.com.R;
+import samarth.mot.com.Activity.MyApplication;
 import samarth.mot.com.helper.NetworkUtils;
 
 import org.json.JSONException;
@@ -172,7 +173,7 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
     }
 
     private void changeForgotPasswordAPI(final Dialog dialog) {
-        RequestQueue queue = Volley.newRequestQueue(getApplicationContext());
+        RequestQueue queue = MyApplication.getInstance().getRequestQueue();
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.FORGOT_PASSWORD, new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
@@ -230,7 +231,7 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
         if (Common.getLocationPermission(getApplicationContext())) {
             getLocation();
         }
-        RequestQueue queue = Volley.newRequestQueue(LoginActivity.this);
+        RequestQueue queue = MyApplication.getInstance().getRequestQueue();
         MyProgressDialog.showDialog(this);
         StringRequest postRequest = new StringRequest(Request.Method.POST, CommonUrl.Web_login,
                 response -> {

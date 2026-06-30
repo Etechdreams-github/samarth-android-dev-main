@@ -218,7 +218,7 @@ public class ClassRoomFragment extends Fragment implements View.OnClickListener,
 
     private void addRequest() {
         MyProgressDialog.showDialog(getActivity());
-        RequestQueue queue = Volley.newRequestQueue(getActivity());
+        RequestQueue queue = MyApplication.getInstance().getRequestQueue();
         StringRequest postRequest = new StringRequest(Request.Method.POST, CommonUrl.CLASS_ROOM_LIST,
                 new Response.Listener<String>() {
                     @Override
@@ -588,7 +588,7 @@ public class ClassRoomFragment extends Fragment implements View.OnClickListener,
                 .post(requestBody)
                 .build();
 
-        OkHttpClient okHttpClient = new OkHttpClient();
+        OkHttpClient okHttpClient = MyApplication.getOkHttpClient();
         okHttpClient.newCall(request).enqueue(new Callback() {
             @Override
             public void onFailure(Call call, final IOException e) {

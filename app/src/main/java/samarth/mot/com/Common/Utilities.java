@@ -189,6 +189,7 @@ public class Utilities {
 
     public static void handleVolleyError(Context context, VolleyError volleyError) {
         volleyError.printStackTrace();
+        Log.e("SAMARTH_API", "!!! Volley Error: " + volleyError.toString());
 
         if (volleyError instanceof TimeoutError) {
             Utilities.showToast(context, "Time Out Error");
