@@ -227,12 +227,22 @@ public class ClassRoomFragment extends Fragment implements View.OnClickListener,
                         Log.e("ThreeReports", "" + response);
                         JSONObject jsonObject = null;
                         try {
-                            jsonObject = new JSONObject(response);
+                            // Updated by neeraj on 30 june from line 230 to line 230
+                            // jsonObject = new JSONObject(response);
+                            if (response != null) {
+                                int jsonStart = response.indexOf("{");
+                                if (jsonStart != -1) {
+                                    String jsonPart = response.substring(jsonStart);
+                                    jsonObject = new JSONObject(jsonPart);
+                                }
+                            }
                         } catch (JSONException e) {
                             e.printStackTrace();
                         }
                         try {
-                            if (jsonObject.getString("status").equalsIgnoreCase("Data save successfully")) {
+                            // Updated by neeraj on 30 june from line 241 to line 241
+                            // if (jsonObject.getString("status").equalsIgnoreCase("Data save successfully")) {
+                            if (jsonObject != null && jsonObject.optString("status").equalsIgnoreCase("Data save successfully")) {
                                 JSONObject jasr = jsonObject.getJSONObject("data");
 
                                 JSONObject json_classroom = jasr.getJSONObject("TotalClassRoom");
@@ -271,15 +281,26 @@ public class ClassRoomFragment extends Fragment implements View.OnClickListener,
                                 DistrictName.setBackgroundColor(Color.parseColor("#D3D3D3"));
                                 classroom_course.setBackgroundColor(Color.parseColor("#D3D3D3"));*/
                                 try {
+                                    // Updated by neeraj on 30 june from line 282 to line 286
+                                    /*
                                     JSONObject json_decision = job.getJSONObject("DecisionDetail");
                                     if (!json_decision.getString("remarks").equalsIgnoreCase("")) {
                                         remarks_class.setText("" + json_decision.getString("remarks"));
 
                                     }
-                                } catch (JSONException e) {
+                                    */
+                                    JSONObject json_decision = job.optJSONObject("DecisionDetail");
+                                    if (json_decision != null) {
+                                        if (!json_decision.optString("remarks").equalsIgnoreCase("")) {
+                                            remarks_class.setText("" + json_decision.optString("remarks"));
+                                        }
+                                    }
+                                } catch (Exception e) {
                                     e.printStackTrace();
                                 }
 
+                                // Updated by neeraj on 30 june from line 291 to line 316
+                                /*
                                 if (job.getString("verifyWidth").equalsIgnoreCase("")) {
 
                                     theoratical_hours_verify.setText("");
@@ -313,25 +334,41 @@ public class ClassRoomFragment extends Fragment implements View.OnClickListener,
 
                                     white_board_verify.setText("" + job.getString("verifyblack_white_board"));
                                 }
+                                */
+                                theoratical_hours_verify.setText(job.optString("verifyWidth", ""));
+                                practical_hours_verify.setText(job.optString("verifyLength", ""));
+                                total_hours_verify.setText(job.optString("verifyArea", ""));
+                                nsqf_count_verify.setText(job.optString("verifyno_of_cctv", ""));
+                                white_board_verify.setText(job.optString("verifyblack_white_board", ""));
 
                                 try {
-
+                                    // Updated by neeraj on 30 june from line 318 to line 323
+                                    /*
                                     if (job.getString("verifyNo_of_seats").equalsIgnoreCase("")) {
                                         // classroom_count_verify.setText("");
                                     } else {
 
                                         classroom_count_verify.setText("" + job.getString("verifyNo_of_seats"));
                                     }
-                                } catch (JSONException e) {
+                                    */
+                                    classroom_count_verify.setText(job.optString("verifyNo_of_seats", ""));
+                                } catch (Exception e) {
                                     model.setVerifyClass_Room("N/A");
                                     model.setVerifyLabs("N/A");
                                 }
+
+                                // Updated by neeraj on 30 june from line 326 to line 331
+                                /*
                                 if (job.getString("verifyCourseCode").equalsIgnoreCase("")) {
                                     // coursecode_count_verify.setText("");
                                 } else {
 
                                     coursecode_count_verify.setText("" + job.getString("verifyCourseCode"));
                                 }
+                                */
+                                coursecode_count_verify.setText(job.optString("verifyCourseCode", ""));
+
+
                                 if (isSubmitted != 0) {
                                     remarks_class.setEnabled(false);
                                     remarks_class.setBackgroundColor(Color.parseColor("#D3D3D3"));
@@ -384,7 +421,7 @@ public class ClassRoomFragment extends Fragment implements View.OnClickListener,
                                 }
 
 
-                            } else if (jsonObject.getString("status").equalsIgnoreCase("Fail")) {
+                            } else if (jsonObject != null && jsonObject.optString("status").equalsIgnoreCase("Fail")) {
                                 // Toast.makeText(getActivity(), jsonObject.getString("message"), Toast.LENGTH_SHORT).show();
                             }
                         } catch (JSONException e) {

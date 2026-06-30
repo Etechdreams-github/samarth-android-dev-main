@@ -10,6 +10,7 @@ import com.android.volley.Request;
 import com.android.volley.RequestQueue;
 import com.android.volley.toolbox.Volley;
 import samarth.mot.com.Model.ConnectivityReceiver;
+import samarth.mot.com.helper.HttpsTrustManager;
 
 /**
  * Created by Akshay Raj on 7/17/2016.
@@ -26,6 +27,8 @@ public class MyApplication extends Application {
     public void onCreate() {
         super.onCreate();
         mInstance = this;
+        // updated by neeraj on 29 june - Activating SSL bypass
+        HttpsTrustManager.allowAllSSL();
     }
     public void setConnectivityListener(ConnectivityReceiver.ConnectivityReceiverListener listener) {
         ConnectivityReceiver.connectivityReceiverListener = listener;
