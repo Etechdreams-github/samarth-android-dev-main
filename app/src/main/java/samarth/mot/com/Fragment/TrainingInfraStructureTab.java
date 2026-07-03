@@ -121,6 +121,7 @@ public class TrainingInfraStructureTab extends Fragment implements View.OnClickL
     ArrayList<String> array_course;
     int mNoOfColumns, isSubmitted = 0;
     List<String> values;
+    private boolean isRequestInProgress = false;
 
     ArrayList<String> yourArray;
     String classRomm = " ", labRoom = " ", power_back_text = "", internet_spinner_text = "", fire_fight_text = "", firstKit = " ", adhar = " ", femaleWashroom = " ", maleWashroom = " ", lcdProjector = " ", computerSystems = " ";
@@ -917,23 +918,49 @@ public class TrainingInfraStructureTab extends Fragment implements View.OnClickL
 
     }
 
+    private void clearDataLists() {
+        if (malehorizontalListBuilding_pv != null) malehorizontalListBuilding_pv.clear();
+        if (femalehorizontalListBuilding_pv != null) femalehorizontalListBuilding_pv.clear();
+        if (drinking_water_imagehorizontalListBuilding_pv != null) drinking_water_imagehorizontalListBuilding_pv.clear();
+        if (fire_fight_imagehorizontalListBuilding_pv != null) fire_fight_imagehorizontalListBuilding_pv.clear();
+        if (cctvhorizontalListBuilding_pv != null) cctvhorizontalListBuilding_pv.clear();
+        if (internet_spinner_imagehorizontalListBuilding_pv != null) internet_spinner_imagehorizontalListBuilding_pv.clear();
+        if (power_back_imagehorizontalListBuilding_pv != null) power_back_imagehorizontalListBuilding_pv.clear();
+        if (availhorizontalListBuilding_pv != null) availhorizontalListBuilding_pv.clear();
+        if (reception_imagehorizontalListBuilding_pv != null) reception_imagehorizontalListBuilding_pv.clear();
+        if (malehorizontalListBuilding != null) malehorizontalListBuilding.clear();
+        if (femalehorizontalListBuilding != null) femalehorizontalListBuilding.clear();
+        if (cctvhorizontalListBuilding != null) cctvhorizontalListBuilding.clear();
+        if (receptionhorizontalListBuilding != null) receptionhorizontalListBuilding.clear();
+        if (drinkingWaterhorizontalListBuilding != null) drinkingWaterhorizontalListBuilding.clear();
+        if (firefighthorizontalListBuilding != null) firefighthorizontalListBuilding.clear();
+        if (powerhorizontalListBuilding != null) powerhorizontalListBuilding.clear();
+        if (internet_spinner_imagehorizontalListBuilding != null) internet_spinner_imagehorizontalListBuilding.clear();
+        if (availhorizontalListBuilding != null) availhorizontalListBuilding.clear();
+        if (horizontalListBuilding != null) horizontalListBuilding.clear();
+    }
+
+
     private void getTrainingCenterDetail() {
+        if (isRequestInProgress) return;
+        isRequestInProgress = true;
+
         loader_layout.setVisibility(View.VISIBLE);
-        RequestQueue queue = Volley.newRequestQueue(getActivity());
+        RequestQueue queue = MyApplication.getInstance().getRequestQueue();
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.VIEW_TRAINING_INFRASTRUCTURE_Detail, new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
-
+                isRequestInProgress = false;
                 try {
-                    Utilities.showLog(response);
+                    // Utilities.showLog(response);
                     JSONObject ja = new JSONObject(response);
                     if (ja.getString("status").equalsIgnoreCase("success")) {
+                        clearDataLists();
                         JSONObject jsonObjects = ja.getJSONObject("data");
                         isSubmitted = jsonObjects.getInt("isSubmitted");
                         JSONObject jsonObject = jsonObjects.getJSONObject("profile");
                         infra_id = jsonObject.getString("id");
                         editTrainingCenterName.setText(jsonObject.getString("TotalInfraArea"));
-                        training_hours.setText(jsonObject.getString("trainingHourPerDay"));
                         training_hours.setText(jsonObject.getString("trainingHourPerDay"));
                         working_hours.setText(jsonObject.getString("workingHourPerDay"));
                         no_of_classw.setText(jsonObject.getString("classroomNo"));
@@ -1565,9 +1592,10 @@ public class TrainingInfraStructureTab extends Fragment implements View.OnClickL
         }, new Response.ErrorListener() {
             @Override
             public void onErrorResponse(VolleyError error) {
+                isRequestInProgress = false;
                 MyProgressDialog.hideDialog();
                 Utilities.handleVolleyError(getActivity(), error);
-                Utilities.showLog(error.toString());
+                // Utilities.showLog(error.toString());
                 loader_layout.setVisibility(View.GONE);
             }
         }
@@ -1579,16 +1607,12 @@ public class TrainingInfraStructureTab extends Fragment implements View.OnClickL
                 params.put("device_id", getActivity() != null ? session.getDeviceId(getActivity()) : "");
                 params.put("org_id", session.getORGID());
                 params.put("centerid", session.getCenterID());
-              /*  params.put("user_id", "" +261);
-                params.put("device_id", session.getDeviceId(getActivity()));
-                params.put("org_id",""+ 3);
-                params.put("centerid", ""+433);*/
                 Log.e("Verify_Infra", "" + params.toString());
                 return params;
             }
         };
 
-        request.setRetryPolicy(new DefaultRetryPolicy(20000, DefaultRetryPolicy.DEFAULT_MAX_RETRIES, DefaultRetryPolicy.DEFAULT_BACKOFF_MULT));
+        request.setRetryPolicy(new DefaultRetryPolicy(60000, 0, DefaultRetryPolicy.DEFAULT_BACKOFF_MULT));
         queue.add(request);
 
     }

@@ -385,6 +385,7 @@ public class TrainingCenterList extends Fragment implements View.OnClickListener
             InfrastructureList.clear();
         }
         isSearch = false;
+        Log.e("API_CALL", "URL: " + CommonUrl.TRAINING_INFRASTRUCTURE_LIST);
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.TRAINING_INFRASTRUCTURE_LIST, new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
@@ -504,6 +505,7 @@ public class TrainingCenterList extends Fragment implements View.OnClickListener
 
     private void getSearchIA(final int currentPage) {
         isSearch = true;
+        Log.e("API_CALL", "URL (Search): " + CommonUrl.TRAINING_INFRASTRUCTURE_LIST);
         MyProgressDialog.showDialog(getActivity());
         RequestQueue queue = Volley.newRequestQueue(getActivity());
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.TRAINING_INFRASTRUCTURE_LIST, new Response.Listener<String>() {
