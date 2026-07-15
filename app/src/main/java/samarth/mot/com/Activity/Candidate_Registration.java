@@ -1463,73 +1463,72 @@ public class Candidate_Registration extends AppCompatActivity implements View.On
             okHttpClient.newCall(request).enqueue(new Callback() {
                 @Override
                 public void onFailure(Call call, final IOException e) {
-                    runOnUiThread(new Runnable() {
-                        @Override
-                        public void run() {
-                            e.printStackTrace();
-                            MyProgressDialog.hideDialog();
-                            Log.e("ErrorMessage", "" + e.getMessage());
-                        }
+                    runOnUiThread(() -> {
+                        MyProgressDialog.hideDialog();
+                        Log.e("CANDIDATE_REG", "Failure: " + e.getMessage());
+                        Toast.makeText(Candidate_Registration.this, "Network error: " + e.getMessage(), Toast.LENGTH_SHORT).show();
                     });
                 }
 
                 @Override
                 public void onResponse(Call call, final okhttp3.Response response) throws IOException {
-                    runOnUiThread(new Runnable() {
-                        @Override
-                        public void run() {
+                    final String resp = response.body() != null ? Utilities.cleanJson(response.body().string()) : "";
+                    runOnUiThread(() -> {
+                        MyProgressDialog.hideDialog();
+                        Log.d("CANDIDATE_REG", "Response: " + resp);
 
-                            MyProgressDialog.hideDialog();
+                        if (!response.isSuccessful()) {
+                            Log.e("CANDIDATE_REG", "Unsuccessful: " + response.code());
+                            Toast.makeText(Candidate_Registration.this, "Server error: " + response.code(), Toast.LENGTH_SHORT).show();
+                            return;
+                        }
 
-                            try {
-                                try {
+                        try {
+                            JSONObject jsonObject = new JSONObject(resp);
+                            String message = jsonObject.optString("message", "No message from server");
+                            Toast.makeText(Candidate_Registration.this, message, Toast.LENGTH_SHORT).show();
 
-                                    String resp = Utilities.cleanJson(response.body().string());
-                                    Log.e("RESPONSE LIST IMAGE", "response" + resp);
-                                    JSONObject jsonObject = new JSONObject(resp);
-
-                                    Toast.makeText(Candidate_Registration.this, "" + jsonObject.getString("message"), Toast.LENGTH_SHORT).show();
-                                    if(jsonObject.getString("message").equalsIgnoreCase("Data save successfully")) {
-                                        final Dialog dialog = new Dialog(Candidate_Registration.this);
-                                        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
-                                        dialog.setCancelable(false);
-                                        dialog.setContentView(R.layout.candidate_registration_dialog);
-                                        TextView tv_ack = (TextView) dialog.findViewById(R.id.ack_num);
-                                        TextView tv_name = (TextView) dialog.findViewById(R.id.name);
-                                        TextView tv_number = (TextView) dialog.findViewById(R.id.number);
-                                        Button buttonClose = (Button) dialog.findViewById(R.id.close);
-                                        tv_ack.setText(jsonObject.getString("Registration_No"));
-                                        tv_name.setText(jsonObject.getString("center_coordinator_name"));
-                                        tv_number.setText(jsonObject.getString("center_coordinator_contact"));
-
-                                        buttonClose.setOnClickListener(new View.OnClickListener() {
-                                            @Override
-                                            public void onClick(View v) {
-                                                dialog.dismiss();
-                                                Intent i = new Intent(Candidate_Registration.this, Login_Separation.class);
-                                                i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                                                i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                                                startActivity(i);
-                                                finish();
-                                            }
-                                        });
-
-                                        dialog.show();
-
-
-                                    }
-
-                                    MyProgressDialog.hideDialog();
-                                } catch (JSONException e) {
-                                    e.printStackTrace();
-                                }
-                            } catch (Exception e) {
-                                e.printStackTrace();
+                            if (message.equalsIgnoreCase("Data save successfully")) {
+                                showSuccessDialog(jsonObject);
                             }
+                        } catch (JSONException e) {
+                            e.printStackTrace();
+                            Toast.makeText(Candidate_Registration.this, "Invalid response from server", Toast.LENGTH_SHORT).show();
                         }
                     });
                 }
             });
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void showSuccessDialog(JSONObject jsonObject) {
+        try {
+            final Dialog dialog = new Dialog(Candidate_Registration.this);
+            dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+            dialog.setCancelable(false);
+            dialog.setContentView(R.layout.candidate_registration_dialog);
+            TextView tv_ack = (TextView) dialog.findViewById(R.id.ack_num);
+            TextView tv_name = (TextView) dialog.findViewById(R.id.name);
+            TextView tv_number = (TextView) dialog.findViewById(R.id.number);
+            Button buttonClose = (Button) dialog.findViewById(R.id.close);
+            tv_ack.setText(jsonObject.optString("Registration_No", "N/A"));
+            tv_name.setText(jsonObject.optString("center_coordinator_name", "N/A"));
+            tv_number.setText(jsonObject.optString("center_coordinator_contact", "N/A"));
+
+            buttonClose.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    dialog.dismiss();
+                    Intent i = new Intent(Candidate_Registration.this, Login_Separation.class);
+                    i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(i);
+                    finish();
+                }
+            });
+
+            dialog.show();
         } catch (Exception e) {
             e.printStackTrace();
         }

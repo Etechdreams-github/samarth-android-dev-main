@@ -946,10 +946,18 @@ public class TrainingInfraStructureTab extends Fragment implements View.OnClickL
         isRequestInProgress = true;
 
         loader_layout.setVisibility(View.VISIBLE);
+        final long startTime = System.currentTimeMillis();
+        final String requestTime = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS", java.util.Locale.getDefault()).format(new java.util.Date());
+        Log.e("PERFORMANCE_LOG", "Request Sent at: " + requestTime + " to " + CommonUrl.VIEW_TRAINING_INFRASTRUCTURE_Detail);
+
         RequestQueue queue = MyApplication.getInstance().getRequestQueue();
         StringRequest request = new StringRequest(Request.Method.POST, CommonUrl.VIEW_TRAINING_INFRASTRUCTURE_Detail, new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
+                long endTime = System.currentTimeMillis();
+                String responseTimeStr = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS", java.util.Locale.getDefault()).format(new java.util.Date());
+                Log.e("PERFORMANCE_LOG", "Response Received at: " + responseTimeStr);
+                Log.e("PERFORMANCE_LOG", "Total Time Taken (Request to Response): " + (endTime - startTime) + " ms (" + (endTime - startTime) / 1000.0 + " seconds)");
                 isRequestInProgress = false;
                 try {
                     // Utilities.showLog(response);
@@ -1592,6 +1600,10 @@ public class TrainingInfraStructureTab extends Fragment implements View.OnClickL
         }, new Response.ErrorListener() {
             @Override
             public void onErrorResponse(VolleyError error) {
+                long endTime = System.currentTimeMillis();
+                String responseTimeStr = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS", java.util.Locale.getDefault()).format(new java.util.Date());
+                Log.e("PERFORMANCE_LOG", "Error Received at: " + responseTimeStr);
+                Log.e("PERFORMANCE_LOG", "Total Time Taken (Request to Error): " + (endTime - startTime) + " ms (" + (endTime - startTime) / 1000.0 + " seconds)");
                 isRequestInProgress = false;
                 MyProgressDialog.hideDialog();
                 Utilities.handleVolleyError(getActivity(), error);

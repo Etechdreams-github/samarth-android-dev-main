@@ -521,89 +521,79 @@ public class FinalReportsFragment extends Fragment implements View.OnClickListen
         if (Common.getLocationPermission(getActivity())) {
             getLocation();
         }
-        try {
-            MyProgressDialog.showDialog(getActivity());
-//            File file = new File(mFilePath);
-//            String contentType = file.toURL().openConnection().getContentType();
-//            RequestBody fileBody = RequestBody.create(MediaType.parse(contentType), file);
-//            final String filename = "file_" + System.currentTimeMillis() / 1000L;
-            RequestBody requestBody = new MultipartBody.Builder()
-                    .setType(MultipartBody.FORM)
-                    .addFormDataPart("device_id", session.getDeviceId(getActivity()))
-                    .addFormDataPart("pia_id", session.getORGID())
-                    .addFormDataPart("tc_id", session.getCenterID())
-                    .addFormDataPart("user_id", session.getUserID())
-                    .addFormDataPart("latitude", "" + gpsTracker.getLatitude())
-                    .addFormDataPart("longitude", "" + gpsTracker.getLongitude())
-                    .addFormDataPart("pvesignature", filename + ".png", fileBody)
-                    .addFormDataPart("iasignature", filename2 + ".png", fileBody2)
-                    .addFormDataPart("pvecheck", check)
-                    .addFormDataPart("ipcheck", check2)
-                    .addFormDataPart("remarks_Pve", finalRemark.getCheckedRadioButtonId()==R.id.recommended?"":finalRemarkEditText.getText().toString())
-                    .addFormDataPart("status_byPve", finalRemark.getCheckedRadioButtonId()==R.id.recommended?"1":"0")
-//                    .addFormDataPart("ipcheck", check2)
-                    .build();
-            okhttp3.Request request = new okhttp3.Request.Builder()
-                    .url(CommonUrl.ADDFINALREPORTS)
-                    .post(requestBody)
-                    .build();
-
-            Log.e("device_id", session.getDeviceId(getActivity()));
-            Log.e("pia_id", session.getORGID());
-            Log.e("tc_id", session.getCenterID());
-            Log.e("user_id", session.getUserID());
-            Log.e("latitude", "" + gpsTracker.getLatitude());
-            Log.e("longitude", "" + gpsTracker.getLongitude());
-            Log.e("pvecheck", check);
-            Log.e("ipcheck", check2);
-
-            Log.e("requestBody ", "requestbody" + requestBody.toString());
-            OkHttpClient okHttpClient = MyApplication.getOkHttpClient();
-
-            okHttpClient.newCall(request).enqueue(new Callback() {
-                @Override
-                public void onFailure(Call call, final IOException e) {
-                    getActivity().runOnUiThread(new Runnable() {
-                        @Override
-                        public void run() {
-                            e.printStackTrace();
-                            MyProgressDialog.hideDialog();
-                            openSocketTimeoutDialog();
-                        }
-                    });
-                }
-
-                @Override
-                public void onResponse(Call call, final okhttp3.Response response) throws IOException {
-                    getActivity().runOnUiThread(new Runnable() {
-                        @Override
-                        public void run() {
-
-                            try {
-                                try {
-                                    String resp=response.body().string();
-                                    Log.d("final report","response="+resp);
-                                    JSONObject jsonObject = new JSONObject(resp);
-                                    openPopupDialog(jsonObject.getString("status"));
-                                    Log.e("GONE", "" + filename);
-                                    MyProgressDialog.hideDialog();
-                                } catch (JSONException e) {
-                                    e.printStackTrace();
-                                    MyProgressDialog.hideDialog();
-                                    openSocketTimeoutDialog();
-
-                                }
-                            } catch (IOException e) {
-                                e.printStackTrace();
-                            }
-                        }
-                    });
-                }
-            });
-        } catch (Exception e) {
-
-            e.printStackTrace();
+        
+        if (fileBody == null) {
+            Toast.makeText(getActivity(), "PVE Signature missing. Please sign.", Toast.LENGTH_SHORT).show();
+            return;
         }
+        if (fileBody2 == null) {
+            Toast.makeText(getActivity(), "IA Signature missing. Please sign.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        MyProgressDialog.showDialog(getActivity(), "Uploading final report...");
+        
+        String pveCheckValue = (check != null && !check.trim().isEmpty()) ? check.trim() : "0";
+        String ipCheckValue = (check2 != null && !check2.trim().isEmpty()) ? check2.trim() : "0";
+
+        RequestBody requestBody = new MultipartBody.Builder()
+                .setType(MultipartBody.FORM)
+                .addFormDataPart("device_id", session.getDeviceId(getActivity()))
+                .addFormDataPart("pia_id", session.getORGID())
+                .addFormDataPart("tc_id", session.getCenterID())
+                .addFormDataPart("user_id", session.getUserID())
+                .addFormDataPart("latitude", String.valueOf(gpsTracker.getLatitude()))
+                .addFormDataPart("longitude", String.valueOf(gpsTracker.getLongitude()))
+                .addFormDataPart("pvesignature", filename + ".png", fileBody)
+                .addFormDataPart("iasignature", filename2 + ".png", fileBody2)
+                .addFormDataPart("pvecheck", pveCheckValue)
+                .addFormDataPart("ipcheck", ipCheckValue)
+                .addFormDataPart("remarks_Pve", finalRemark.getCheckedRadioButtonId() == R.id.recommended ? "" : finalRemarkEditText.getText().toString())
+                .addFormDataPart("status_byPve", finalRemark.getCheckedRadioButtonId() == R.id.recommended ? "1" : "0")
+                .build();
+
+        okhttp3.Request request = new okhttp3.Request.Builder()
+                .url(CommonUrl.ADDFINALREPORTS)
+                .post(requestBody)
+                .build();
+
+        MyApplication.getOkHttpClient().newCall(request).enqueue(new Callback() {
+            @Override
+            public void onFailure(Call call, final IOException e) {
+                if (getActivity() == null) return;
+                getActivity().runOnUiThread(() -> {
+                    MyProgressDialog.hideDialog();
+                    Log.e("FINAL_REPORT", "Failure: " + e.getMessage());
+                    openSocketTimeoutDialog();
+                });
+            }
+
+            @Override
+            public void onResponse(Call call, final okhttp3.Response response) throws IOException {
+                final String responseData = response.body() != null ? response.body().string() : "";
+                if (getActivity() == null) return;
+
+                getActivity().runOnUiThread(() -> {
+                    MyProgressDialog.hideDialog();
+                    Log.d("FINAL_REPORT", "Response: " + responseData);
+
+                    if (!response.isSuccessful()) {
+                        Log.e("FINAL_REPORT", "Unsuccessful response: " + response.code());
+                        openSocketTimeoutDialog();
+                        return;
+                    }
+
+                    try {
+                        JSONObject jsonObject = new JSONObject(responseData);
+                        String status = jsonObject.optString("status", "No status from server");
+                        openPopupDialog(status);
+                    } catch (JSONException e) {
+                        e.printStackTrace();
+                        openSocketTimeoutDialog();
+                    }
+                });
+            }
+        });
     }
     public void openPopupDialog(final String response) {
 
@@ -653,29 +643,29 @@ public class FinalReportsFragment extends Fragment implements View.OnClickListen
 
 
     public void im() {
+        if (mFilePath == null || mFilePath.isEmpty()) return;
         try {
-            File file = new File(String.valueOf(mFilePath));
-            String contentType = file.toURL().openConnection().getContentType();
-            fileBody = RequestBody.create(MediaType.parse(contentType), file);
-            filename = "file_" + System.currentTimeMillis() / 1000L;
-
-        } catch (IOException e) {
+            File file = new File(mFilePath);
+            if (file.exists()) {
+                fileBody = RequestBody.create(MediaType.parse("image/png"), file);
+                filename = "file_" + System.currentTimeMillis() / 1000L;
+            }
+        } catch (Exception e) {
             e.printStackTrace();
         }
-
     }
 
     public void im2() {
+        if (mFilePath == null || mFilePath.isEmpty()) return;
         try {
             File file = new File(mFilePath);
-            String contentType = file.toURL().openConnection().getContentType();
-            fileBody2 = RequestBody.create(MediaType.parse(contentType), file);
-            filename2 = "file_" + System.currentTimeMillis() / 1000L;
-
-        } catch (IOException e) {
+            if (file.exists()) {
+                fileBody2 = RequestBody.create(MediaType.parse("image/png"), file);
+                filename2 = "file_" + System.currentTimeMillis() / 1000L;
+            }
+        } catch (Exception e) {
             e.printStackTrace();
         }
-
     }
 
 

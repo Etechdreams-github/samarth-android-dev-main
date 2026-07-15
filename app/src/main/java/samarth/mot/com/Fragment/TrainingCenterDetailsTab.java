@@ -1637,6 +1637,7 @@ public class TrainingCenterDetailsTab extends Fragment implements View.OnClickLi
             else if (requestCode == REQUEST_GALLERY) {
                 selectedImageUri = data.getData();
                 realPath = RealPathUtil.getRealPathFromURI_API19(getActivity(), data.getData());
+                localRealPath = realPath;
                 Log.d(TAG, "real path: " + realPath);
             }
 

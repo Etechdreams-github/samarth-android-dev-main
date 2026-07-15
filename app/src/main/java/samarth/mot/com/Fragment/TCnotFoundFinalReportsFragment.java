@@ -473,92 +473,82 @@ public class TCnotFoundFinalReportsFragment extends Fragment implements View.OnC
         if (Common.getLocationPermission(getActivity())) {
             getLocation();
         }
-        try {
-            MyProgressDialog.showDialog(getActivity());
-//            File file = new File(mFilePath);
-//            String contentType = file.toURL().openConnection().getContentType();
-//            RequestBody fileBody = RequestBody.create(MediaType.parse(contentType), file);
-//            final String filename = "file_" + System.currentTimeMillis() / 1000L;
-            RequestBody requestBody;
-            if(fileBody3==null)
-            {
-                 requestBody = new MultipartBody.Builder()
-                        .setType(MultipartBody.FORM)
-                        .addFormDataPart("device_id", session.getDeviceId(getActivity()))
-                        .addFormDataPart("pia_id", session.getORGID())
-                        .addFormDataPart("tc_id", session.getCenterID())
-                        .addFormDataPart("user_id", session.getUserID())
-                        .addFormDataPart("latitude", "" + gpsTracker.getLatitude())
-                        .addFormDataPart("longitude", "" + gpsTracker.getLongitude())
-                        .addFormDataPart("pvesignature", filename + ".png", fileBody)
-                        .addFormDataPart("pve_image", "")
-                        .addFormDataPart("pvecheck", check)
-                        .addFormDataPart("remarks", remarks.getText().toString())
-                        .build();
-            }else {
-                 requestBody = new MultipartBody.Builder()
-                        .setType(MultipartBody.FORM)
-                        .addFormDataPart("device_id", session.getDeviceId(getActivity()))
-                        .addFormDataPart("pia_id", session.getORGID())
-                        .addFormDataPart("tc_id", session.getCenterID())
-                        .addFormDataPart("user_id", session.getUserID())
-                        .addFormDataPart("latitude", "" + gpsTracker.getLatitude())
-                        .addFormDataPart("longitude", "" + gpsTracker.getLongitude())
-                        .addFormDataPart("pvesignature", filename + ".png", fileBody)
-                        .addFormDataPart("pve_image", filename3 + ".jpg", fileBody3)
-                        .addFormDataPart("pvecheck", check)
-                        .addFormDataPart("remarks", remarks.getText().toString())
-                        .build();
-            }
-            okhttp3.Request request = new okhttp3.Request.Builder()
-                    .url(CommonUrl.ADDTCNOTFOUNDFINALREPORTS)
-                    .post(requestBody)
-                    .build();
-            Log.e("requestBody ", "" + requestBody.toString());
-            OkHttpClient okHttpClient = MyApplication.getOkHttpClient();
-
-            okHttpClient.newCall(request).enqueue(new Callback() {
-                @Override
-                public void onFailure(Call call, final IOException e) {
-                    getActivity().runOnUiThread(new Runnable() {
-                        @Override
-                        public void run() {
-                            e.printStackTrace();
-                            MyProgressDialog.hideDialog();
-                            openSocketTimeoutDialog();
-                        }
-                    });
-                }
-
-                @Override
-                public void onResponse(Call call, final okhttp3.Response response) throws IOException {
-                    getActivity().runOnUiThread(new Runnable() {
-                        @Override
-                        public void run() {
-                            Log.e("RESPONSE LIST IMAGE", "" + response.body().toString());
-                            try {
-                                try {
-                                    JSONObject jsonObject = new JSONObject(response.body().string());
-                                    openPopupDialog(jsonObject.getString("status"));
-
-                                    Log.e("GONE", "" + filename);
-                                    MyProgressDialog.hideDialog();
-                                } catch (JSONException e) {
-                                    e.printStackTrace();
-                                    MyProgressDialog.hideDialog();
-                                    openSocketTimeoutDialog();
-                                }
-                            } catch (IOException e) {
-                                e.printStackTrace();
-                            }
-                        }
-                    });
-                }
-            });
-        } catch (Exception e) {
-
-            e.printStackTrace();
+        
+        if (fileBody == null) {
+            Toast.makeText(getActivity(), "Signature file not ready. Please sign again.", Toast.LENGTH_SHORT).show();
+            return;
         }
+
+        MyProgressDialog.showDialog(getActivity(), "Uploading data...");
+        
+        String pveCheckValue = (check != null && !check.trim().isEmpty()) ? check.trim() : "0";
+        String ipCheckValue = (check2 != null && !check2.trim().isEmpty()) ? check2.trim() : "0";
+
+        Log.d("TC_UPLOAD", "Sending params: pvecheck=" + pveCheckValue + ", ipcheck=" + ipCheckValue);
+
+        MultipartBody.Builder builder = new MultipartBody.Builder()
+                .setType(MultipartBody.FORM)
+                .addFormDataPart("device_id", session.getDeviceId(getActivity()))
+                .addFormDataPart("pia_id", session.getORGID())
+                .addFormDataPart("tc_id", session.getCenterID())
+                .addFormDataPart("user_id", session.getUserID())
+                .addFormDataPart("latitude", String.valueOf(gpsTracker.getLatitude()))
+                .addFormDataPart("longitude", String.valueOf(gpsTracker.getLongitude()))
+                .addFormDataPart("pvecheck", pveCheckValue)
+                .addFormDataPart("ipcheck", ipCheckValue)
+                .addFormDataPart("status_byPve", "0")
+                .addFormDataPart("remarks", remarks.getText().toString())
+                .addFormDataPart("remarks_Pve", remarks.getText().toString())
+                .addFormDataPart("pvesignature", filename + ".png", fileBody);
+
+        if (fileBody3 != null) {
+            builder.addFormDataPart("pve_image", filename3 + ".jpg", fileBody3);
+        }
+
+        RequestBody requestBody = builder.build();
+
+        okhttp3.Request request = new okhttp3.Request.Builder()
+                .url(CommonUrl.ADDTCNOTFOUNDFINALREPORTS)
+                .post(requestBody)
+                .build();
+
+        MyApplication.getOkHttpClient().newCall(request).enqueue(new Callback() {
+            @Override
+            public void onFailure(Call call, final IOException e) {
+                if (getActivity() == null) return;
+                getActivity().runOnUiThread(() -> {
+                    MyProgressDialog.hideDialog();
+                    Log.e("TC_UPLOAD", "Failure: " + e.getMessage());
+                    openSocketTimeoutDialog();
+                });
+            }
+
+            @Override
+            public void onResponse(Call call, final okhttp3.Response response) throws IOException {
+                final String responseData = response.body() != null ? response.body().string() : "";
+                if (getActivity() == null) return;
+                
+                getActivity().runOnUiThread(() -> {
+                    MyProgressDialog.hideDialog();
+                    Log.d("TC_UPLOAD", "Response: " + responseData);
+                    
+                    if (!response.isSuccessful()) {
+                        Log.e("TC_UPLOAD", "Unsuccessful response: " + response.code());
+                        openSocketTimeoutDialog();
+                        return;
+                    }
+
+                    try {
+                        JSONObject jsonObject = new JSONObject(responseData);
+                        String status = jsonObject.optString("status", "No status from server");
+                        openPopupDialog(status);
+                    } catch (JSONException e) {
+                        e.printStackTrace();
+                        openSocketTimeoutDialog();
+                    }
+                });
+            }
+        });
     }
 
     public void openPopupDialog(final String response) {
@@ -609,41 +599,57 @@ public class TCnotFoundFinalReportsFragment extends Fragment implements View.OnC
 
 
     public void im() {
-        try {
-            File file = new File(String.valueOf(mFilePath));
-            String contentType = file.toURL().openConnection().getContentType();
-            fileBody = RequestBody.create(MediaType.parse(contentType), file);
-            filename = "file_" + System.currentTimeMillis() / 1000L;
-
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
-    }
-
-    public void im2() {
+        if (mFilePath == null || mFilePath.isEmpty()) return;
         try {
             File file = new File(mFilePath);
-            String contentType = file.toURL().openConnection().getContentType();
-            fileBody2 = RequestBody.create(MediaType.parse(contentType), file);
-            filename2 = "file_" + System.currentTimeMillis() / 1000L;
-
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
-    } public void imgSelfi3() {
-        try {
-            Log.e("TCNOT",TrainingCenterDetailsTab.realPath);
-            File file = new File(TrainingCenterDetailsTab.realPath);
-            String contentType = file.toURL().openConnection().getContentType();
-            fileBody3 = RequestBody.create(MediaType.parse(contentType), file);
-            filename3 = "PVE_IMAGE_" + System.currentTimeMillis() / 1000L+"_"+session.getCenterID();
-
+            if (file.exists()) {
+                fileBody = RequestBody.create(MediaType.parse("image/png"), file);
+                filename = "file_" + System.currentTimeMillis() / 1000L;
+            }
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
 
+    public void im2() {
+        if (mFilePath == null || mFilePath.isEmpty()) return;
+        try {
+            File file = new File(mFilePath);
+            if (file.exists()) {
+                fileBody2 = RequestBody.create(MediaType.parse("image/png"), file);
+                filename2 = "file_" + System.currentTimeMillis() / 1000L;
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+    public void imgSelfi3() {
+        try {
+            String path = TrainingCenterDetailsTab.realPath;
+            // Use localRealPath if realPath is a URL
+            if (path != null && path.startsWith("http")) {
+                path = TrainingCenterDetailsTab.localRealPath;
+            }
+
+            if (path != null && !path.isEmpty() && !path.startsWith("http")) {
+                Log.d("TC_UPLOAD", "Preparing local file for pve_image: " + path);
+                File file = new File(path);
+                if (file.exists()) {
+                    fileBody3 = RequestBody.create(MediaType.parse("image/jpeg"), file);
+                    filename3 = "PVE_IMAGE_" + (System.currentTimeMillis() / 1000L) + "_" + session.getCenterID();
+                } else {
+                    Log.e("TC_UPLOAD", "File does not exist: " + path);
+                    fileBody3 = null;
+                }
+            } else {
+                Log.d("TC_UPLOAD", "No local file path available for pve_image, skipping file part.");
+                fileBody3 = null;
+            }
+        } catch (Exception e) {
+            Log.e("TC_UPLOAD", "Error in imgSelfi3: " + e.getMessage());
+            e.printStackTrace();
+            fileBody3 = null;
+        }
     }
 
 
@@ -683,10 +689,10 @@ public class TCnotFoundFinalReportsFragment extends Fragment implements View.OnC
                                 } else {
                                     checkBox.setChecked(false);
                                 }
-                                if (jArray.getString("remarks").equalsIgnoreCase("")) {
+                                if (remarks_text.equalsIgnoreCase("")) {
                                     remarks.setText("");
                                 } else {
-                                    remarks.setText("" + remarks);
+                                    remarks.setText(remarks_text);
                                 }
 
 
