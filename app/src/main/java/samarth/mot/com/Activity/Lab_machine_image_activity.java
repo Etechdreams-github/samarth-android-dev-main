@@ -200,6 +200,7 @@ public class Lab_machine_image_activity extends AppCompatActivity implements Vie
                         }
                         try {
                             if (jsonObject.getString("status").equalsIgnoreCase("success")) {
+                                VeififyInfrastructureList.clear(); // neeraj added : clearing list before loading
                                 JSONObject jObj = jsonObject.getJSONObject("data");
                                 JSONObject jObjs = jObj.getJSONObject("MachineDetail");
                                 JSONArray jArray = jObjs.getJSONArray("MachineImageDetail");
@@ -564,7 +565,9 @@ public class Lab_machine_image_activity extends AppCompatActivity implements Vie
                                         model.setId("" + image_id);
                                         model.setImagePath(realPath);
                                         VeififyInfrastructureList.add(model);
+                                        Toast.makeText(Lab_machine_image_activity.this, " Image save successfully", Toast.LENGTH_SHORT).show(); // neeraj
                                     } else if (jsonObject.getString("status").equalsIgnoreCase("Fail")) {
+                                        Toast.makeText(Lab_machine_image_activity.this, " Failed: " + jsonObject.getString("message"), Toast.LENGTH_SHORT).show(); // neeraj
                                         // Toast.makeText(Lab_machine_image_activity, jsonObject.getString("message"), Toast.LENGTH_SHORT).show();
                                     }
                                 } catch (JSONException e) {

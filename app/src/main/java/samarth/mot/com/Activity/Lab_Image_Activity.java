@@ -233,6 +233,7 @@ public class Lab_Image_Activity extends AppCompatActivity implements View.OnClic
     private void getRoomVerifyImages() {
         MyProgressDialog.showDialog(Lab_Image_Activity.this);
         RequestQueue queue = Volley.newRequestQueue(Lab_Image_Activity.this);
+        queue.getCache().clear(); // neeraj
         StringRequest postRequest = new StringRequest(Request.Method.POST, CommonUrl.GETROOMIMAGES,
                 new Response.Listener<String>() {
                     @Override
@@ -240,8 +241,10 @@ public class Lab_Image_Activity extends AppCompatActivity implements View.OnClic
                         MyProgressDialog.hideDialog();
                         Log.e("ThreeReports", "" + response);
                         try {
-                            JSONObject jsonObject = new JSONObject(response);
+                            String cleanResponse = Utilities.cleanJson(response); // neeraj added cleaning php warnings from json
+                            JSONObject jsonObject = new JSONObject(cleanResponse); // neeraj added using clean response
                             if (jsonObject.getString("status").equalsIgnoreCase("success")) {
+                                VeififyInfrastructureList.clear(); // neeraj added clearing list before loading new data to avoid disappear issue
                                 JSONObject jObj = jsonObject.getJSONObject("data");
                                 JSONArray jArray = jObj.getJSONArray("ImageDetail");
                                 for (int i = 0; i < jArray.length(); i++) {
@@ -612,9 +615,10 @@ public class Lab_Image_Activity extends AppCompatActivity implements View.OnClic
                                         model.setImagePath(realPath);
                                         VeififyInfrastructureList.add(model);
                                         add_Verify_adapter();
-
+                                        Toast.makeText(Lab_Image_Activity.this, "Image uploaded successfully", Toast.LENGTH_SHORT).show(); // neeraj
 
                                     } else if (jsonObject.getString("status").equalsIgnoreCase("Fail")) {
+                                        Toast.makeText(Lab_Image_Activity.this, " Failed to save: " + jsonObject.getString("message"), Toast.LENGTH_SHORT).show(); // neeraj
                                         // Toast.makeText(Lab_Image_Activity.this, jsonObject.getString("message"), Toast.LENGTH_SHORT).show();
                                     }
                                 } catch (JSONException e) {
