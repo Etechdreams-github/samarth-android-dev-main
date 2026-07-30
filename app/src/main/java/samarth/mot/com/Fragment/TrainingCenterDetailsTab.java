@@ -102,6 +102,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.ServiceLoader;
 
 import de.hdodenhof.circleimageview.CircleImageView;
 import okhttp3.Call;
@@ -587,24 +588,34 @@ public class TrainingCenterDetailsTab extends Fragment implements View.OnClickLi
             uploadSelfi.setTag(0);
             openFileChooserDialog(REQUEST_CAMERA_OTHER);
         } else if (id == R.id.uploadSelfi) {
+            //New change Neeraj down
             try {
-                if (realPath.equalsIgnoreCase("")) {
-                    uploadSelfi.setTag(R.id.uploadSelfi);
-                    building_upload_pv.setTag(0);
-                    openFileChooserDialog(REQUEST_CAMERA_SELFIE);
-                } else {
-                    if (!localRealPath.equalsIgnoreCase("")) {
-                        uploadSelfi.setTag(R.id.uploadSelfi);
-                        building_upload_pv.setTag(0);
-                        openFileChooserDialog(REQUEST_CAMERA_SELFIE);
-                    } else {
-                        Toast.makeText(getActivity(), "Image already added.", Toast.LENGTH_SHORT).show();
-                    }
-
-                }
+                // Allow user to update image even if realPath is already present
+                uploadSelfi.setTag(R.id.uploadSelfi);
+                building_upload_pv.setTag(0);
+                openFileChooserDialog(REQUEST_CAMERA_SELFIE);
             } catch (Exception e) {
                 e.printStackTrace();
             }
+            //New change Neeraj up
+//            try {
+//                if (realPath.equalsIgnoreCase("")) {
+//                    uploadSelfi.setTag(R.id.uploadSelfi);
+//                    building_upload_pv.setTag(0);
+//                    openFileChooserDialog(REQUEST_CAMERA_SELFIE);
+//                } else {
+//                    if (!localRealPath.equalsIgnoreCase("")) {
+//                        uploadSelfi.setTag(R.id.uploadSelfi);
+//                        building_upload_pv.setTag(0);
+//                        openFileChooserDialog(REQUEST_CAMERA_SELFIE);
+//                    } else {
+//                        Toast.makeText(getActivity(), "Image already added.", Toast.LENGTH_SHORT).show();
+//                    }
+//
+//                }
+//            } catch (Exception e) {
+//                e.printStackTrace();
+//            }
         } else if (id == R.id.premises_photo_select) {
             try {
                 openFileChooserDialog(REQUEST_CAMERA_PREMISES);
@@ -767,7 +778,7 @@ public class TrainingCenterDetailsTab extends Fragment implements View.OnClickLi
                 return params;
             }
         };
-        postRequest.setRetryPolicy(new DefaultRetryPolicy(20000, DefaultRetryPolicy.DEFAULT_MAX_RETRIES, DefaultRetryPolicy.DEFAULT_BACKOFF_MULT));
+        postRequest.setRetryPolicy(new DefaultRetryPolicy(60000, DefaultRetryPolicy.DEFAULT_MAX_RETRIES, DefaultRetryPolicy.DEFAULT_BACKOFF_MULT));
         queue.add(postRequest);
     }
 
@@ -1247,7 +1258,7 @@ public class TrainingCenterDetailsTab extends Fragment implements View.OnClickLi
             }
         };
 
-        request.setRetryPolicy(new DefaultRetryPolicy(20000, DefaultRetryPolicy.DEFAULT_MAX_RETRIES, DefaultRetryPolicy.DEFAULT_BACKOFF_MULT));
+        request.setRetryPolicy(new DefaultRetryPolicy(60000, DefaultRetryPolicy.DEFAULT_MAX_RETRIES, DefaultRetryPolicy.DEFAULT_BACKOFF_MULT));
         queue.add(request);
 
     }
@@ -1373,7 +1384,7 @@ public class TrainingCenterDetailsTab extends Fragment implements View.OnClickLi
             }
         };
 
-        request.setRetryPolicy(new DefaultRetryPolicy(20000, DefaultRetryPolicy.DEFAULT_MAX_RETRIES, DefaultRetryPolicy.DEFAULT_BACKOFF_MULT));
+        request.setRetryPolicy(new DefaultRetryPolicy(60000, DefaultRetryPolicy.DEFAULT_MAX_RETRIES, DefaultRetryPolicy.DEFAULT_BACKOFF_MULT));
         queue.add(request);
 
     }
@@ -1576,32 +1587,57 @@ public class TrainingCenterDetailsTab extends Fragment implements View.OnClickLi
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
 
         if (resultCode == Activity.RESULT_OK) {
-            if (requestCode == REQUEST_CAMERA_SELFIE) {
-                // realPath = selectedImageUri.getPath();
-               // realPath1 = selectedImageUri.getPath();
-                try {
-                    Bitmap bmp = getBitmapFromUri(selectedImageUri, requireContext());
-                    realPath = compressImage(bmp, requireContext());
+//            if (requestCode == REQUEST_CAMERA_SELFIE) {
+//                // realPath = selectedImageUri.getPath();
+//               // realPath1 = selectedImageUri.getPath();
+//                try {
+//                    Bitmap bmp = getBitmapFromUri(selectedImageUri, requireContext());
+//                    realPath = compressImage(bmp, requireContext());
+//
+//                } catch (IOException e) {
+//                    throw new RuntimeException(e);
+//                }
+//
+//
+//
+//                // realPath = CompressImage.compressImageTest( realPath1, getContext());
+//                //localRealPath = CompressImage.compressImage(realPath1);
+//                localRealPath = realPath;
+//                uploadSelfi.setVisibility(View.VISIBLE);
+//                try {
+//                    Picasso.with(getActivity()).load("file://" + localRealPath).into(imgSelfiImage);
+//                    imgSelfiImage.setVisibility(View.VISIBLE);
+//                } catch (Exception e) {
+//                    imgSelfiImage.setImageResource(R.drawable.user);
+//
+//                }
+//            }
 
-                } catch (IOException e) {
-                    throw new RuntimeException(e);
-                }
+            // Neeraj updated for selfie from line  1616 to 1640
+                        if (requestCode == REQUEST_CAMERA_SELFIE) {
+                                try {
+                                        Bitmap bmp = getBitmapFromUri(selectedImageUri, requireContext());
+                                        realPath = compressImage(bmp, requireContext());
+                                        localRealPath = realPath;
 
+                                        // Update UI with new image
+                                        Picasso.with(getActivity())
+                                                .load("file://" + localRealPath)
+                                                .placeholder(R.drawable.user)
+                                                .memoryPolicy(com.squareup.picasso.MemoryPolicy.NO_CACHE)
+                                                .networkPolicy(com.squareup.picasso.NetworkPolicy.NO_CACHE)
+                                                .into(imgSelfiImage);
 
+                                        imgSelfiImage.setVisibility(View.VISIBLE);
+                                        uploadSelfi.setVisibility(View.VISIBLE);
 
-                // realPath = CompressImage.compressImageTest( realPath1, getContext());
-                //localRealPath = CompressImage.compressImage(realPath1);
-                localRealPath = realPath;
-                uploadSelfi.setVisibility(View.VISIBLE);
-                try {
-                    Picasso.with(getActivity()).load("file://" + localRealPath).into(imgSelfiImage);
-                    imgSelfiImage.setVisibility(View.VISIBLE);
-                } catch (Exception e) {
-                    imgSelfiImage.setImageResource(R.drawable.user);
+                                        Toast.makeText(getActivity(), "Selfie updated successfully", Toast.LENGTH_SHORT).show();
 
-                }
-            }
-
+                                    } catch (IOException e) {
+                                        e.printStackTrace();
+                                        imgSelfiImage.setImageResource(R.drawable.user);
+                                    }
+                            }
             else
 
             if (requestCode == REQUEST_CAMERA_PREMISES) {
