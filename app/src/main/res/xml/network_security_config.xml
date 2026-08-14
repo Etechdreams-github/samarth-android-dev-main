@@ -4,6 +4,7 @@
         <trust-anchors>
             <certificates src="system" />
             <certificates src="user" />
+            <certificates src="@raw/samarth_certificate" />
         </trust-anchors>
     </base-config>
     <domain-config cleartextTrafficPermitted="true">

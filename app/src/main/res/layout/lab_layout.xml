@@ -36,7 +36,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
-            <samarth.mot.com.Common.ExpendableListViews
+            <com.samarth.textile_sector.Common.ExpendableListViews
                 android:id="@+id/listview_lab"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

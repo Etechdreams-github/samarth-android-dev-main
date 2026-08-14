@@ -2,13 +2,16 @@ apply plugin: 'com.android.application'
 
 android {
     compileSdk 36
-    namespace "samarth.mot.com"
+//    namespace "samarth.mot.com"
+    namespace "com.samarth.textile_sector"
 
     defaultConfig {
-        applicationId "samarth.mot.com_samarth"
+//        applicationId "samarth.mot.com_samarth"
+        applicationId "com.samarth.textile_sector"
         minSdk 21
         targetSdk 36
-        versionCode 75
+//        versionCode 75
+        versionCode 1
         versionName "1.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }

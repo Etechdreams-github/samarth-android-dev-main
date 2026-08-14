@@ -57,7 +57,7 @@
                             android:textStyle="bold" />
                     </LinearLayout>
 
-                    <samarth.mot.com.Common.ExpendableListViews
+                    <com.samarth.textile_sector.Common.ExpendableListViews
                         android:id="@+id/listview_data"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content" />

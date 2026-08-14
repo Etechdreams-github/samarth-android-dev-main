@@ -1247,7 +1247,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent">
 
-                                <samarth.mot.com.Common.ExpendableRecyclerView
+                                <com.samarth.textile_sector.Common.ExpendableRecyclerView
                                     android:id="@+id/lab_machine_recycler_view"
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"

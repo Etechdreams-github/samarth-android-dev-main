@@ -2,7 +2,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context="samarth.mot.com.MainActivity">
+    tools:context="com.samarth.textile_sector.MainActivity">
 
     <include
         android:id="@+id/toolbar_layout"
