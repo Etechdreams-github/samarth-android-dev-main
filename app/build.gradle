@@ -6,12 +6,10 @@ android {
     namespace "com.samarth.textile_sector"
 
     defaultConfig {
-//        applicationId "samarth.mot.com_samarth"
-        applicationId "com.samarth.textile_sector"
+        applicationId "samarth.mot.com_samarth"
         minSdk 21
         targetSdk 36
-//        versionCode 75
-        versionCode 1
+        versionCode 77
         versionName "1.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
